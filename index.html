@@ -1474,7 +1474,7 @@
       </div>
     </section>
 
-    <nav class="container shortcuts" aria-label="Study tools"><a class="btn btn-secondary" href="#calculator"><span>1. 🧮 Calculator<small class="vi">Máy tính góc</small></span></a><a class="btn btn-secondary" href="#formulas"><span>2. 📐 Formulas<small class="vi">Tổng hợp công thức</small></span></a><a class="btn btn-secondary" href="#practice"><span>3. ✏️ Practice<small class="vi">Luyện tập</small></span></a><a class="btn btn-secondary" href="#dictionary"><span>4. 📖 Dictionary<small class="vi">Từ điển toán</small></span></a><a class="btn btn-secondary" href="#speaking"><span>5. 🗣️ Speaking<small class="vi">Cách đọc, thuyết trình</small></span></a></nav>
+    <nav class="container shortcuts" aria-label="Study tools"><a class="btn btn-secondary" href="#calculator"><span>1. 🧮 Sin Cos Tan Cot<small class="vi">Máy tính góc và tam giác</small></span></a><a class="btn btn-secondary" href="#formulas"><span>2. 📐 Formulas<small class="vi">Tổng hợp công thức</small></span></a><a class="btn btn-secondary" href="#practice"><span>3. ✏️ Practice<small class="vi">Luyện tập</small></span></a><a class="btn btn-secondary" href="#dictionary"><span>4. 📖 Dictionary<small class="vi">Từ điển toán</small></span></a><a class="btn btn-secondary" href="#speaking"><span>5. 🗣️ Speaking<small class="vi">Cách đọc, thuyết trình</small></span></a></nav>
 <section class="section" id="remember"><div class="container"><div class="section-header"><h2 class="section-title">6 things to remember<small class="vi">6 điều cần nhớ</small></h2><p class="section-desc">Guess first, then tap a card to check.<small class="vi">Đoán trước, rồi bấm vào thẻ để kiểm tra.</small></p></div><div class="flips"><details class="flip"><summary>2 sides + included angle: third side?<small class="vi">Biết 2 cạnh và góc xen giữa</small></summary><div class="eq">a² = b² + c² <b class="k">− 2bc·cos A</b></div><p>⭐ Remember the MINUS sign<small class="vi">Nhớ dấu trừ</small></p></details><details class="flip"><summary>3 sides: an angle?<small class="vi">Biết 3 cạnh, tìm góc</small></summary><div class="eq">cos A = (b² + c² <b class="k">− a²</b>) / 2bc</div><p>⭐ Subtract the OPPOSITE side<small class="vi">Trừ bình phương cạnh đối</small></p></details><details class="flip"><summary>A side and its opposite angle?<small class="vi">Biết cạnh và góc đối</small></summary><div class="eq">a/sin A = b/sin B = c/sin C = <b class="k">2R</b></div><p>⭐ Match side with opposite angle<small class="vi">Cạnh nào đi với góc đối đó</small></p></details><details class="flip"><summary>2 sides + angle: area?<small class="vi">Tính diện tích</small></summary><div class="eq">S = <b class="k">½</b>·bc·<b class="k">sin A</b></div><p>⭐ Area uses SIN, not cos<small class="vi">Diện tích dùng sin</small></p></details><details class="flip"><summary>cos A is negative. What angle?<small class="vi">cos A âm là góc gì?</small></summary><div class="eq">cos A &lt; 0 ⇒ <b class="k">obtuse (góc tù)</b></div><p>⭐ Positive means acute<small class="vi">Dương là góc nhọn</small></p></details><details class="flip"><summary>Supplementary angles: who keeps the sign?<small class="vi">Góc bù: giá trị nào giữ dấu?</small></summary><div class="eq"><b class="k">sin</b>(180°−α) = sin α</div><p>⭐ cos, tan, cot change sign<small class="vi">cos, tan, cot đổi dấu</small></p></details></div></div></section>
 <!-- ==================== SECTION 1: GEOGEBRA SIMULATION ==================== -->
     <section class="section" id="geogebra">
@@ -1695,6 +1695,19 @@
     </section>
 
     <section class="section" id="calculator"><div class="container">
+<div class="section-header"><h2 class="section-title">Sin, cos, tan, cot<small class="vi">Máy tính tỉ số lượng giác (0° đến 180°)</small></h2></div>
+<div class="split"><div class="card">
+<label for="tgA">Angle α (degrees)<small class="vi">Góc α (độ)</small></label><input class="field" id="tgA" inputmode="decimal" value="60">
+<input type="range" id="tgR" min="0" max="180" value="60" aria-label="Angle slider" style="margin:12px 0 24px">
+<label for="tgV">Reverse: find the angle<small class="vi">Tìm góc khi biết giá trị, ví dụ 1/2 hoặc √3/2</small></label>
+<div class="row"><select class="field" id="tgF" aria-label="Function" style="width:90px"><option>sin</option><option>cos</option><option>tan</option><option>cot</option></select><input class="field" id="tgV" placeholder="1/2" style="flex:1;width:auto"></div>
+<button class="btn btn-primary" id="tgGo" style="margin-top:12px">Find angle<small class="vi">Tìm góc</small></button>
+<p id="tgInv" aria-live="polite" style="margin-top:12px;font-size:1.2rem;font-weight:800;color:var(--accent)"></p></div>
+<div class="card"><div class="res" id="tgOut" style="grid-template-columns:1fr 1fr;font-size:1.15rem"></div><svg class="tri" id="tgSvg" viewBox="-125 -122 250 145"></svg>
+Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<small class="vi">Nửa đường tròn đơn vị: cos α là hoành độ, sin α là tung độ của M.</small></div></div>
+<h3 style="margin:28px 0 12px">Right triangle (acute angles)<small class="vi">Tam giác vuông (góc nhọn)</small></h3><div class="flips"><div class="flip"><div class="eq"><b class="k">sin α</b> = opposite / hypotenuse</div>⭐ Sin đi học<small class="vi">đối / huyền</small></div><div class="flip"><div class="eq"><b class="k">cos α</b> = adjacent / hypotenuse</div>⭐ Cos không hư<small class="vi">kề / huyền</small></div><div class="flip"><div class="eq"><b class="k">tan α</b> = opposite / adjacent</div>⭐ Tan đoàn kết<small class="vi">đối / kề</small></div><div class="flip"><div class="eq"><b class="k">cot α</b> = adjacent / opposite</div>⭐ Cot kết đoàn<small class="vi">kề / đối</small></div></div>
+<h3 style="margin:28px 0 12px">Special angles<small class="vi">Bảng giá trị góc đặc biệt</small></h3><div class="card table-wrap"><table class="trig" id="trigTable2"></table></div>
+<div style="height:56px"></div>
 <div class="section-header"><h2 class="section-title">Triangle angle calculator<small class="vi">Máy tính góc và cạnh tam giác</small></h2>
 <p class="section-desc">Enter exactly 3 values, including at least one side. Angles are in degrees.<small class="vi">Nhập đúng 3 giá trị, có ít nhất 1 cạnh. Góc tính bằng độ.</small></p></div>
 <div class="split"><div class="card"><div class="fields" id="calcFields"></div>
@@ -2744,6 +2757,52 @@
           document.body.appendChild(e); setTimeout(() => e.remove(), 2200);
         }
       }
+
+      /* ---------- SIN COS TAN COT ---------- */
+      $('trigTable2').innerHTML = $('trigTable').innerHTML;
+      const r4 = (x) => String(Math.round(x * 1e4) / 1e4 + 0);
+      function showTrig(a) {
+        if (!(a >= 0 && a <= 180)) { $('tgOut').innerHTML = `<div>${bi('Enter 0 to 180', 'Nhập từ 0 đến 180')}</div>`; $('tgSvg').innerHTML = ''; return; }
+        const x = Math.cos(a * D), y = Math.sin(a * D);
+        const vals = [y, x, a === 90 ? null : y / x, a === 0 || a === 180 ? null : x / y];
+        const rows = $('trigTable').rows, col = [...rows[0].cells].findIndex((c) => c.textContent === a + '°');
+        $('tgOut').innerHTML = ['sin', 'cos', 'tan', 'cot'].map((n, i) => {
+          if (vals[i] === null) return `<div>${n} ${a}°: ${bi('undefined', 'không xác định')}</div>`;
+          const exact = col > 0 ? rows[i + 1].cells[col].textContent + ' ≈ ' : '';
+          return `<div style="color:var(${['--accent', '--teal', '--primary', '--text'][i]})">${n} ${a}° = ${exact}${r4(vals[i])}</div>`;
+        }).join('');
+        const px = 100 * x, py = -100 * y;
+        const line = (x1, y1, x2, y2, c, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
+        $('tgSvg').innerHTML = '<path d="M-100 0A100 100 0 0 1 100 0" fill="var(--primary-soft)" stroke="var(--primary)"/>' +
+          line(-115, 0, 115, 0, 'currentColor', 1) + line(0, 12, 0, -115, 'currentColor', 1) + line(0, 0, px, py, 'var(--primary)', 2) +
+          line(px, 0, px, py, 'var(--accent)', 4) + line(0, 0, px, 0, 'var(--teal)', 4) +
+          `<circle cx="${px}" cy="${py}" r="4" fill="var(--accent)"/><text x="${px + (x < 0 ? -14 : 6)}" y="${py - 6}" fill="currentColor" font-size="12" font-weight="700">M</text>` +
+          '<text x="-8" y="14" fill="currentColor" font-size="11">O</text><text x="100" y="14" fill="currentColor" font-size="11">1</text><text x="-112" y="14" fill="currentColor" font-size="11">−1</text>';
+      }
+      const num = (t) => {
+        const p = t.replace(/,/g, '.').replace(/−/g, '-').replace(/sqrt/g, '√').split('/').map((q) => {
+          const m = q.trim().match(/^(-?)(\d*\.?\d*)√(\d+\.?\d*)$/);
+          if (m) return (m[1] ? -1 : 1) * (m[2] || 1) * Math.sqrt(m[3]);
+          return q.trim() === '' ? NaN : Number(q);
+        });
+        return p.length === 2 ? p[0] / p[1] : p.length === 1 ? p[0] : NaN;
+      };
+      $('tgA').addEventListener('input', () => { const a = num($('tgA').value); $('tgR').value = a; showTrig(a); });
+      $('tgR').addEventListener('input', () => { $('tgA').value = $('tgR').value; showTrig(Number($('tgR').value)); });
+      $('tgGo').addEventListener('click', () => {
+        const fn = $('tgF').value, v = num($('tgV').value);
+        let list = [];
+        if (Number.isFinite(v)) {
+          if (fn === 'sin' && v >= 0 && v <= 1) { const a = Math.asin(v) / D; list = [a, 180 - a]; }
+          if (fn === 'cos' && Math.abs(v) <= 1) list = [Math.acos(v) / D];
+          if (fn === 'tan') list = v === 0 ? [0, 180] : [(Math.atan(v) / D + 180) % 180];
+          if (fn === 'cot') list = [Math.atan2(1, v) / D];
+        }
+        const out = [...new Set(list.map(f))];
+        $('tgInv').innerHTML = out.length ? out.map((a) => `α = ${a}°`).join(' or ') : bi('No angle from 0° to 180°.', 'Không có góc phù hợp.');
+        if (out.length) { $('tgA').value = out[0]; $('tgR').value = out[0]; showTrig(Number(out[0])); }
+      });
+      showTrig(60);
 
       /* ---------- INITIALIZE APP ---------- */
       renderPoster('en');
