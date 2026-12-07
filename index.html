@@ -1560,6 +1560,80 @@
 .pr-ear-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
 @media(max-width:560px){.pr-ear-opts{grid-template-columns:1fr}}
 
+
+/* ==================== FLOATING TAKO-STYLE AI TUTOR (ai-) ==================== */
+.ai-fab-wrap{position:fixed;right:18px;bottom:18px;z-index:220;display:flex;align-items:center;gap:10px}
+.ai-tip{padding:8px 13px;border-radius:999px;background:var(--surface);color:var(--text);border:1.5px solid var(--primary);box-shadow:var(--shadow-lg);font-size:.82rem;font-weight:800;white-space:nowrap;cursor:pointer;animation:aiFloat 2.8s ease-in-out infinite;transition:opacity .2s}
+.ai-tip small{display:block;font-size:.68rem;font-weight:500;color:var(--text-soft)}
+.ai-fab{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#0284C7 0%,#0D9488 52%,#F97316 100%);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -4px rgba(2,132,199,.58);border:2.5px solid rgba(255,255,255,.85);position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.ai-fab:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 16px 34px -4px rgba(2,132,199,.72)}
+.ai-fab::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(56,189,248,.48);animation:aiPulse 2.2s infinite;pointer-events:none}
+.ai-fab-dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#22C55E;border:2.5px solid #fff;box-shadow:0 0 8px rgba(34,197,94,.8)}
+@keyframes aiPulse{0%{transform:scale(.95);opacity:.85}70%{transform:scale(1.22);opacity:0}100%{transform:scale(1.22);opacity:0}}
+@keyframes aiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:600px){.ai-tip{display:none}.ai-fab{width:58px;height:58px}}
+
+/* Chat Drawer / Popup */
+.ai-panel{position:fixed;right:18px;bottom:92px;z-index:240;width:420px;max-width:calc(100vw - 24px);height:610px;max-height:calc(100vh - 112px);background:var(--surface);border:1.5px solid var(--border-strong);border-radius:22px;box-shadow:0 26px 64px -12px rgba(15,23,42,.45);display:none;flex-direction:column;overflow:hidden}
+.ai-panel.open{display:flex;animation:aiPop .2s cubic-bezier(.16,1,.3,1)}
+@keyframes aiPop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.ai-head{padding:14px 16px;background:linear-gradient(135deg,#0F172A,#0369A1 65%,#0D9488);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.ai-head-left{display:flex;align-items:center;gap:10px;min-width:0}
+.ai-ava{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex-shrink:0;border:1px solid rgba(255,255,255,.28)}
+.ai-name{font-weight:800;font-size:.96rem;line-height:1.2}
+.ai-mode-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.16);color:#E0F2FE;margin-top:2px}
+.ai-mode-badge.live{background:rgba(249,115,22,.32);color:#FFEDD5}
+.ai-head-btns{display:flex;gap:6px;flex-shrink:0}
+.ai-hbtn{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;font-size:.92rem;transition:.15s}
+.ai-hbtn:hover{background:rgba(255,255,255,.28)}
+
+/* Optional Gemini API Config Drawer */
+.ai-cfg{padding:12px 14px;background:var(--bg-alt);border-bottom:1px solid var(--border);font-size:.8rem;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.ai-cfg[hidden]{display:none}
+.ai-cfg-row{display:flex;gap:6px;flex-wrap:wrap}
+.ai-cfg input,.ai-cfg select{padding:8px 10px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:.82rem;font-family:var(--font-mono)}
+.ai-cfg input{flex:1;min-width:160px}
+.ai-cfg-note{font-size:.75rem;color:var(--text-muted);line-height:1.45}
+
+/* Messages */
+.ai-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.ai-msg{max-width:90%;padding:11px 14px;border-radius:16px;font-size:.88rem;line-height:1.55;word-break:break-word;box-shadow:var(--shadow-sm)}
+.ai-msg.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:5px;color:var(--text)}
+.ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,#0284C7,#0D9488);color:#fff;border-bottom-right-radius:5px}
+.ai-msg .ai-math{margin:7px 0;padding:8px 10px;border-radius:10px;background:var(--surface-soft);border-left:3.5px solid var(--accent);font-family:var(--font-mono);font-size:.81rem;color:var(--text);overflow-x:auto;line-height:1.55}
+.ai-msg .ai-ans{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--teal-soft);border:1px solid rgba(13,148,136,.32);font-weight:700;color:var(--text)}
+.ai-msg ul{padding-left:18px;margin:5px 0;display:grid;gap:3px}
+.ai-followups{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ai-fbtn{padding:5px 10px;border-radius:999px;font-size:.74rem;font-weight:700;background:var(--primary-soft);color:var(--primary);border:1px solid rgba(2,132,199,.28);transition:.15s}
+.ai-fbtn:hover{background:var(--primary);color:#fff}
+.ai-typing{display:inline-flex;gap:4px;align-items:center;padding:4px 2px}
+.ai-typing span{width:7px;height:7px;border-radius:50%;background:var(--primary);animation:aiDot 1.1s infinite ease-in-out}
+.ai-typing span:nth-child(2){animation-delay:.18s}
+.ai-typing span:nth-child(3){animation-delay:.36s}
+@keyframes aiDot{0%,80%,100%{transform:scale(.55);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+/* Tako-style Suggestion Chips Bar */
+.ai-chips{padding:8px 12px 6px;display:flex;gap:6px;overflow-x:auto;border-top:1px solid var(--border);background:var(--surface);flex-shrink:0;scrollbar-width:none}
+.ai-chips::-webkit-scrollbar{display:none}
+.ai-chip{flex:0 0 auto;padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--surface-soft);border:1px solid var(--border-strong);color:var(--text-muted);transition:.15s;white-space:nowrap}
+.ai-chip:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+
+/* Input Bar */
+.ai-foot{padding:10px 12px 12px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:flex-end;gap:8px;flex-shrink:0}
+.ai-in{flex:1;min-height:42px;max-height:110px;resize:none;padding:10px 12px;border-radius:13px;border:1.5px solid var(--border-strong);background:var(--surface-soft);color:var(--text);font:500 .88rem/1.4 var(--font-sans);outline:none}
+.ai-in:focus{border-color:var(--primary);background:var(--surface)}
+.ai-send,.ai-mic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;transition:.16s}
+.ai-mic{background:var(--surface-soft);border:1.5px solid var(--border-strong);color:var(--text-muted);font-size:1.05rem}
+.ai-mic:hover{border-color:var(--accent);color:var(--accent)}
+.ai-mic.rec{background:#EF4444;color:#fff;border-color:#EF4444}
+.ai-send{background:linear-gradient(135deg,#0284C7,#0D9488);color:#fff;font-size:1.05rem;font-weight:800;box-shadow:0 6px 14px -4px rgba(2,132,199,.5)}
+.ai-send:hover{transform:translateY(-1px)}
+
+@media(max-width:600px){
+  .ai-panel{right:8px;left:8px;bottom:8px;width:auto;height:86vh;max-height:86vh;border-radius:20px}
+}
+
   </style>
 </head>
 <body>
@@ -5302,6 +5376,951 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   renderVocabCards();
   renderSpeakingCards();
   showView('home', false);
+})();
+</script>
+
+
+  <!-- ==================== FLOATING TAKO-STYLE AI TUTOR ==================== -->
+  <div class="ai-fab-wrap" id="aiFabWrap">
+    <button type="button" class="ai-tip" id="aiTip">✨ Hỏi David giải toán<small>Cơ bản → Vận dụng cao</small></button>
+    <button type="button" class="ai-fab" id="aiFab" aria-label="Mở trợ lý AI giải toán" aria-expanded="false" title="Hỏi David giải toán">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M18 4L31 27.5H5L18 4Z" fill="rgba(255,255,255,0.22)" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="14.5" cy="19.5" r="2.1" fill="#FFFFFF"/>
+        <circle cx="21.5" cy="19.5" r="2.1" fill="#FFFFFF"/>
+        <path d="M15.2 23.4C16.2 24.4 19.8 24.4 20.8 23.4" stroke="#FDE047" stroke-width="2" stroke-linecap="round"/>
+        <path d="M29 5L30.2 8.2L33.4 9.4L30.2 10.6L29 13.8L27.8 10.6L24.6 9.4L27.8 8.2L29 5Z" fill="#FDE047"/>
+      </svg>
+      <span class="ai-fab-dot" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <aside class="ai-panel" id="aiPanel" role="dialog" aria-label="Trợ lý AI giải toán David">
+    <div class="ai-head">
+      <div class="ai-head-left">
+        <div class="ai-ava" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <path d="M18 5L30 27H6L18 5Z" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="14.6" cy="19.5" r="2" fill="#fff"/>
+            <circle cx="21.4" cy="19.5" r="2" fill="#fff"/>
+            <path d="M15.5 23.4C16.5 24.3 19.5 24.3 20.5 23.4" stroke="#FDE047" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ai-name">David • Trợ lý Toán 10</div>
+          <div class="ai-mode-badge" id="aiModeBadge">🟢 Smart Offline AI</div>
+        </div>
+      </div>
+      <div class="ai-head-btns">
+        <button type="button" class="ai-hbtn" id="aiCfgToggle" title="Kết nối Gemini AI thật (tùy chọn)">⚙️</button>
+        <button type="button" class="ai-hbtn" id="aiClearBtn" title="Bắt đầu cuộc trò chuyện mới">🗑️</button>
+        <button type="button" class="ai-hbtn" id="aiCloseBtn" title="Thu gọn">✕</button>
+      </div>
+    </div>
+
+    <!-- Optional Gemini API Config (BYOK, stored locally only) -->
+    <div class="ai-cfg" id="aiCfg" hidden>
+      <strong>⚡ Kết nối Gemini AI thật (Tùy chọn • Miễn phí)</strong>
+      <p class="ai-cfg-note">Mặc định web chạy <b>Smart Offline AI</b> (tự giải các bài Hệ thức lượng cơ bản &amp; nâng cao không cần mạng). Nếu muốn hỏi tự do mọi dạng toán/lý/hóa như Gemini &amp; ChatGPT, dán <b>Gemini API Key</b> (lấy miễn phí tại <i>aistudio.google.com</i>) — khóa chỉ lưu riêng trên máy bạn, không lộ lên GitHub.</p>
+      <div class="ai-cfg-row">
+        <input type="password" id="aiKeyIn" placeholder="Dán Gemini API Key (AIza...)" autocomplete="off" />
+        <select id="aiModelSel" aria-label="Chọn mô hình Gemini">
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        </select>
+      </div>
+      <div class="ai-cfg-row">
+        <button type="button" class="rm-btn active" id="aiSaveKey" style="padding:6px 12px;font-size:.78rem">Lưu &amp; Bật Gemini</button>
+        <button type="button" class="rm-btn" id="aiDelKey" style="padding:6px 12px;font-size:.78rem">Dùng lại Offline AI</button>
+      </div>
+      <div id="aiCfgMsg" style="font-size:.76rem;font-weight:700;color:var(--teal)"></div>
+    </div>
+
+    <div class="ai-msgs" id="aiMsgs" aria-live="polite"></div>
+
+    <div class="ai-chips" id="aiChips" aria-label="Gợi ý câu hỏi nhanh">
+      <button type="button" class="ai-chip" data-prompt="Cho tam giác ABC có b=8, c=10, diện tích S=20√3 và góc A tù. Tính cạnh a, bán kính R, r">🔥 Bài ngược góc tù</button>
+      <button type="button" class="ai-chip" data-prompt="Tam giác có 3 cạnh a=13, b=14, c=15. Tính diện tích S, bán kính R, r và 3 góc">📐 SSS: 13-14-15</button>
+      <button type="button" class="ai-chip" data-prompt="Đo chiều cao tháp từ 2 điểm cách nhau 40m, góc nâng 30 độ và 60 độ, tầm mắt 1.6m">🗼 Đo tháp 2 điểm</button>
+      <button type="button" class="ai-chip" data-prompt="Cho b^2 + c^2 - a^2 = bc. Tính góc A">🧠 Biến đổi đại số</button>
+      <button type="button" class="ai-chip" data-prompt="Cho cos A = -3/5 tính sin A, tan A, cot A">🧮 Từ cos tìm sin/tan</button>
+      <button type="button" class="ai-chip" data-prompt="Cho tôi 1 bài vận dụng cao có lời giải">⚡ Sinh bài nâng cao</button>
+      <button type="button" class="ai-chip" data-prompt="Giải thích bẫy sin^-1 và khi nào dùng Cosin hay Sin?">💡 Mẹo tránh bẫy</button>
+    </div>
+
+    <div class="ai-foot">
+      <button type="button" class="ai-mic" id="aiVoiceBtn" title="Nói câu hỏi bằng giọng nói">🎙️</button>
+      <textarea class="ai-in" id="aiIn" rows="1" placeholder="Nhập đề bài hoặc hỏi bất kỳ câu nào... (VD: b=5, c=8, A=60° tính a, R, m_a)"></textarea>
+      <button type="button" class="ai-send" id="aiSendBtn" aria-label="Gửi câu hỏi">➤</button>
+    </div>
+  </aside>
+
+
+<script>
+(() => {
+  'use strict';
+
+  const D = Math.PI / 180;
+  const KEY_API = 'triai_gemini_key_v1';
+  const KEY_MOD = 'triai_gemini_model_v1';
+
+  const $ = (id) => document.getElementById(id);
+  const fab = $('aiFab');
+  const tip = $('aiTip');
+  const panel = $('aiPanel');
+  const msgsEl = $('aiMsgs');
+  const inputEl = $('aiIn');
+  const sendBtn = $('aiSendBtn');
+  const voiceBtn = $('aiVoiceBtn');
+  const modeBadge = $('aiModeBadge');
+  const cfgBox = $('aiCfg');
+  const keyIn = $('aiKeyIn');
+  const modelSel = $('aiModelSel');
+  const cfgMsg = $('aiCfgMsg');
+
+  let chatHistory = [];
+  let lastGenerated = null;
+  let lastSolvedEnglish = '';
+
+  const fmt = (n, d = 2) => (!Number.isFinite(n) ? '—' : String(Number(n.toFixed(d))));
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function degToDMS(deg) {
+    const sec = Math.round(deg * 3600);
+    const d = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    return `${d}°${String(m).padStart(2, '0')}'${String(s).padStart(2, '0')}"`;
+  }
+
+  function getApiKey() { try { return (localStorage.getItem(KEY_API) || '').trim(); } catch (e) { return ''; } }
+  function getModel() { try { return localStorage.getItem(KEY_MOD) || 'gemini-2.5-flash'; } catch (e) { return 'gemini-2.5-flash'; } }
+
+  function updateModeUI() {
+    const hasKey = !!getApiKey();
+    modeBadge.classList.toggle('live', hasKey);
+    modeBadge.textContent = hasKey ? `✨ Gemini Live (${getModel()})` : '🟢 Smart Offline AI';
+    if (keyIn) keyIn.value = hasKey ? '••••••••••••••' : '';
+    if (modelSel) modelSel.value = getModel();
+  }
+
+  /* ==================== NUMERIC EXPRESSION PARSER ==================== */
+  // Parses strings like "20√3", "20 căn 3", "-3/5", "3,2", "sqrt(2)/2", "12*sqrt(3)"
+  function parseMathVal(raw) {
+    if (raw === undefined || raw === null) return NaN;
+    let s = String(raw).trim()
+      .replace(/,/g, '.')
+      .replace(/[−–—]/g, '-')
+      .replace(/căn\s*bậc\s*hai\s*(của\s*)?/gi, '√')
+      .replace(/căn\s*/gi, '√')
+      .replace(/can\s*/gi, '√')
+      .replace(/sqrt\s*\(([^)]+)\)/gi, '√$1')
+      .replace(/sqrt\s*/gi, '√')
+      .replace(/×|·|\*/g, '*')
+      .replace(/\s+/g, '');
+
+    // Handle division a/b
+    const parts = s.split('/');
+    if (parts.length === 2) {
+      const n1 = parseTerm(parts[0]), n2 = parseTerm(parts[1]);
+      return n2 !== 0 ? n1 / n2 : NaN;
+    }
+    return parseTerm(s);
+  }
+
+  function parseTerm(t) {
+    if (!t) return NaN;
+    // Pattern like -20√3 or 20*√3 or √3
+    const m = t.match(/^([+-]?)(\d*\.?\d*)\*?√(\d+\.?\d*)$/);
+    if (m) {
+      const sign = m[1] === '-' ? -1 : 1;
+      const coeff = m[2] === '' ? 1 : parseFloat(m[2]);
+      return sign * coeff * Math.sqrt(parseFloat(m[3]));
+    }
+    const v = parseFloat(t);
+    return Number.isFinite(v) ? v : NaN;
+  }
+
+  /* ==================== SMART OFFLINE MATH SOLVER ENGINE ==================== */
+  function extractNamedValue(text, patterns) {
+    const valPat = '([+-]?\\d*(?:[.,]\\d+)?\\s*(?:\\*?\\s*(?:√|căn\\s*|can\\s*|sqrt\\s*\\(?)\\d+(?:[.,]\\d+)?\\)?|\\d+(?:[.,]\\d+)?)(?:\\s*\\/\\s*(?:(?:√|căn\\s*|can\\s*)?\\d+(?:[.,]\\d+)?))?)';
+    for (const p of patterns) {
+      const re = new RegExp(p + '\\s*(?:=|bằng|là|:)?\\s*' + valPat, 'i');
+      const m = text.match(re);
+      if (m && m[1]) {
+        const val = parseMathVal(m[1]);
+        if (Number.isFinite(val)) return val;
+      }
+    }
+    return null;
+  }
+
+  function buildFullTriangleReport(a, b, c, A, B, C, introTitle, firstSteps) {
+    const p = (a + b + c) / 2;
+    const S = Math.sqrt(Math.max(0, p * (p - a) * (p - b) * (p - c)));
+    const R = S > 1e-9 ? (a * b * c) / (4 * S) : NaN;
+    const r = p > 1e-9 ? S / p : NaN;
+    const ha = (2 * S) / a, hb = (2 * S) / b, hc = (2 * S) / c;
+    const ma = Math.sqrt(Math.max(0, (b * b + c * c) / 2 - (a * a) / 4));
+    const mb = Math.sqrt(Math.max(0, (a * a + c * c) / 2 - (b * b) / 4));
+    const mc = Math.sqrt(Math.max(0, (a * a + b * b) / 2 - (c * c) / 4));
+
+    const maxAng = Math.max(A, B, C);
+    const triType = Math.abs(maxAng - 90) < 0.08 ? 'Tam giác vuông (Right triangle)'
+      : maxAng > 90 ? 'Tam giác tù (Obtuse triangle)'
+      : 'Tam giác nhọn (Acute triangle)';
+
+    lastSolvedEnglish = `In triangle ABC, we have a ≈ ${fmt(a)}, b ≈ ${fmt(b)}, c ≈ ${fmt(c)}, with angles A ≈ ${fmt(A)}°, B ≈ ${fmt(B)}°, and C ≈ ${fmt(C)}°. The area is S ≈ ${fmt(S)}, the circumradius is R ≈ ${fmt(R)}, and the inradius is r ≈ ${fmt(r)}.`;
+
+    return {
+      html: `
+        <strong>📐 ${introTitle}</strong>
+        <div class="ai-math">${firstSteps.join('<br>')}</div>
+        <div><b>Các đại lượng liên quan (Cơ bản &amp; Nâng cao):</b></div>
+        <ul>
+          <li><b>3 cạnh:</b> a ≈ ${fmt(a)}, b ≈ ${fmt(b)}, c ≈ ${fmt(c)}</li>
+          <li><b>3 góc:</b> A ≈ ${fmt(A)}° (${degToDMS(A)}), B ≈ ${fmt(B)}°, C ≈ ${fmt(C)}° → <b>${triType}</b></li>
+          <li><b>Diện tích &amp; Nửa chu vi:</b> p ≈ ${fmt(p)} ⇒ <b>S ≈ ${fmt(S)}</b></li>
+          <li><b>Bán kính ngoại tiếp &amp; nội tiếp:</b> <b>R ≈ ${fmt(R)}</b> | <b>r ≈ ${fmt(r)}</b></li>
+          <li><b>Đường cao:</b> h<sub>a</sub> ≈ ${fmt(ha)}, h<sub>b</sub> ≈ ${fmt(hb)}, h<sub>c</sub> ≈ ${fmt(hc)}</li>
+          <li><b>Đường trung tuyến:</b> m<sub>a</sub> ≈ ${fmt(ma)}, m<sub>b</sub> ≈ ${fmt(mb)}, m<sub>c</sub> ≈ ${fmt(mc)}</li>
+        </ul>
+        <div class="ai-ans">✅ Tóm tắt: a ≈ ${fmt(a)} | S ≈ ${fmt(S)} | R ≈ ${fmt(R)} | r ≈ ${fmt(r)}</div>
+      `,
+      followups: ['Viết lời giải trên bằng tiếng Anh CLIL', 'Cho tôi 1 bài nâng cao tương tự']
+    };
+  }
+
+  function generateHardChallenge() {
+    const kind = rnd(0, 4);
+    if (kind === 0) {
+      const b = rnd(5, 10), c = rnd(6, 12);
+      const obtuse = rnd(0, 1) === 1;
+      const A = obtuse ? 120 : 60;
+      const S = 0.5 * b * c * Math.sin(A * D);
+      const a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D));
+      const R = a / (2 * Math.sin(A * D));
+      lastGenerated = {
+        q: `Cho tam giác ABC có b = ${b}, c = ${c}, diện tích S = ${fmt(S)} và góc A ${obtuse ? 'TÙ (> 90°)' : 'NHỌN (< 90°)'}. Tính cạnh a và bán kính đường tròn ngoại tiếp R.`,
+        sol: `
+          <strong>📖 Lời giải chi tiết (Bài toán ngược + Bẫy góc ${obtuse ? 'tù' : 'nhọn'}):</strong>
+          <div class="ai-math">
+            1) S = ½·b·c·sin A ⇒ sin A = 2S / (bc) ≈ ${(2 * S / (b * c)).toFixed(4)}<br>
+            2) Vì góc A ${obtuse ? 'TÙ nên chọn A = 180° − 60° = 120° (cos A = −0.5)' : 'NHỌN nên chọn A = 60° (cos A = 0.5)'}<br>
+            3) Định lý Cosin: a² = ${b}² + ${c}² − 2·${b}·${c}·(${obtuse ? '−0.5' : '0.5'}) = ${fmt(a * a)} ⇒ a ≈ ${fmt(a)}<br>
+            4) Định lý Sin: R = a / (2·sin ${A}°) ≈ ${fmt(R)}
+          </div>
+          <div class="ai-ans">✅ Đáp số: a ≈ ${fmt(a)} và R ≈ ${fmt(R)}</div>
+        `
+      };
+    } else if (kind === 1) {
+      const triples = [[13, 14, 15], [7, 8, 9], [10, 11, 13], [8, 10, 12]];
+      const [a, b, c] = triples[rnd(0, triples.length - 1)];
+      const p = (a + b + c) / 2;
+      const S = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+      const R = (a * b * c) / (4 * S), r = S / p;
+      const ma = Math.sqrt((b * b + c * c) / 2 - (a * a) / 4);
+      lastGenerated = {
+        q: `Cho tam giác ABC có ba cạnh a = ${a}, b = ${b}, c = ${c}. Tính diện tích S, bán kính ngoại tiếp R, nội tiếp r và độ dài đường trung tuyến mₐ.`,
+        sol: `
+          <strong>📖 Lời giải chi tiết (Chuỗi Hê-rông → R, r, mₐ):</strong>
+          <div class="ai-math">
+            1) Nửa chu vi p = (${a} + ${b} + ${c}) / 2 = ${fmt(p)}<br>
+            2) Hê-rông: S = √[${fmt(p)}·${fmt(p - a)}·${fmt(p - b)}·${fmt(p - c)}] ≈ ${fmt(S)}<br>
+            3) R = abc / (4S) ≈ ${fmt(R)} | r = S / p ≈ ${fmt(r)}<br>
+            4) mₐ = √[(${b}² + ${c}²)/2 − ${a}²/4] ≈ ${fmt(ma)}
+          </div>
+          <div class="ai-ans">✅ S ≈ ${fmt(S)} | R ≈ ${fmt(R)} | r ≈ ${fmt(r)} | mₐ ≈ ${fmt(ma)}</div>
+        `
+      };
+    } else if (kind === 2) {
+      const d = rnd(25, 60);
+      const [a1, a2] = [[30, 60], [25, 45], [30, 50], [35, 55]][rnd(0, 3)];
+      const eye = 1.6;
+      const m2t = d * Math.sin(a1 * D) / Math.sin((a2 - a1) * D);
+      const H = m2t * Math.sin(a2 * D) + eye;
+      lastGenerated = {
+        q: `Đứng tại hai vị trí M₁, M₂ thẳng hàng với chân một ngọn hải đăng và cách nhau d = ${d} m, người đo (tầm mắt cao 1,6 m) đo được góc nâng lên đỉnh lần lượt là ${a1}° và ${a2}°. Tính chiều cao H của ngọn hải đăng.`,
+        sol: `
+          <strong>📖 Lời giải chi tiết (Đo đạc thực địa 2 vị trí):</strong>
+          <div class="ai-math">
+            1) Góc tại đỉnh T: ∠M₁TM₂ = ${a2}° − ${a1}° = ${a2 - a1}° (tính chất góc ngoài)<br>
+            2) Định lý Sin trong ΔM₁M₂T: M₂T = ${d}·sin ${a1}° / sin ${a2 - a1}° ≈ ${fmt(m2t)} m<br>
+            3) Chiều cao từ tầm mắt: h = M₂T·sin ${a2}° ≈ ${fmt(H - eye)} m<br>
+            4) Tổng chiều cao hải đăng: H = h + 1,6 ≈ ${fmt(H)} m
+          </div>
+          <div class="ai-ans">✅ Chiều cao ngọn hải đăng H ≈ ${fmt(H)} m</div>
+        `
+      };
+    } else if (kind === 3) {
+      const cases = [
+        ['b² + c² − a² = bc', '1/2', '60°'],
+        ['b² + c² − a² = −bc', '−1/2', '120°'],
+        ['a² = b² + c² − √2·bc', '√2/2', '45°'],
+        ['a² = b² + c² + √3·bc', '−√3/2', '150°']
+      ];
+      const [expr, cosStr, degStr] = cases[rnd(0, cases.length - 1)];
+      lastGenerated = {
+        q: `Trong tam giác ABC có các cạnh thỏa mãn hệ thức: ${expr}. Hãy tìm số đo chính xác của góc A.`,
+        sol: `
+          <strong>📖 Lời giải chi tiết (Biến đổi đại số → Hệ quả Cosin):</strong>
+          <div class="ai-math">
+            1) Từ giả thiết suy ra b² + c² − a² = (${cosStr}) · 2bc<br>
+            2) Chia cả hai vế cho 2bc: cos A = (b² + c² − a²) / (2bc) = ${cosStr}<br>
+            3) Suy ra góc A = ${degStr}
+          </div>
+          <div class="ai-ans">✅ Góc A = ${degStr}</div>
+        `
+      };
+    } else {
+      const b = rnd(5, 10), c = rnd(5, 10), A = [60, 120][rnd(0, 1)];
+      const aSq = b * b + c * c - 2 * b * c * Math.cos(A * D);
+      const a = Math.sqrt(aSq);
+      const ha = (b * c * Math.sin(A * D)) / a;
+      lastGenerated = {
+        q: `Cho tam giác ABC có b = ${b}, c = ${c}, góc A = ${A}°. Tính độ dài đường cao hₐ kẻ từ đỉnh A.`,
+        sol: `
+          <strong>📖 Lời giải chi tiết (Kết hợp Cosin + 2 công thức Diện tích):</strong>
+          <div class="ai-math">
+            1) Định lý Cosin: a = √(${b}² + ${c}² − 2·${b}·${c}·cos ${A}°) ≈ ${fmt(a)}<br>
+            2) Diện tích: S = ½·${b}·${c}·sin ${A}° ≈ ${fmt(0.5 * b * c * Math.sin(A * D))}<br>
+            3) Từ S = ½·a·hₐ ⇒ hₐ = 2S / a ≈ ${fmt(ha)}
+          </div>
+          <div class="ai-ans">✅ Đường cao hₐ ≈ ${fmt(ha)}</div>
+        `
+      };
+    }
+
+    return {
+      html: `<strong>⚡ Thử thách Vận dụng cao dành cho bạn:</strong><div class="ai-math">${lastGenerated.q}</div><p>Hãy thử bấm máy tính nháp trước, rồi bấm nút bên dưới hoặc gõ <b>"giải"</b> để xem từng bước nhé!</p>`,
+      followups: ['Xem lời giải chi tiết', 'Đổi bài nâng cao khác']
+    };
+  }
+
+  function solveOfflineAI(rawText) {
+    const text = rawText.trim();
+    const low = text.toLowerCase();
+
+    // 0. Follow-up: Solve last generated problem or English CLIL summary
+    if (lastGenerated && /^(xem lời giải|lời giải|giải|đáp án|giải đi|solution)/i.test(low)) {
+      const sol = lastGenerated.sol;
+      lastGenerated = null;
+      return { html: sol, followups: ['Cho tôi 1 bài nâng cao khác', 'Mẹo bấm Casio tránh sai số'] };
+    }
+    if (lastSolvedEnglish && /(tiếng anh|english|clil|thuyết trình)/i.test(low) && low.length < 70) {
+      return {
+        html: `<strong>🗣️ Mẫu thuyết trình CLIL (English) cho bài vừa giải:</strong><div class="ai-math">“${lastSolvedEnglish}”</div><p>Bạn có thể mở <b>📖 Cuốn từ điển → 🎙️ Pronunciation</b> để luyện đọc chuẩn các từ <i>Law of Cosines, circumradius, approximately</i>.</p>`,
+        followups: ['Cho tôi 1 bài nâng cao khác']
+      };
+    }
+
+    // 1. Generate advanced problem on demand
+    if (/(cho.*bài|tạo.*bài|tạo.*đề|bài.*nâng cao|vận dụng cao|bài.*khó|đổi bài|thử thách)/i.test(low) && !/[=:]\s*\d/.test(low)) {
+      return generateHardChallenge();
+    }
+
+    // 2. Algebraic Cosine Recognition (e.g., b^2 + c^2 - a^2 = bc, a^2 = b^2 + c^2 + bc)
+    if (/(b\^?2|b²).*(c\^?2|c²).*(a\^?2|a²)|(a\^?2|a²).*(b\^?2|b²).*(c\^?2|c²)/i.test(low)) {
+      let cosA = null;
+      const clean = low.replace(/\s+/g, '').replace(/²/g, '^2').replace(/[−–]/g, '-');
+      if (clean.includes('b^2+c^2-a^2=')) {
+        const rhs = clean.split('b^2+c^2-a^2=')[1].replace(/\*?bc.*/, '');
+        const k = rhs === '' || rhs === '+' ? 1 : rhs === '-' ? -1 : parseMathVal(rhs);
+        if (Number.isFinite(k)) cosA = k / 2;
+      } else if (clean.includes('a^2=b^2+c^2')) {
+        const rest = clean.split('a^2=b^2+c^2')[1].replace(/\*?bc.*/, '');
+        const k = rest === '+' ? 1 : rest === '-' ? -1 : parseMathVal(rest);
+        if (Number.isFinite(k)) cosA = -k / 2;
+      }
+      if (cosA !== null && Math.abs(cosA) <= 1) {
+        const deg = Math.acos(clamp(cosA, -1, 1)) / D;
+        return {
+          html: `
+            <strong>🧠 Nhận diện hệ thức đại số → Hệ quả Định lý Cosin:</strong>
+            <div class="ai-math">
+              1) Áp dụng hệ quả: cos A = (b² + c² − a²) / (2bc)<br>
+              2) Thay giả thiết đề bài ta rút gọn được: cos A = ${fmt(cosA, 4)}<br>
+              3) Bấm SHIFT + cos(${fmt(cosA, 4)}) ⇒ <b>∠A = ${fmt(deg)}°</b>
+            </div>
+            <div class="ai-ans">✅ Kết luận: Số đo góc A = ${fmt(deg)}° (${deg < 90 ? 'Góc nhọn' : deg > 90 ? 'Góc tù' : 'Góc vuông'})</div>
+          `,
+          followups: ['Cho tôi 1 bài nâng cao tương tự', 'Quy tắc xét góc nhọn / tù']
+        };
+      }
+    }
+
+    // 3. 2-Point Elevation Height Problem (tháp / tòa nhà / cột cờ / chiều cao + 2 góc nâng)
+    if (/(tháp|tòa nhà|cột cờ|hải đăng|góc nâng|2 điểm|hai điểm|hai vị trí)/i.test(low)) {
+      const angs = [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:°|độ|deg)/gi)].map((m) => parseMathVal(m[1]));
+      const dists = [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:m\b|mét|met)/gi)].map((m) => parseMathVal(m[1]));
+      if (angs.length >= 2 && dists.length >= 1) {
+        const a1 = Math.min(angs[0], angs[1]), a2 = Math.max(angs[0], angs[1]);
+        const eyeM = text.match(/(?:tầm mắt|cao|mắt)\D{0,12}(\d+(?:[.,]\d+)?)\s*m/i);
+        const eye = eyeM ? parseMathVal(eyeM[1]) : 0;
+        const d = dists.find((v) => Math.abs(v - eye) > 1e-6) || dists[0];
+        if (a2 > a1 && a1 > 0 && a2 < 90 && d > 0) {
+          const apex = a2 - a1;
+          const m2t = d * Math.sin(a1 * D) / Math.sin(apex * D);
+          const h = m2t * Math.sin(a2 * D);
+          const H = h + eye;
+          return {
+            html: `
+              <strong>🗼 Giải bài toán đo chiều cao từ 2 vị trí (Định lý Sin):</strong>
+              <div class="ai-math">
+                • Dữ kiện: d = ${fmt(d)} m, góc nâng α₁ = ${fmt(a1)}°, α₂ = ${fmt(a2)}°${eye > 0 ? `, tầm mắt = ${fmt(eye)} m` : ''}<br>
+                1) Góc tại đỉnh T: ∠M₁TM₂ = α₂ − α₁ = ${fmt(a2)}° − ${fmt(a1)}° = ${fmt(apex)}°<br>
+                2) Định lý Sin trong ΔM₁M₂T: M₂T = d·sin α₁ / sin(α₂ − α₁) ≈ ${fmt(m2t)} m<br>
+                3) Độ cao h = M₂T·sin α₂ ≈ ${fmt(h)} m${eye > 0 ? `<br>4) Cộng tầm mắt: H = ${fmt(h)} + ${fmt(eye)} ≈ ${fmt(H)} m` : ''}
+              </div>
+              <div class="ai-ans">✅ Chiều cao công trình H ≈ ${fmt(H)} m</div>
+            `,
+            followups: ['Cho bài đo đạc nâng cao khác', 'Mở phòng Lab Giác kế số ở đâu?']
+          };
+        }
+      }
+    }
+
+    // 4. River Width Triangulation (sông / bờ sông + baseline + 2 angles)
+    if (/(sông|bờ sông|chiều rộng|khúc sông)/i.test(low)) {
+      const angs = [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:°|độ|deg)/gi)].map((m) => parseMathVal(m[1]));
+      const cVal = extractNamedValue(text, ['AB', 'c', 'đoạn chuẩn', 'cách nhau']) ||
+        ([...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:m\b|mét)/gi)].map((m) => parseMathVal(m[1]))[0] || null);
+      if (angs.length >= 2 && cVal && angs[0] + angs[1] < 180) {
+        const [al, be] = angs;
+        const ga = 180 - al - be;
+        const ac = cVal * Math.sin(be * D) / Math.sin(ga * D);
+        const h = ac * Math.sin(al * D);
+        return {
+          html: `
+            <strong>🌊 Giải bài toán đo chiều rộng khúc sông (Triangulation):</strong>
+            <div class="ai-math">
+              1) Góc tại điểm C bên kia bờ: ∠C = 180° − (${fmt(al)}° + ${fmt(be)}°) = ${fmt(ga)}°<br>
+              2) Định lý Sin: AC = AB·sin B / sin C = ${fmt(cVal)}·sin ${fmt(be)}° / sin ${fmt(ga)}° ≈ ${fmt(ac)} m<br>
+              3) Chiều rộng khúc sông: h = AC·sin A ≈ ${fmt(h)} m
+            </div>
+            <div class="ai-ans">✅ Chiều rộng khúc sông h ≈ ${fmt(h)} m</div>
+          `,
+          followups: ['Cho tôi 1 bài nâng cao khác']
+        };
+      }
+    }
+
+    // 5. Trig Identity: Given cos A = ..., sin A = ..., or tan A = ...
+    const trigGiven = text.match(/\b(sin|cos|tan|cot)\s*[a-zA-Zαβ]?\s*=\s*([+-]?\d*(?:[.,]\d+)?(?:\s*\*?\s*(?:√|căn\s*|can\s*)\d+(?:[.,]\d+)?)?(?:\s*\/\s*(?:(?:√|căn\s*|can\s*)?\d+(?:[.,]\d+)?))?)/i);
+    if (trigGiven && !/\b[abc]\s*=/.test(low)) {
+      const fn = trigGiven[1].toLowerCase();
+      const val = parseMathVal(trigGiven[2]);
+      if (Number.isFinite(val)) {
+        if (fn === 'cos' && Math.abs(val) <= 1) {
+          const sinV = Math.sqrt(Math.max(0, 1 - val * val));
+          const deg = Math.acos(clamp(val, -1, 1)) / D;
+          const tanV = Math.abs(val) < 1e-9 ? 'Không xác định' : fmt(sinV / val, 4);
+          const cotV = Math.abs(sinV) < 1e-9 ? 'Không xác định' : fmt(val / sinV, 4);
+          return {
+            html: `
+              <strong>🧮 Tính giá trị lượng giác khi biết cos α = ${fmt(val, 4)}:</strong>
+              <div class="ai-math">
+                1) Vì 0° ≤ α ≤ 180° nên sin α ≥ 0<br>
+                2) sin α = √(1 − cos²α) = √(1 − (${fmt(val, 4)})²) ≈ <b>${fmt(sinV, 4)}</b><br>
+                3) tan α = sin α / cos α ≈ <b>${tanV}</b> | cot α = cos α / sin α ≈ <b>${cotV}</b><br>
+                4) Góc α ≈ <b>${fmt(deg)}°</b> (${deg > 90 ? 'Góc tù' : deg < 90 ? 'Góc nhọn' : 'Góc vuông'})
+              </div>
+              <div class="ai-ans">✅ sin α ≈ ${fmt(sinV, 4)} | tan α ≈ ${tanV} | α ≈ ${fmt(deg)}°</div>
+            `,
+            followups: ['Giải thích quy tắc Sin bù', 'Cho bài vận dụng cao']
+          };
+        }
+        if (fn === 'sin' && val >= 0 && val <= 1) {
+          const isObtuse = /(tù|obtuse|> ?90)/i.test(low);
+          const isAcute = /(nhọn|acute|< ?90)/i.test(low);
+          const cosAbs = Math.sqrt(Math.max(0, 1 - val * val));
+          const a1 = Math.asin(clamp(val, 0, 1)) / D;
+          const a2 = 180 - a1;
+          const note = isObtuse ? `Vì góc tù ⇒ cos α = −${fmt(cosAbs, 4)}, α ≈ ${fmt(a2)}°`
+            : isAcute ? `Vì góc nhọn ⇒ cos α = +${fmt(cosAbs, 4)}, α ≈ ${fmt(a1)}°`
+            : `Có 2 trường hợp (vì "Sin bù"):<br>• Nếu nhọn: cos α = +${fmt(cosAbs, 4)} (α ≈ ${fmt(a1)}°)<br>• Nếu tù: cos α = −${fmt(cosAbs, 4)} (α ≈ ${fmt(a2)}°)`;
+          return {
+            html: `
+              <strong>🧮 Tính giá trị lượng giác khi biết sin α = ${fmt(val, 4)}:</strong>
+              <div class="ai-math">
+                1) cos²α = 1 − sin²α = ${fmt(1 - val * val, 4)} ⇒ |cos α| ≈ ${fmt(cosAbs, 4)}<br>
+                2) ${note}
+              </div>
+              <div class="ai-ans">✅ |cos α| ≈ ${fmt(cosAbs, 4)} (Chú ý xét điều kiện góc nhọn hay tù!)</div>
+            `,
+            followups: ['Giải thích bẫy sin⁻¹', 'Cho bài nâng cao']
+          };
+        }
+      }
+    }
+
+    // 6. Direct Trig Expression Evaluation (e.g., "sin 150°", "tan 135° + cos 60°")
+    const trigCalls = [...text.matchAll(/\b(sin|cos|tan|cot)\s*\(?\s*(\d+(?:[.,]\d+)?)\s*(?:°|độ)?\s*\)?/gi)];
+    if (trigCalls.length >= 1 && !/\b(a|b|c|AB|AC|BC|OA|OB)\s*=/.test(text)) {
+      const lines = [];
+      let exprForSum = text;
+      trigCalls.forEach((m) => {
+        const fn = m[1].toLowerCase(), deg = parseMathVal(m[2]);
+        let v = fn === 'sin' ? Math.sin(deg * D) : fn === 'cos' ? Math.cos(deg * D) : fn === 'tan' ? (deg === 90 ? NaN : Math.tan(deg * D)) : (deg === 0 || deg === 180 ? NaN : 1 / Math.tan(deg * D));
+        lines.push(`${fn}(${fmt(deg)}°) = ${Number.isFinite(v) ? fmt(v, 4) : 'Không xác định'}`);
+      });
+      return {
+        html: `<strong>⚡ Tính nhanh giá trị lượng giác:</strong><div class="ai-math">${lines.join('<br>')}</div><p>Gợi ý nhớ nhanh: góc bù 180° − α thì chỉ <b>sin giữ nguyên dấu dương</b>; cos, tan, cot đổi sang dấu âm.</p>`,
+        followups: ['Bảng giá trị lượng giác đặc biệt', 'Cho bài tập nâng cao']
+      };
+    }
+
+    // 7. Triangle Equations: Extract sides (a,b,c / AB,AC,BC / OA,OB), angles (A,B,C / O), Area S, Radius R
+    let a = extractNamedValue(text, ['\\ba\\b', '\\bBC\\b']);
+    let b = extractNamedValue(text, ['\\bb\\b', '\\bAC\\b', '\\bOA\\b']);
+    let c = extractNamedValue(text, ['\\bc\\b', '\\bAB\\b', '\\bOB\\b']);
+    let A = extractNamedValue(text, ['góc\\s*A\\b', '∠A\\b', '\\bA\\b(?=\\s*=)', 'góc\\s*O\\b', '∠O\\b', '\\bO\\b(?=\\s*=)']);
+    let B = extractNamedValue(text, ['góc\\s*B\\b', '∠B\\b', '\\bB\\b(?=\\s*=)']);
+    let C = extractNamedValue(text, ['góc\\s*C\\b', '∠C\\b', '\\bC\\b(?=\\s*=)']);
+    const S_given = extractNamedValue(text, ['diện tích\\s*S?', '\\bS\\b']);
+    const R_given = extractNamedValue(text, ['bán kính ngoại tiếp\\s*R?', '\\bR\\b(?=\\s*=)']);
+
+    // Reverse Area Problem: S + 2 sides (e.g., b=8, c=10, S=20√3, góc A tù)
+    if (S_given && S_given > 0) {
+      const pairs = [
+        { s1: b, s2: c, s1n: 'b', s2n: 'c', outn: 'a', angn: 'A' },
+        { s1: a, s2: c, s1n: 'a', s2n: 'c', outn: 'b', angn: 'B' },
+        { s1: a, s2: b, s1n: 'a', s2n: 'b', outn: 'c', angn: 'C' }
+      ];
+      const hit = pairs.find((p) => p.s1 > 0 && p.s2 > 0);
+      if (hit) {
+        const sinAng = (2 * S_given) / (hit.s1 * hit.s2);
+        if (sinAng > 1 + 1e-6) {
+          return { html: `<strong>⚠️ Dữ kiện không tồn tại tam giác!</strong><p>Tính được sin ${hit.angn} = 2S/(${hit.s1n}${hit.s2n}) ≈ ${fmt(sinAng, 3)} &gt; 1 (vô lý vì sin ≤ 1).</p>` };
+        }
+        const aAcute = Math.asin(clamp(sinAng, 0, 1)) / D;
+        const aObtuse = 180 - aAcute;
+        const wantObtuse = /(tù|obtuse|> ?90)/i.test(low);
+        const wantAcute = /(nhọn|acute|< ?90)/i.test(low);
+
+        const solveForAng = (angDeg, label) => {
+          const opp = Math.sqrt(hit.s1 * hit.s1 + hit.s2 * hit.s2 - 2 * hit.s1 * hit.s2 * Math.cos(angDeg * D));
+          const R = opp / (2 * Math.sin(angDeg * D));
+          const p = (opp + hit.s1 + hit.s2) / 2;
+          const r = S_given / p;
+          return `<b>${label} (∠${hit.angn} ≈ ${fmt(angDeg)}°, cos ${hit.angn} ≈ ${fmt(Math.cos(angDeg * D), 4)}):</b><br>` +
+            `• ${hit.outn} = √(${fmt(hit.s1)}² + ${fmt(hit.s2)}² − 2·${fmt(hit.s1)}·${fmt(hit.s2)}·cos ${fmt(angDeg)}°) ≈ <b>${fmt(opp)}</b><br>` +
+            `• R = ${hit.outn}/(2·sin ${hit.angn}) ≈ <b>${fmt(R)}</b> | r = S/p ≈ <b>${fmt(r)}</b>`;
+        };
+
+        let body = `1) Từ S = ½·${hit.s1n}·${hit.s2n}·sin ${hit.angn} ⇒ sin ${hit.angn} = 2·${fmt(S_given)} / (${fmt(hit.s1)}·${fmt(hit.s2)}) ≈ ${fmt(sinAng, 4)}<br>`;
+        if (wantObtuse) {
+          body += `2) Vì đề cho góc ${hit.angn} <b>TÙ</b> ⇒ ∠${hit.angn} = 180° − ${fmt(aAcute)}° ≈ ${fmt(aObtuse)}°<br>` + solveForAng(aObtuse, 'Kết quả góc tù');
+        } else if (wantAcute) {
+          body += `2) Vì đề cho góc ${hit.angn} <b>NHỌN</b> ⇒ ∠${hit.angn} ≈ ${fmt(aAcute)}°<br>` + solveForAng(aAcute, 'Kết quả góc nhọn');
+        } else {
+          body += `2) Đề không nêu góc nhọn hay tù nên xét đủ <b>2 trường hợp</b>:<br>` +
+            solveForAng(aAcute, 'TH1 — Góc nhọn') + '<br>' + solveForAng(aObtuse, 'TH2 — Góc tù');
+        }
+        return {
+          html: `<strong>🔥 Giải bài toán ngược biết Diện tích S (Vận dụng cao):</strong><div class="ai-math">${body}</div>`,
+          followups: ['Cho tôi 1 bài nâng cao tương tự', 'Tại sao sin A lại ra 2 góc?']
+        };
+      }
+    }
+
+    // Special 1-side + opposite angle + Law of Sines (e.g., a=6, A=30° tính R)
+    const oppPairs = [[a, A, 'a', 'A'], [b, B, 'b', 'B'], [c, C, 'c', 'C']];
+    const knownSidesCnt = [a, b, c].filter((x) => x > 0).length;
+    const knownAngsCnt = [A, B, C].filter((x) => x > 0 && x < 180).length;
+    if (knownSidesCnt === 1 && knownAngsCnt === 1) {
+      const hit = oppPairs.find(([s, ang]) => s > 0 && ang > 0 && ang < 180);
+      if (hit) {
+        const [sv, av, sn, an] = hit;
+        const R = sv / (2 * Math.sin(av * D));
+        return {
+          html: `<strong>📐 Áp dụng Định lý Sin tìm bán kính ngoại tiếp R:</strong><div class="ai-math">${sn} / sin ${an} = 2R ⇒ R = ${fmt(sv)} / (2·sin ${fmt(av)}°) ≈ <b>${fmt(R)}</b></div><div class="ai-ans">✅ Bán kính ngoại tiếp R ≈ ${fmt(R)} (Đường kính 2R ≈ ${fmt(2 * R)})</div>`,
+          followups: ['Cho bài nâng cao kết hợp Cosin & Sin']
+        };
+      }
+    }
+    if (R_given > 0 && knownAngsCnt >= 1 && knownSidesCnt === 0) {
+      const hit = [[A, 'a', 'A'], [B, 'b', 'B'], [C, 'c', 'C']].find(([ang]) => ang > 0 && ang < 180);
+      if (hit) {
+        const [av, sn, an] = hit;
+        const sv = 2 * R_given * Math.sin(av * D);
+        return {
+          html: `<strong>📐 Áp dụng Định lý Sin từ bán kính R:</strong><div class="ai-math">${sn} = 2R·sin ${an} = 2·${fmt(R_given)}·sin ${fmt(av)}° ≈ <b>${fmt(sv)}</b></div><div class="ai-ans">✅ Độ dài cạnh ${sn} ≈ ${fmt(sv)}</div>`,
+          followups: ['Cho bài vận dụng cao']
+        };
+      }
+    }
+
+    // Fallback: If user typed 3 bare numbers after "3 cạnh" (e.g., "tam giác 5 6 7")
+    if (knownSidesCnt === 0 && knownAngsCnt === 0 && /(cạnh|tam giác|sss)/i.test(low)) {
+      const nums = [...text.matchAll(/\b\d+(?:[.,]\d+)?\b/g)].map((m) => parseMathVal(m[0])).filter((v) => v > 0);
+      if (nums.length === 3) { [a, b, c] = nums; }
+    }
+
+    // SSS Solver
+    if (a > 0 && b > 0 && c > 0) {
+      if (a + b <= c || a + c <= b || b + c <= a) {
+        return { html: `<strong>⚠️ Không tồn tại tam giác!</strong><p>Ba cạnh ${fmt(a)}, ${fmt(b)}, ${fmt(c)} vi phạm <b>Bất đẳng thức tam giác</b> (tổng hai cạnh bất kỳ phải lớn hơn cạnh còn lại).</p>` };
+      }
+      const cosA = clamp((b * b + c * c - a * a) / (2 * b * c), -1, 1);
+      const cosB = clamp((a * a + c * c - b * b) / (2 * a * c), -1, 1);
+      const A_ = Math.acos(cosA) / D, B_ = Math.acos(cosB) / D, C_ = 180 - A_ - B_;
+      return buildFullTriangleReport(a, b, c, A_, B_, C_, 'Giải tam giác biết 3 cạnh (SSS — Hệ quả Cosin & Hê-rông)', [
+        `1) cos A = (${fmt(b)}² + ${fmt(c)}² − ${fmt(a)}²) / (2·${fmt(b)}·${fmt(c)}) = ${fmt(cosA, 4)} ⇒ A ≈ ${fmt(A_)}°`,
+        `2) cos B = (${fmt(a)}² + ${fmt(c)}² − ${fmt(b)}²) / (2·${fmt(a)}·${fmt(c)}) = ${fmt(cosB, 4)} ⇒ B ≈ ${fmt(B_)}°`,
+        `3) C = 180° − (A + B) ≈ ${fmt(C_)}°`
+      ]);
+    }
+
+    // SAS Solver (any pair of 2 sides + included angle)
+    const sasCases = [
+      { ok: b > 0 && c > 0 && A > 0 && A < 180, run: () => {
+        const a_ = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D));
+        const B_ = Math.acos(clamp((a_ * a_ + c * c - b * b) / (2 * a_ * c), -1, 1)) / D;
+        const C_ = 180 - A - B_;
+        return buildFullTriangleReport(a_, b, c, A, B_, C_, 'Giải tam giác biết 2 cạnh & góc xen giữa (SAS — Định lý Cosin)', [
+          `1) a² = ${fmt(b)}² + ${fmt(c)}² − 2·${fmt(b)}·${fmt(c)}·cos ${fmt(A)}° = ${fmt(a_ * a_)} ⇒ <b>a ≈ ${fmt(a_)}</b>`,
+          `2) cos B = (a² + c² − b²)/(2ac) ⇒ B ≈ ${fmt(B_)}°, C ≈ ${fmt(C_)}°`
+        ]);
+      }},
+      { ok: a > 0 && c > 0 && B > 0 && B < 180, run: () => {
+        const b_ = Math.sqrt(a * a + c * c - 2 * a * c * Math.cos(B * D));
+        const A_ = Math.acos(clamp((b_ * b_ + c * c - a * a) / (2 * b_ * c), -1, 1)) / D;
+        const C_ = 180 - A_ - B;
+        return buildFullTriangleReport(a, b_, c, A_, B, C_, 'Giải tam giác biết a, c & góc B (SAS — Định lý Cosin)', [
+          `1) b² = ${fmt(a)}² + ${fmt(c)}² − 2·${fmt(a)}·${fmt(c)}·cos ${fmt(B)}° = ${fmt(b_ * b_)} ⇒ <b>b ≈ ${fmt(b_)}</b>`,
+          `2) Suy ra A ≈ ${fmt(A_)}°, C ≈ ${fmt(C_)}°`
+        ]);
+      }},
+      { ok: a > 0 && b > 0 && C > 0 && C < 180, run: () => {
+        const c_ = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(C * D));
+        const A_ = Math.acos(clamp((b * b + c_ * c_ - a * a) / (2 * b * c_), -1, 1)) / D;
+        const B_ = 180 - A_ - C;
+        return buildFullTriangleReport(a, b, c_, A_, B_, C, 'Giải tam giác biết a, b & góc C (SAS — Định lý Cosin)', [
+          `1) c² = ${fmt(a)}² + ${fmt(b)}² − 2·${fmt(a)}·${fmt(b)}·cos ${fmt(C)}° = ${fmt(c_ * c_)} ⇒ <b>c ≈ ${fmt(c_)}</b>`,
+          `2) Suy ra A ≈ ${fmt(A_)}°, B ≈ ${fmt(B_)}°`
+        ]);
+      }}
+    ];
+    const sasHit = sasCases.find((x) => x.ok);
+    if (sasHit) return sasHit.run();
+
+    // ASA / AAS Solver (1 side + 2 angles)
+    if ([a, b, c].filter((x) => x > 0).length === 1 && [A, B, C].filter((x) => x > 0 && x < 180).length === 2) {
+      let A_ = A, B_ = B, C_ = C;
+      if (!A_) A_ = 180 - B_ - C_;
+      if (!B_) B_ = 180 - A_ - C_;
+      if (!C_) C_ = 180 - A_ - B_;
+      if (A_ <= 0 || B_ <= 0 || C_ <= 0) {
+        return { html: `<strong>⚠️ Tổng 2 góc đã lớn hơn hoặc bằng 180°!</strong><p>Hãy kiểm tra lại số đo 2 góc nhập vào.</p>` };
+      }
+      const twoR = a > 0 ? a / Math.sin(A_ * D) : b > 0 ? b / Math.sin(B_ * D) : c / Math.sin(C_ * D);
+      const a_ = twoR * Math.sin(A_ * D), b_ = twoR * Math.sin(B_ * D), c_ = twoR * Math.sin(C_ * D);
+      return buildFullTriangleReport(a_, b_, c_, A_, B_, C_, 'Giải tam giác biết 1 cạnh & 2 góc (ASA/AAS — Định lý Sin)', [
+        `1) Tổng 3 góc bằng 180° ⇒ A = ${fmt(A_)}°, B = ${fmt(B_)}°, C = ${fmt(C_)}°`,
+        `2) Định lý Sin: 2R = ${fmt(twoR)} ⇒ a ≈ ${fmt(a_)}, b ≈ ${fmt(b_)}, c ≈ ${fmt(c_)}`
+      ]);
+    }
+
+    // 8. Conceptual Q&A Knowledge Base
+    if (/(bẫy|sin\^-1|arcsin|tại sao.*2 góc|vì sao.*cos)/i.test(low)) {
+      return {
+        html: `
+          <strong>💡 Giải mã "Bẫy sin⁻¹" cực hay gặp trong đề Toán 10:</strong>
+          <div class="ai-math">sin(180° − α) = +sin α (Quy tắc "Sin bù")</div>
+          <ul>
+            <li>Ví dụ sin A = 0.5 thì A có thể là <b>30° (nhọn)</b> HOẶC <b>150° (tù)</b>.</li>
+            <li>Phím <b>SHIFT + sin</b> trên máy Casio <i>chỉ trả về góc nhọn (≤ 90°)</i> nên bạn rất dễ bỏ sót góc tù!</li>
+            <li><b>Cách tránh bẫy:</b> Luôn dùng <b>Hệ quả Định lý Cosin</b> cho <b>cạnh lớn nhất</b> trước vì <b>cos A &lt; 0 ⇔ góc tù</b>, phân biệt duy nhất không bao giờ nhầm.</li>
+          </ul>
+        `,
+        followups: ['Cho bài vận dụng cao có bẫy góc tù', 'Mẹo bấm Casio fx-580VN X']
+      };
+    }
+
+    if (/(khi nào.*cosin|khi nào.*sin|phân biệt|chọn công thức)/i.test(low)) {
+      return {
+        html: `
+          <strong>🧭 Mẹo chọn nhanh công thức trong 3 giây:</strong>
+          <ul>
+            <li><b>Biết 2 cạnh + góc xen giữa (SAS)</b> → Dùng <b>Định lý Cosin</b> (a² = b² + c² − 2bc·cos A).</li>
+            <li><b>Biết 3 cạnh (SSS)</b> → Dùng <b>Hệ quả Cosin</b> tính góc &amp; <b>Hê-rông</b> tính diện tích S.</li>
+            <li><b>Biết 1 cạnh + 2 góc (ASA/AAS)</b> hoặc cần tìm <b>R</b> → Dùng <b>Định lý Sin</b> (a/sin A = 2R).</li>
+            <li><b>Cần tìm r (nội tiếp)</b> → Tính S rồi lấy <b>r = S / p</b>.</li>
+            <li><b>Cần tìm trung tuyến mₐ</b> → Dùng <b>mₐ² = (b² + c²)/2 − a²/4</b>.</li>
+          </ul>
+        `,
+        followups: ['Cho tôi 1 bài nâng cao luyện tập', 'Giải thích bẫy sin⁻¹']
+      };
+    }
+
+    if (/(casio|bấm máy|580|570)/i.test(low)) {
+      return {
+        html: `
+          <strong>🧮 4 Mẹo bấm Casio fx-570VN PLUS / fx-580VN X siêu chuẩn:</strong>
+          <ul>
+            <li><b>1. Kiểm tra chữ D (Độ):</b> fx-580 bấm <i>SHIFT → MENU → 2 → 1</i> (nếu để chữ R là sai hết!).</li>
+            <li><b>2. Đổi sang Độ–Phút–Giây:</b> Sau khi bấm <i>SHIFT + cos</i> ra số thập phân, bấm thêm phím <b>° ' "</b>.</li>
+            <li><b>3. Bấm Hê-rông không sai số:</b> Tính (a+b+c)÷2 rồi bấm <b>STO → A</b>, sau đó bấm <i>√(A(A−a)(A−b)(A−c))</i>.</li>
+            <li><b>4. Góc lớn nhất:</b> Luôn dùng <i>SHIFT + cos</i>, tránh <i>SHIFT + sin</i>.</li>
+          </ul>
+        `,
+        followups: ['Cho tôi 1 bài bấm máy thử ngay']
+      };
+    }
+
+    if (/(sin bù|góc bù|góc phụ|bảng giá trị)/i.test(low)) {
+      return {
+        html: `
+          <strong>📐 Quy tắc "Sin bù" (0° ≤ α ≤ 180°):</strong>
+          <div class="ai-math">
+            sin(180° − α) = +sin α<br>
+            cos(180° − α) = −cos α<br>
+            tan(180° − α) = −tan α (α ≠ 90°)<br>
+            cot(180° − α) = −cot α (0° &lt; α &lt; 180°)
+          </div>
+          <p>Chỉ có <b>sin</b> giữ nguyên dấu dương; ba giá trị còn lại đều đổi dấu sang âm khi qua góc tù!</p>
+        `,
+        followups: ['Cho cos A = -3/5 tính sin A, tan A', 'Cho tôi 1 bài nâng cao']
+      };
+    }
+
+    if (/(phát âm|đọc.*tiếng anh|từ điển|cosine)/i.test(low)) {
+      return {
+        html: `
+          <strong>🎙️ Mẹo đọc chuẩn từ khóa Toán tiếng Anh:</strong>
+          <ul>
+            <li><b>Cosine</b> /ˈkoʊ.saɪn/ → đọc là <i>"KÔU-sai-n"</i> (đừng đọc "cô-sin").</li>
+            <li><b>Law of Cosines</b> → nhớ âm /z/ số nhiều ở cuối.</li>
+            <li><b>Hypotenuse</b> /haɪˈpɒt.ən.juːz/ → cạnh huyền.</li>
+            <li><b>Circumradius</b> /ˌsɜːr.kəmˈreɪ.di.əs/ → bán kính ngoại tiếp R.</li>
+          </ul>
+          <p>Bạn có thể bấm nút <b>🎙️ Kiểm tra phát âm</b> trong <b>Cuốn từ điển</b> để máy chấm điểm giọng đọc trực tiếp!</p>
+        `,
+        followups: ['Cho tôi 1 bài nâng cao']
+      };
+    }
+
+    // Default helpful guidance
+    return {
+      html: `
+        <strong>🤖 Mình có thể giải ngay cho bạn các dạng bài sau (kể cả khi mất mạng):</strong>
+        <ul>
+          <li><b>Giải tam giác đầy đủ:</b> Gõ <i>"b=5, c=8, A=60° tính a, R, r, m_a"</i> hoặc <i>"a=13, b=14, c=15"</i>.</li>
+          <li><b>Bài toán ngược nâng cao:</b> Gõ <i>"b=8, c=10, S=20√3 góc A tù tính a"</i>.</li>
+          <li><b>Đo đạc thực địa:</b> Gõ <i>"Đo tháp 2 điểm cách 40m góc nâng 30 độ và 60 độ, tầm mắt 1.6m"</i>.</li>
+          <li><b>Hệ thức đại số / Lượng giác:</b> Gõ <i>"b^2 + c^2 - a^2 = bc"</i> hoặc <i>"cos A = -3/5 tính sin A"</i>.</li>
+        </ul>
+        <p style="margin-top:6px;font-size:.82rem;color:var(--text-muted)">💡 <i>Muốn hỏi tự do mọi câu hỏi Toán/Lý/Hóa bất kỳ như ChatGPT &amp; Gemini? Bấm biểu tượng ⚙️ ở góc trên khung chat để dán Gemini API Key miễn phí của bạn!</i></p>
+      `,
+      followups: ['Cho tôi 1 bài nâng cao', 'b=8, c=10, S=20√3 góc A tù tính a', 'a=13, b=14, c=15 tính R, r']
+    };
+  }
+
+  /* ==================== OPTIONAL LIVE GEMINI API CALL ==================== */
+  function formatMarkdownLite(md) {
+    let s = escHtml(md);
+    // Bold
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    // Inline code
+    s = s.replace(/`([^`]+)`/g, '<code style="font-family:var(--font-mono);background:var(--surface-soft);padding:1px 5px;border-radius:5px">$1</code>');
+    // Headings ### or ##
+    s = s.replace(/^#{1,3}\s+(.+)$/gm, '<strong style="color:var(--primary);display:block;margin-top:6px">$1</strong>');
+    // Bullet lines
+    s = s.replace(/^[*\-•]\s+(.+)$/gm, '• $1');
+    s = s.replace(/\n/g, '<br>');
+    return s;
+  }
+
+  async function askGeminiLive(userText) {
+    const apiKey = getApiKey();
+    const model = getModel();
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const contents = [
+      ...chatHistory.slice(-8),
+      { role: 'user', parts: [{ text: userText }] }
+    ];
+
+    const payload = {
+      system_instruction: {
+        parts: [{
+          text: 'Bạn là David — gia sư AI thông minh giống TikTok Tako tích hợp trong web Toán 10 chủ đề Các hệ thức lượng trong tam giác (CLIL & STEAM). Trả lời ngắn gọn, sắc bén, trình bày từng bước rõ ràng bằng tiếng Việt kèm thuật ngữ Toán tiếng Anh tương ứng khi hữu ích. Dùng ký hiệu toán học Unicode sạch đẹp (², √, °, ∠, ·, −, ≈, ⇒), KHÔNG dùng dấu $ hay cú pháp LaTeX thô. Nếu người dùng xin bài nâng cao/vận dụng cao, hãy ra đề sáng tạo rồi gợi ý hoặc giải chi tiết theo yêu cầu.'
+        }]
+      },
+      contents,
+      generationConfig: { temperature: 0.45, maxOutputTokens: 1024 }
+    };
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    const reply = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+    if (!reply) throw new Error('Không nhận được nội dung phản hồi từ Gemini.');
+    chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+    chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+    return reply;
+  }
+
+  /* ==================== CHAT UI HELPERS ==================== */
+  function appendMsg(role, html, followups = []) {
+    const div = document.createElement('div');
+    div.className = 'ai-msg ' + role;
+    div.innerHTML = html;
+
+    if (role === 'bot' && followups && followups.length) {
+      const fwrap = document.createElement('div');
+      fwrap.className = 'ai-followups';
+      followups.forEach((txt) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ai-fbtn';
+        b.textContent = txt;
+        b.addEventListener('click', () => handleSend(txt));
+        fwrap.appendChild(b);
+      });
+      div.appendChild(fwrap);
+    }
+
+    msgsEl.appendChild(div);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    return div;
+  }
+
+  function showWelcome() {
+    msgsEl.innerHTML = '';
+    chatHistory = [];
+    lastGenerated = null;
+    appendMsg('bot',
+      `<strong>👋 Chào bạn! Mình là David — trợ lý giải Toán 10.</strong><br>
+      Gửi đề bài Hệ thức lượng (cơ bản đến <b>vận dụng cao</b>) hoặc bấm gợi ý bên dưới để mình giải chi tiết từng bước ngay nhé!`,
+      ['Cho tôi 1 bài nâng cao', 'b=8, c=10, S=20√3 góc A tù tính a', 'Khi nào dùng Cosin hay Sin?']
+    );
+  }
+
+  async function handleSend(customText) {
+    const text = (customText !== undefined ? customText : inputEl.value).trim();
+    if (!text) return;
+    if (customText === undefined) {
+      inputEl.value = '';
+      inputEl.style.height = 'auto';
+    }
+
+    appendMsg('user', escHtml(text).replace(/\n/g, '<br>'));
+    const typingEl = appendMsg('bot', `<div class="ai-typing"><span></span><span></span><span></span></div>`);
+
+    const apiKey = getApiKey();
+    if (apiKey) {
+      try {
+        const reply = await askGeminiLive(text);
+        typingEl.remove();
+        appendMsg('bot', formatMarkdownLite(reply), ['Cho bài nâng cao hơn nữa', 'Tóm tắt bằng tiếng Anh CLIL']);
+        return;
+      } catch (err) {
+        typingEl.remove();
+        const fallback = solveOfflineAI(text);
+        appendMsg('bot',
+          `<div style="font-size:.76rem;color:var(--accent);margin-bottom:6px">⚠️ Gemini Live tạm gián đoạn (${escHtml(err.message)}) — Đã tự chuyển sang <b>Smart Offline AI</b>:</div>` + fallback.html,
+          fallback.followups
+        );
+        return;
+      }
+    }
+
+    // Offline Smart AI with smooth natural delay
+    setTimeout(() => {
+      typingEl.remove();
+      const out = solveOfflineAI(text);
+      appendMsg('bot', out.html, out.followups);
+    }, 320);
+  }
+
+  /* ==================== PANEL OPEN / CLOSE / VOICE / SETTINGS ==================== */
+  function togglePanel(forceOpen) {
+    const open = forceOpen !== undefined ? forceOpen : !panel.classList.contains('open');
+    panel.classList.toggle('open', open);
+    fab.setAttribute('aria-expanded', String(open));
+    if (tip && open) tip.style.display = 'none';
+    if (open) setTimeout(() => inputEl.focus(), 120);
+  }
+
+  fab.addEventListener('click', () => togglePanel());
+  if (tip) tip.addEventListener('click', () => togglePanel(true));
+  $('aiCloseBtn').addEventListener('click', () => togglePanel(false));
+  $('aiClearBtn').addEventListener('click', showWelcome);
+  $('aiCfgToggle').addEventListener('click', () => { cfgBox.hidden = !cfgBox.hidden; cfgMsg.textContent = ''; });
+
+  $('aiSaveKey').addEventListener('click', () => {
+    const raw = keyIn.value.trim();
+    try {
+      if (raw && !raw.startsWith('••')) localStorage.setItem(KEY_API, raw);
+      localStorage.setItem(KEY_MOD, modelSel.value);
+    } catch (e) {}
+    updateModeUI();
+    cfgMsg.textContent = getApiKey() ? '✅ Đã kết nối Gemini AI thật trên trình duyệt này!' : '⚠️ Bạn chưa dán API Key.';
+  });
+
+  $('aiDelKey').addEventListener('click', () => {
+    try { localStorage.removeItem(KEY_API); } catch (e) {}
+    updateModeUI();
+    cfgMsg.textContent = '🟢 Đã chuyển về chế độ Smart Offline AI miễn phí.';
+  });
+
+  // Suggestion chips
+  $('aiChips').querySelectorAll('.ai-chip').forEach((chip) => {
+    chip.addEventListener('click', () => handleSend(chip.dataset.prompt));
+  });
+
+  // Send button & Enter key
+  sendBtn.addEventListener('click', () => handleSend());
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  });
+  inputEl.addEventListener('input', () => {
+    inputEl.style.height = 'auto';
+    inputEl.style.height = Math.min(110, inputEl.scrollHeight) + 'px';
+  });
+
+  // Voice input (Vietnamese)
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  let aiRec = null;
+  if (!SR) {
+    voiceBtn.style.display = 'none';
+  } else {
+    voiceBtn.addEventListener('click', () => {
+      if (aiRec) { try { aiRec.stop(); } catch (e) {} aiRec = null; voiceBtn.classList.remove('rec'); return; }
+      aiRec = new SR();
+      aiRec.lang = 'vi-VN';
+      aiRec.interimResults = false;
+      voiceBtn.classList.add('rec');
+      aiRec.onresult = (e) => {
+        const txt = e.results[0][0].transcript;
+        inputEl.value = (inputEl.value ? inputEl.value + ' ' : '') + txt;
+        inputEl.focus();
+      };
+      aiRec.onend = () => { voiceBtn.classList.remove('rec'); aiRec = null; };
+      aiRec.onerror = () => { voiceBtn.classList.remove('rec'); aiRec = null; };
+      try { aiRec.start(); } catch (e) { voiceBtn.classList.remove('rec'); aiRec = null; }
+    });
+  }
+
+  updateModeUI();
+  showWelcome();
 })();
 </script>
 
