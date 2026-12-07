@@ -1,2602 +1,1667 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Các Hệ Thức Lượng Trong Tam Giác — CLIL &amp; STEAM • Toán 10</title>
-  <meta name="description" content="Sản phẩm học tập CLIL &amp; STEAM Nhóm 2 – Lớp 10A7: Mô phỏng GeoGebra, Định lý Cosin đo khoảng cách vùng biển Phan Thiết, Từ điển Toán tiếng Anh và Quick Quiz." />
-
-  <!-- PWA & Mobile Home Screen -->
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0284C7" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Hệ Thức Lượng" />
-
-  <!-- Google Fonts (fallback gracefully when offline) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-
+  <title>Metric Relations in a Triangle | Hệ thức lượng trong tam giác</title>
   <style>
     :root {
-      --bg: #F8FAFC;
-      --bg-alt: #EFF6FF;
-      --surface: #FFFFFF;
-      --surface-soft: #F1F5F9;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --text: #0F172A;
-      --text-muted: #475569;
-      --text-soft: #64748B;
-      --primary: #0284C7;
-      --primary-dark: #0369A1;
-      --primary-soft: rgba(2, 132, 199, 0.10);
-      --teal: #0D9488;
-      --teal-soft: rgba(13, 148, 136, 0.12);
-      --accent: #F97316;
-      --accent-soft: rgba(249, 115, 22, 0.12);
-      --success: #16A34A;
-      --success-soft: rgba(22, 163, 74, 0.12);
-      --danger: #DC2626;
-      --danger-soft: rgba(220, 38, 38, 0.12);
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.10);
-      --shadow-lg: 0 20px 45px -15px rgba(2, 132, 199, 0.18);
-      --grid-line: rgba(148, 163, 184, 0.16);
-      --nav-bg: rgba(248, 250, 252, 0.86);
-      --radius: 18px;
-      --radius-sm: 12px;
-      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --bg-dark: #0b1120;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --border: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-amber: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --accent-purple: #c084fc;
+      --grad-primary: linear-gradient(135deg, #2563eb, #06b6d4);
+      --grad-gold: linear-gradient(135deg, #f59e0b, #ef4444);
     }
-
-    [data-theme="dark"] {
-      --bg: #0B1220;
-      --bg-alt: #0F1B30;
-      --surface: #131E33;
-      --surface-soft: #1B2942;
-      --border: #23334F;
-      --border-strong: #33486B;
-      --text: #F1F5F9;
-      --text-muted: #CBD5E1;
-      --text-soft: #94A3B8;
-      --primary: #38BDF8;
-      --primary-dark: #0EA5E9;
-      --primary-soft: rgba(56, 189, 248, 0.14);
-      --teal: #2DD4BF;
-      --teal-soft: rgba(45, 212, 191, 0.14);
-      --accent: #FB923C;
-      --accent-soft: rgba(251, 146, 60, 0.16);
-      --success: #4ADE80;
-      --success-soft: rgba(74, 222, 128, 0.14);
-      --danger: #F87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
-      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
-      --grid-line: rgba(148, 163, 184, 0.08);
-      --nav-bg: rgba(11, 18, 32, 0.86);
-    }
-
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 84px;
-    }
-
     body {
-      font-family: var(--font-sans);
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 32px 32px;
-      color: var(--text);
-      line-height: 1.65;
-      overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
     }
 
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* ==================== NAVBAR ==================== */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--nav-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #0F172A, #0284C7 60%, #0D9488);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .brand-title {
+    /* Bilingual Typography Helpers */
+    .en-title {
       font-weight: 800;
-      font-size: 1rem;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--primary);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-links a {
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: grid;
-      place-items: center;
-      color: var(--text);
-      transition: transform 0.15s, border-color 0.2s, background 0.2s;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    .menu-toggle { display: none; }
-
-    .mobile-menu {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      padding: 12px 20px 18px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .mobile-menu.open { display: flex; }
-
-    .mobile-menu a {
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--surface-soft);
-    }
-
-    /* ==================== BUTTONS & BADGES ==================== */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid rgba(2, 132, 199, 0.22);
-    }
-
-    .badge-accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(249, 115, 22, 0.26);
-    }
-
-    .badge-teal {
-      background: var(--teal-soft);
-      color: var(--teal);
-      border-color: rgba(13, 148, 136, 0.26);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #0284C7, #0D9488);
-      color: #fff;
-      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.48);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px -6px rgba(2, 132, 199, 0.58);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    /* ==================== HERO ==================== */
-    .hero {
-      padding: 48px 0 64px;
-      position: relative;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .hero h1 {
-      margin-top: 16px;
-      font-size: clamp(2rem, 4.2vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.16;
-      letter-spacing: -0.025em;
-    }
-
-    .hero h1 .gradient-text {
-      background: linear-gradient(135deg, #0284C7 0%, #0D9488 55%, #F97316 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-desc {
-      margin-top: 18px;
-      font-size: 1.04rem;
-      color: var(--text-muted);
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      margin-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-visual {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .visual-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-    }
-
-    .window-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .window-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .window-dots span:nth-child(1) { background: #0284C7; }
-    .window-dots span:nth-child(2) { background: #0D9488; }
-    .window-dots span:nth-child(3) { background: #F97316; }
-
-    .visual-title {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .hero-svg-wrap {
-      background: linear-gradient(180deg, var(--bg-alt), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .hero-svg-wrap svg {
-      width: 100%;
-      height: auto;
+      letter-spacing: 0.3px;
       display: block;
     }
-
-    .hero-formula-strip {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .hero-formula-strip .hl { color: var(--accent); }
-
-    /* ==================== SECTIONS ==================== */
-    .section {
-      padding: 64px 0;
-    }
-
-    .section-header {
-      max-width: 720px;
-      margin-bottom: 32px;
-    }
-
-    .section-kicker {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: clamp(1.55rem, 3vw, 2.25rem);
-      font-weight: 800;
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-    }
-
-    .section-desc {
-      margin-top: 10px;
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-md);
-    }
-
-    /* ==================== SECTION 1: GEOGEBRA SIMULATOR ==================== */
-    .sim-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .preset-btn {
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      transition: all 0.2s;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .preset-btn.active {
-      background: linear-gradient(135deg, #0284C7, #0D9488);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.45);
-    }
-
-    .sim-layout {
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .canvas-card {
-      padding: 18px;
-    }
-
-    .canvas-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .canvas-title {
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--text);
-    }
-
-    .canvas-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      min-height: 290px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-    }
-
-    #geogebraCanvas {
-      width: 100%;
-      height: 100%;
+    .vn-sub {
+      font-size: 0.8em;
+      font-weight: 400;
+      color: var(--text-sub);
       display: block;
-    }
-
-    .algebra-bar {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .alg-item {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-
-    .alg-item.highlight {
-      background: var(--accent-soft);
-      border-color: rgba(249, 115, 22, 0.35);
-    }
-
-    .alg-label {
-      font-size: 0.72rem;
-      font-family: var(--font-mono);
-      color: var(--text-soft);
-      display: block;
-    }
-
-    .alg-val {
-      font-family: var(--font-mono);
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .alg-item.highlight .alg-val { color: var(--accent); }
-
-    .controls-panel {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 14px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      display: grid;
-      gap: 14px;
-    }
-
-    .control-row {
-      display: grid;
-      gap: 6px;
-    }
-
-    .control-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .control-val {
-      font-family: var(--font-mono);
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: #0284C7;
-      height: 6px;
-      cursor: pointer;
-    }
-
-    .unit-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .unit-pills {
-      display: flex;
-      gap: 6px;
-    }
-
-    .unit-pill {
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-muted);
-    }
-
-    .unit-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Worksheet Card */
-    .worksheet-card {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .worksheet-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .worksheet-head h3 {
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
-    .worksheet-head p {
-      font-size: 0.83rem;
-      color: var(--text-soft);
       margin-top: 2px;
     }
 
-    .ws-step {
-      padding: 14px;
-      border-radius: 14px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-
-    .ws-step-title {
-      font-size: 0.82rem;
+    /* Highlight Badges & Key Text */
+    .hl-amber {
+      color: var(--accent-amber);
       font-weight: 800;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 6px;
+      background: rgba(251, 191, 36, 0.12);
+      padding: 1px 6px;
+      border-radius: 5px;
     }
-
-    .ws-step p, .ws-step li {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .ws-step ul {
-      padding-left: 18px;
-      display: grid;
-      gap: 4px;
-    }
-
-    .math-box {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      color: var(--text);
-      overflow-x: auto;
-      line-height: 1.6;
-    }
-
-    .ws-conclusion {
-      padding: 14px;
-      border-radius: 14px;
-      background: var(--teal-soft);
-      border: 1px solid rgba(13, 148, 136, 0.28);
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    /* ==================== SECTION 2: STEAM PROJECT ==================== */
-    .steam-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-
-    .steam-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .steam-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary);
-    }
-
-    .steam-letter {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
+    .hl-blue {
+      color: var(--accent-blue);
       font-weight: 800;
-      margin-bottom: 12px;
-      color: #fff;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 1px 6px;
+      border-radius: 5px;
     }
-
-    .steam-s { background: linear-gradient(135deg, #0284C7, #0369A1); }
-    .steam-t { background: linear-gradient(135deg, #0D9488, #0F766E); }
-    .steam-e { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
-    .steam-a { background: linear-gradient(135deg, #F97316, #EA580C); }
-    .steam-m { background: linear-gradient(135deg, #0F172A, #334155); }
-
-    .steam-card h3 {
-      font-size: 0.96rem;
+    .hl-emerald {
+      color: var(--accent-emerald);
       font-weight: 800;
-      margin-bottom: 6px;
+      background: rgba(52, 211, 153, 0.12);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .hl-rose {
+      color: var(--accent-rose);
+      font-weight: 800;
+      background: rgba(251, 113, 133, 0.12);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .hl-purple {
+      color: var(--accent-purple);
+      font-weight: 800;
+      background: rgba(192, 132, 252, 0.14);
+      padding: 1px 6px;
+      border-radius: 5px;
     }
 
-    .steam-card p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.55;
+    /* Header */
+    header {
+      background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
     }
-
-    .poster-card {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 28px;
-      align-items: center;
-      padding: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      box-shadow: var(--shadow-lg);
+    @media (max-width: 768px) {
+      /* Tránh header quá cao che mất nội dung trên màn hình điện thoại */
+      header {
+        position: static;
+      }
     }
-
-    .poster-map {
-      background: linear-gradient(180deg, #0C4A6E 0%, #0369A1 48%, #0F766E 100%);
-      border-radius: 18px;
-      padding: 16px;
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .poster-map-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+    .badge-top {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent-blue);
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
       margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    header h1 {
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      background: linear-gradient(90deg, #ffffff, #38bdf8, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+    header .header-vn {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-top: 2px;
     }
 
-    .poster-map svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .lang-toggle {
-      display: inline-flex;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px;
-      gap: 4px;
-      margin-bottom: 14px;
-    }
-
-    .lang-btn {
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .lang-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .poster-steps {
-      margin-top: 14px;
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-
-    .poster-steps li {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-size: 0.89rem;
-      color: var(--text-muted);
-    }
-
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* ==================== SECTION 3: FORMULAS & CLIL GLOSSARY ==================== */
-    .formula-tabs {
+    /* Navigation Tabs */
+    .nav-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+      justify-content: center;
+      gap: 10px;
+      max-width: 1200px;
+      margin: 16px auto 0;
+      padding: 0 8px;
     }
-
     .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
       padding: 10px 16px;
       border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      transition: all 0.2s;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      flex: 1 1 175px;
+      max-width: 225px;
     }
-
+    @media (max-width: 600px) {
+      .tab-btn {
+        flex: 1 1 140px;
+        max-width: none;
+        padding: 9px 12px;
+        font-size: 0.9rem;
+      }
+    }
+    .tab-btn:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
     .tab-btn.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+      background: var(--grad-primary);
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+    .tab-btn.active .vn-sub {
+      color: #e0f2fe;
     }
 
-    .formula-panel {
+    /* Main Container */
+    main {
+      max-width: 1240px;
+      margin: 24px auto 60px;
+      padding: 0 16px;
+    }
+    .tab-panel {
       display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .formula-panel.active {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .formula-box {
-      background: var(--surface);
+    /* Card Style */
+    .card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     }
 
-    .formula-name {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
+    /* MODULE 1: SIDE-BY-SIDE CALCULATOR */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 22px;
+      align-items: start;
     }
-
-    .formula-eq {
-      font-family: var(--font-mono);
+    @media (max-width: 900px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mode-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    @media (max-width: 480px) {
+      .mode-selector {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mode-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .mode-btn:hover {
+      border-color: var(--accent-blue);
+    }
+    .mode-btn.active {
+      border-color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.14);
+    }
+    .input-group {
+      margin-bottom: 14px;
+    }
+    .input-group label {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #fff;
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--text);
-      padding: 12px;
+      outline: none;
+    }
+    .input-group input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-primary {
+      flex: 2;
+      background: var(--grad-primary);
+      border: none;
+      color: #fff;
+      padding: 12px 16px;
       border-radius: 12px;
-      background: var(--surface-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      min-height: 62px;
-      text-align: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
     }
-
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 3px;
-      font-size: 0.88em;
-      line-height: 1.15;
+    .btn-primary:hover {
+      filter: brightness(1.1);
     }
-
-    .frac-num {
-      border-bottom: 1.8px solid currentColor;
-      padding: 0 5px 2px;
-    }
-
-    .frac-den {
-      padding: 2px 5px 0;
-    }
-
-    .formula-note {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    /* Glossary */
-    .glossary-head {
-      margin-top: 44px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .glossary-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .gloss-card {
-      background: var(--surface);
+    .btn-secondary {
+      flex: 1;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+    }
+    .preset-bar {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       gap: 8px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.18s, border-color 0.2s;
-    }
-
-    .gloss-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-
-    .gloss-card.featured {
-      border-color: rgba(249, 115, 22, 0.45);
-      background: linear-gradient(180deg, var(--accent-soft), var(--surface) 45%);
-    }
-
-    .gloss-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .gloss-en {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--text);
-    }
-
-    .gloss-ipa {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--primary);
-    }
-
-    .gloss-vi {
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--teal);
-    }
-
-    .gloss-ex {
-      font-size: 0.8rem;
-      color: var(--text-soft);
-      font-style: italic;
-      margin-top: auto;
-      padding-top: 6px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px dashed var(--border);
     }
-
-    .speak-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: transform 0.15s, background 0.2s;
-    }
-
-    .speak-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      transform: scale(1.06);
-    }
-
-    .speak-btn.speaking {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    /* ==================== SECTION 4: QUICK QUIZ CLIL ==================== */
-    .quiz-wrap {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .quiz-progress-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-      font-size: 0.86rem;
+    .preset-chip {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--accent-blue);
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 9px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      overflow: hidden;
-      margin-bottom: 22px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #0284C7, #0D9488);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .quiz-q-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--teal);
-      background: var(--teal-soft);
-      padding: 4px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
-      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .preset-chip:hover {
+      border-color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.12);
     }
 
-    .quiz-question {
-      font-size: 1.15rem;
-      font-weight: 800;
-      line-height: 1.45;
-      margin-bottom: 18px;
-    }
-
-    .quiz-options {
-      display: grid;
-      gap: 10px;
-    }
-
-    .quiz-opt {
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface-soft);
-      font-size: 0.94rem;
-      font-weight: 600;
+    /* Right Side Output */
+    .result-header {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: all 0.18s;
-    }
-
-    .quiz-opt:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .quiz-opt:disabled { cursor: default; }
-
-    .opt-key {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .quiz-opt.correct {
-      border-color: var(--success);
-      background: var(--success-soft);
-      color: var(--text);
-    }
-
-    .quiz-opt.correct .opt-key {
-      background: var(--success);
-      color: #fff;
-      border-color: var(--success);
-    }
-
-    .quiz-opt.wrong {
-      border-color: var(--danger);
-      background: var(--danger-soft);
-      color: var(--text);
-    }
-
-    .quiz-opt.wrong .opt-key {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
-    }
-
-    .quiz-feedback {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    .quiz-feedback.show { display: block; }
-    .quiz-feedback.ok { background: var(--success-soft); border: 1px solid rgba(22, 163, 74, 0.32); }
-    .quiz-feedback.err { background: var(--danger-soft); border: 1px solid rgba(220, 38, 38, 0.32); }
-
-    .quiz-footer {
-      margin-top: 20px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .quiz-result {
-      text-align: center;
-      padding: 16px 8px;
-    }
-
-    .score-circle {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 16px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0284C7, #0D9488);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-size: 1.8rem;
-      font-weight: 800;
-      box-shadow: 0 12px 28px -8px rgba(2, 132, 199, 0.5);
-    }
-
-    /* ==================== FOOTER ==================== */
-    .footer {
-      margin-top: 40px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 44px 0 32px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr;
-      gap: 28px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .footer h4 {
-      font-size: 0.9rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
-      margin-bottom: 12px;
-    }
-
-    .footer p, .footer li {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .footer ul {
-      list-style: none;
-      display: grid;
-      gap: 6px;
-    }
-
-    .footer-bottom {
-      padding-top: 20px;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 0.82rem;
-      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+    .svg-stage {
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .tri-badge {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .tri-badge.right {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .tri-badge.obtuse {
+      background: rgba(251, 113, 133, 0.15);
+      color: var(--accent-rose);
+      border-color: rgba(251, 113, 133, 0.4);
+    }
+    .tri-badge.error {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .metric-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .metric-val {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--accent-amber);
+      margin-top: 4px;
+    }
+    .steps-box {
+      background: #0f172a;
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.94rem;
+    }
+    .steps-box p {
+      margin-bottom: 8px;
+    }
+    .steps-box p:last-child {
+      margin-bottom: 0;
+    }
+    .steps-box.error-box {
+      border-left-color: var(--accent-rose);
+      color: #fecdd3;
     }
 
-    /* ==================== RESPONSIVE ==================== */
-    @media (max-width: 1024px) {
-      .hero-grid,
-      .sim-layout,
-      .poster-card {
-        grid-template-columns: 1fr;
-      }
-
-      .steam-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .formula-panel.active {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .glossary-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+    /* MODULE 2: FORMULA HUB */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .formula-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .formula-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--grad-primary);
+    }
+    .formula-card.gold::before {
+      background: var(--grad-gold);
+    }
+    .math-display {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+    .memory-tip {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      margin-top: 10px;
     }
 
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-      .menu-toggle { display: grid; }
-
-      .hero { padding: 30px 0 42px; }
-      .section { padding: 44px 0; }
-      .card, .poster-card { padding: 18px; }
-
-      .algebra-bar {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .steam-grid,
-      .formula-panel.active,
-      .glossary-grid,
-      .footer-grid {
+    /* MODULE 3: PRACTICE ARENA */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .score-pill {
+      background: #0f172a;
+      border: 1px solid var(--accent-amber);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent-amber);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (max-width: 650px) {
+      .quiz-options {
         grid-template-columns: 1fr;
       }
+    }
+    .opt-btn {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      color: var(--text-main);
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-btn.correct {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--accent-emerald);
+      color: #ecfdf5;
+    }
+    .opt-btn.wrong {
+      background: rgba(251, 113, 133, 0.2);
+      border-color: var(--accent-rose);
+    }
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0f172a;
+      border-left: 4px solid var(--accent-emerald);
+      display: none;
+    }
+    .feedback-box.wrong-fb {
+      border-left-color: var(--accent-rose);
+    }
 
-      .hero-actions .btn {
-        width: 100%;
+    /* MODULE 4: DICTIONARY */
+    .search-bar {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      outline: none;
+    }
+    .search-bar:focus {
+      border-color: var(--accent-purple);
+      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.18);
+    }
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .dict-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dict-card:hover {
+      border-color: var(--accent-purple);
+      transform: translateY(-2px);
+    }
+    .dict-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .dict-symbol {
+      background: rgba(192, 132, 252, 0.16);
+      color: var(--accent-purple);
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-family: 'Cambria Math', serif;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+    .dict-example {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 8px 10px;
+      border-left: 3px solid var(--accent-purple);
+      margin-top: auto;
+    }
+
+    /* MODULE 5: SURVEYING & CASIO GUIDE */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 850px) {
+      .field-grid {
+        grid-template-columns: 1fr;
       }
+    }
+    .surv-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .surv-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+    .casio-step {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .casio-step-title {
+      font-weight: 800;
+      color: var(--accent-amber);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+    .casio-step p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .casio-step p:last-child {
+      margin-bottom: 0;
+    }
+    .casio-key {
+      display: inline-block;
+      background: #334155;
+      border-bottom: 3px solid #0f172a;
+      color: #fff;
+      font-family: monospace;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      margin: 2px 1px;
+    }
+    .casio-key.shift {
+      background: #b45309;
+      color: #fef3c7;
+    }
+    .casio-key.alpha {
+      background: #9f1239;
+      color: #ffe4e6;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px 16px;
+      color: var(--text-sub);
+      font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
-
-  <!-- ==================== NAVBAR ==================== -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Trang chủ Hệ thức lượng trong tam giác">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 3 21 19 3 19"></polygon>
-            <path d="M7.5 19a4.5 4.5 0 0 1 2.2-3.8" stroke="#FB923C"></path>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-title">Law of Cosines</span>
-          <span class="brand-sub">CLIL &amp; STEAM • TOÁN 10</span>
-        </div>
-      </a>
-
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#geogebra">Mô phỏng GeoGebra</a>
-        <a href="#steam">Dự án STEAM</a>
-        <a href="#formulas">Công thức &amp; CLIL</a>
-        <a href="#quiz">Quick Quiz</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối">
-          <svg id="iconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg id="iconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-
-        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động">
-      <a href="#geogebra">Mô phỏng GeoGebra</a>
-      <a href="#steam">Dự án STEAM</a>
-      <a href="#formulas">Công thức &amp; CLIL</a>
-      <a href="#quiz">Quick Quiz</a>
+  <header>
+    <div class="badge-top">Grade 10 Math • Kết nối tri thức • Class 10A7 STEM</div>
+    <h1>METRIC RELATIONS IN A TRIANGLE</h1>
+    <div class="header-vn">Hệ thức lượng trong tam giác — Interactive Bilingual Learning Hub</div>
+    <nav class="nav-tabs" aria-label="Module Navigation">
+      <button type="button" class="tab-btn active" onclick="switchTab('calc', this)">
+        <span class="en-title">1. Angle &amp; Triangle Solver</span>
+        <span class="vn-sub">Máy tính góc &amp; giải tam giác</span>
+      </button>
+      <button type="button" class="tab-btn" onclick="switchTab('formulas', this)">
+        <span class="en-title">2. Core Formula Hub</span>
+        <span class="vn-sub">Tổng hợp công thức trọng tâm</span>
+      </button>
+      <button type="button" class="tab-btn" onclick="switchTab('practice', this)">
+        <span class="en-title">3. Practice Arena</span>
+        <span class="vn-sub">Luyện tập trắc nghiệm tương tác</span>
+      </button>
+      <button type="button" class="tab-btn" onclick="switchTab('dict', this)">
+        <span class="en-title">4. Math Dictionary</span>
+        <span class="vn-sub">Từ điển thuật ngữ Anh – Việt</span>
+      </button>
+      <button type="button" class="tab-btn" onclick="switchTab('field', this)">
+        <span class="en-title">5. Surveying &amp; Casio Tips</span>
+        <span class="vn-sub">Đo đạc thực tế &amp; mẹo bấm máy</span>
+      </button>
     </nav>
   </header>
 
-  <main id="top">
-    <!-- ==================== HERO ==================== -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge">Nhóm 2 • Lớp 10A7 • Định hướng CLIL &amp; STEAM</span>
-          <h1>
-            Các Hệ Thức Lượng<br />
-            <span class="gradient-text">Trong Tam Giác</span>
-          </h1>
-          <p class="hero-desc">
-            Sản phẩm học tập tích hợp Công nghệ số (GeoGebra), giáo dục <strong>STEAM</strong> và phương pháp <strong>CLIL</strong> (Toán bằng tiếng Anh) nhằm giải quyết trực quan các bài toán đo đạc khoảng cách thực địa tại vùng biển Phan Thiết.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#geogebra" class="btn btn-primary">
-              Khám phá Mô phỏng GeoGebra &rarr;
-            </a>
-            <a href="#steam" class="btn btn-secondary">
-              <span style="color:var(--accent);">&#9679;</span> Xem Dự án STEAM
-            </a>
+  <main>
+    <!-- TAB 1: SIDE-BY-SIDE CALCULATOR -->
+    <section id="tab-calc" class="tab-panel active">
+      <div class="calc-grid">
+        <!-- Left Input Panel -->
+        <div class="card">
+          <span class="en-title" style="font-size:1.2rem; color:var(--accent-blue);">INPUT TRIANGLE DATA</span>
+          <span class="vn-sub">Nhập dữ kiện tam giác ABC (độ dài cạnh hoặc số đo góc)</span>
+          <div class="mode-selector">
+            <button type="button" class="mode-btn active" id="mode-sss" onclick="setCalcMode('SSS')">
+              <span class="en-title">3 Sides (SSS)</span>
+              <span class="vn-sub">Biết 3 cạnh a, b, c</span>
+            </button>
+            <button type="button" class="mode-btn" id="mode-sas" onclick="setCalcMode('SAS')">
+              <span class="en-title">2 Sides + Angle</span>
+              <span class="vn-sub">Biết b, c và góc A</span>
+            </button>
+            <button type="button" class="mode-btn" id="mode-asa" onclick="setCalcMode('ASA')">
+              <span class="en-title">2 Angles + Side</span>
+              <span class="vn-sub">Biết góc B, C &amp; cạnh a</span>
+            </button>
+          </div>
+          <div id="calc-inputs"></div>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="solveTriangle()">
+              <span class="en-title">SOLVE &amp; CALCULATE ANGLES</span>
+              <span class="vn-sub" style="color:#e0f2fe;">Tính các góc &amp; đại lượng ngay</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="loadExamplePreset()">
+              <span class="en-title">Sample</span>
+              <span class="vn-sub">Ví dụ mẫu</span>
+            </button>
+          </div>
+          <div class="preset-bar">
+            <span class="vn-sub" style="width:100%; margin-bottom:2px;">Quick Presets / Bộ số thử nhanh:</span>
+            <button type="button" class="preset-chip" onclick="applyPreset('SSS', 5, 6, 7)">a=5, b=6, c=7</button>
+            <button type="button" class="preset-chip" onclick="applyPreset('SSS', 3, 4, 5)">Right 3-4-5</button>
+            <button type="button" class="preset-chip" onclick="applyPreset('SSS', 5, 8, 11)">Obtuse 5-8-11</button>
+            <button type="button" class="preset-chip" onclick="applyPreset('SAS', 6, 8, 60)">b=6, c=8, A=60°</button>
+            <button type="button" class="preset-chip" onclick="applyPreset('ASA', 10, 45, 75)">a=10, B=45°, C=75°</button>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="visual-topbar">
-            <div class="window-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+        <!-- Right Side-by-Side Result Panel -->
+        <div class="card">
+          <div class="result-header">
+            <div>
+              <span class="en-title" style="font-size:1.2rem; color:var(--accent-amber);">LIVE VISUAL &amp; RESULTS</span>
+              <span class="vn-sub">Mô phỏng hình học &amp; kết quả chi tiết từng bước</span>
             </div>
-            <span class="visual-title">Trigonometric Coordinate Model</span>
-            <span class="badge" style="padding:3px 10px; font-size:0.68rem;">CLIL</span>
+            <span id="tri-type-badge" class="tri-badge">Acute Triangle • Tam giác nhọn</span>
           </div>
-
-          <div class="hero-svg-wrap">
-            <svg viewBox="0 0 420 275" role="img" aria-label="Minh họa tam giác ABC nội tiếp đường tròn ngoại tiếp">
-              <defs>
-                <linearGradient id="triFill" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#0284C7" stop-opacity="0.22"></stop>
-                  <stop offset="100%" stop-color="#0D9488" stop-opacity="0.16"></stop>
-                </linearGradient>
-              </defs>
-              <!-- Coordinate Grid -->
-              <g stroke="currentColor" stroke-opacity="0.09" stroke-width="1">
-                <line x1="40" y1="20" x2="40" y2="250"></line>
-                <line x1="100" y1="20" x2="100" y2="250"></line>
-                <line x1="160" y1="20" x2="160" y2="250"></line>
-                <line x1="220" y1="20" x2="220" y2="250"></line>
-                <line x1="280" y1="20" x2="280" y2="250"></line>
-                <line x1="340" y1="20" x2="340" y2="250"></line>
-                <line x1="20" y1="55" x2="400" y2="55"></line>
-                <line x1="20" y1="115" x2="400" y2="115"></line>
-                <line x1="20" y1="175" x2="400" y2="175"></line>
-                <line x1="20" y1="230" x2="400" y2="230"></line>
-              </g>
-              <!-- Circumcircle -->
-              <circle cx="215" cy="148" r="106" fill="none" stroke="#0284C7" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="5 5"></circle>
-              <!-- Triangle Fill -->
-              <polygon points="184,48 318,225 78,225" fill="url(#triFill)"></polygon>
-              <!-- Angle 60 deg arc at C(78,225) -->
-              <path d="M 118,225 A 40,40 0 0 0 98.4,190.6" fill="rgba(13,148,136,0.20)" stroke="#0D9488" stroke-width="2.5"></path>
-              <!-- Sides -->
-              <line x1="78" y1="225" x2="184" y2="48" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round"></line>
-              <line x1="78" y1="225" x2="318" y2="225" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round"></line>
-              <line x1="184" y1="48" x2="318" y2="225" stroke="#F97316" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"></line>
-              <!-- Vertices -->
-              <circle cx="184" cy="48" r="6" fill="#0F172A" stroke="#fff" stroke-width="2"></circle>
-              <circle cx="318" cy="225" r="6" fill="#0F172A" stroke="#fff" stroke-width="2"></circle>
-              <circle cx="78" cy="225" r="6" fill="#0F172A" stroke="#fff" stroke-width="2"></circle>
-              <!-- Labels -->
-              <text x="184" y="34" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">A (Point A)</text>
-              <text x="328" y="246" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">B (Point B)</text>
-              <text x="78" y="248" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">C (Boat / Tàu)</text>
-              <text x="108" y="130" fill="#0284C7" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace" transform="rotate(-59 108 130)">AC = 90 m</text>
-              <text x="198" y="244" text-anchor="middle" fill="#0284C7" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">BC = 120 m</text>
-              <text x="275" y="128" fill="#F97316" font-size="12.5" font-weight="700" font-family="JetBrains Mono, monospace" transform="rotate(52 275 128)">AB ≈ 108.17 m</text>
-              <text x="128" y="214" fill="#0D9488" font-size="12.5" font-weight="700" font-family="JetBrains Mono, monospace">60°</text>
-            </svg>
+          <div class="svg-stage">
+            <svg id="tri-svg" width="100%" height="240" viewBox="0 0 420 240" role="img" aria-label="Live Triangle Visualization"></svg>
           </div>
+          <div class="metrics-grid" id="metrics-output"></div>
+          <div class="steps-box" id="steps-output"></div>
+        </div>
+      </div>
+    </section>
 
-          <div class="hero-formula-strip">
-            <span>AB² = AC² + BC² − 2·AC·BC·cos(C)</span>
-            <span class="hl">Law of Cosines</span>
+    <!-- TAB 2: FORMULA HUB -->
+    <section id="tab-formulas" class="tab-panel">
+      <div class="formula-grid">
+        <!-- Law of Cosines -->
+        <div class="formula-card gold">
+          <span class="en-title" style="font-size:1.18rem; color:var(--accent-amber);">1. LAW OF COSINES (ĐỊNH LÍ CÔSIN)</span>
+          <span class="vn-sub">Dùng khi biết 2 cạnh &amp; góc xen giữa, hoặc biết 3 cạnh để tìm góc</span>
+          <div class="math-display">
+            • <span class="hl-amber">a² = b² + c² − 2bc·cos A</span><br />
+            • b² = a² + c² − 2ac·cos B<br />
+            • c² = a² + b² − 2ab·cos C
+          </div>
+          <div class="math-display" style="border-color: rgba(56,189,248,0.4);">
+            <span style="font-size:0.85rem; color:var(--accent-blue);">ANGLE COROLLARY / HỆ QUẢ TÍNH GÓC:</span><br />
+            <span class="hl-blue">cos A = (b² + c² − a²) / (2bc)</span><br />
+            cos B = (a² + c² − b²) / (2ac)<br />
+            cos C = (a² + b² − c²) / (2ab)
+          </div>
+          <div class="memory-tip">
+            <span class="hl-rose">SIGN RULE / QUY TẮC DẤU CẦN NHỚ:</span><br />
+            • <b>cos A &gt; 0</b> ⇔ Angle A is <span class="hl-emerald">ACUTE (Góc nhọn &lt; 90°)</span><br />
+            • <b>cos A = 0</b> ⇔ Angle A is <span class="hl-blue">RIGHT (Góc vuông = 90°)</span><br />
+            • <b>cos A &lt; 0</b> ⇔ Angle A is <span class="hl-rose">OBTUSE (Góc tù &gt; 90°)</span>
+          </div>
+        </div>
+
+        <!-- Law of Sines -->
+        <div class="formula-card">
+          <span class="en-title" style="font-size:1.18rem; color:var(--accent-blue);">2. LAW OF SINES (ĐỊNH LÍ SIN)</span>
+          <span class="vn-sub">Liên hệ giữa cạnh, góc đối diện và bán kính đường tròn ngoại tiếp R</span>
+          <div class="math-display">
+            <span class="hl-blue">a / sin A = b / sin B = c / sin C = 2R</span>
+          </div>
+          <div class="math-display">
+            • a = <span class="hl-amber">2R·sin A</span> &nbsp;|&nbsp; sin A = <span class="hl-amber">a / (2R)</span><br />
+            • b = 2R·sin B &nbsp;|&nbsp; sin B = b / (2R)<br />
+            • c = 2R·sin C &nbsp;|&nbsp; sin C = c / (2R)
+          </div>
+          <div class="memory-tip">
+            <span class="hl-amber">WATCH OUT / BẪY HAY GẶP:</span><br />
+            In any triangle (0° &lt; A &lt; 180°), <span class="hl-emerald">sin A is ALWAYS POSITIVE (&gt; 0)</span>. Finding an angle from sin A can give two supplementary angles (α and 180° − α), whereas <span class="hl-blue">cos A uniquely determines</span> acute vs. obtuse!
+          </div>
+        </div>
+
+        <!-- 5 Area Formulas -->
+        <div class="formula-card gold">
+          <span class="en-title" style="font-size:1.18rem; color:var(--accent-emerald);">3. FIVE TRIANGLE AREA FORMULAS</span>
+          <span class="vn-sub">5 công thức tính diện tích tam giác S (với p = (a + b + c)/2 là nửa chu vi)</span>
+          <div class="math-display">
+            1. <span class="hl-emerald">S = ½·a·h<sub>a</sub> = ½·b·h<sub>b</sub> = ½·c·h<sub>c</sub></span><br />
+            2. <span class="hl-amber">S = ½·ab·sin C = ½·bc·sin A = ½·ac·sin B</span><br />
+            3. <span class="hl-blue">S = (a·b·c) / (4R)</span><br />
+            4. <span class="hl-purple">S = p·r</span> &nbsp;(r = inradius / bán kính nội tiếp)<br />
+            5. <span class="hl-rose">S = √[p(p − a)(p − b)(p − c)]</span> &nbsp;(Heron)
+          </div>
+          <div class="memory-tip">
+            <span class="hl-emerald">FAST SELECTION / MẸO CHỌN NHANH:</span><br />
+            • Know <b>3 sides</b> → Use <span class="hl-rose">Heron's Formula</span>.<br />
+            • Know <b>2 sides + included angle</b> → Use <span class="hl-amber">½·ab·sin C</span>.<br />
+            • Need <b>R</b> or <b>r</b> → Compute S first, then <span class="hl-blue">R = abc/(4S)</span> and <span class="hl-purple">r = S/p</span>.
+          </div>
+        </div>
+
+        <!-- Trigonometric Values of Special & Supplementary Angles -->
+        <div class="formula-card">
+          <span class="en-title" style="font-size:1.18rem; color:var(--accent-purple);">4. SUPPLEMENTARY ANGLES &amp; SPECIAL VALUES</span>
+          <span class="vn-sub">Giá trị lượng giác của hai góc bù nhau (α và 180° − α)</span>
+          <div class="math-display">
+            • <span class="hl-emerald">sin(180° − α) = +sin α</span><br />
+            • <span class="hl-rose">cos(180° − α) = −cos α</span><br />
+            • <span class="hl-rose">tan(180° − α) = −tan α</span> (0° ≤ α ≤ 180°, α ≠ 90°)<br />
+            • <span class="hl-rose">cot(180° − α) = −cot α</span> (0° &lt; α &lt; 180°)
+          </div>
+          <div class="memory-tip">
+            <span class="hl-amber">GOLDEN KEY / CÂU THẦN CHÚ:</span><br />
+            <b>"Sin bù"</b> — Only <span class="hl-emerald">SIN</span> keeps the positive sign for supplementary angles; <b>cos, tan, cot</b> all flip to <span class="hl-rose">NEGATIVE (−)</span>!
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 1: GEOGEBRA SIMULATION ==================== -->
-    <section class="section" id="geogebra">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">
-            <span class="badge">Minh chứng 1</span>
-            <span class="badge badge-teal">Tích hợp CNTT – GeoGebra &amp; CLIL</span>
-          </div>
-          <h2 class="section-title">Mô phỏng Hình học Động &amp; Phiếu Giải Bài Tập Song Ngữ</h2>
-          <p class="section-desc">
-            Tái hiện bài toán đo khoảng cách giữa hai trạm quan sát trên bờ biển Phan Thiết và dự án vịnh biển. Bạn có thể chuyển đổi nhanh giữa các tình huống thực tế hoặc kéo thanh trượt để kiểm chứng Định lý Cosin theo thời gian thực.
-          </p>
-        </div>
-
-        <div class="sim-presets" role="tablist" aria-label="Chọn bài toán mô phỏng">
-          <button type="button" class="preset-btn active" data-preset="coastal">
-            1. Bờ biển Phan Thiết (90 m, 120 m, 60°)
-          </button>
-          <button type="button" class="preset-btn" data-preset="bay">
-            2. Vịnh Mũi Né – Hòn Rơm (3.2 km, 4.5 km, 75°)
-          </button>
-          <button type="button" class="preset-btn" data-preset="custom">
-            3. Tự khám phá (Custom Explorer)
-          </button>
-        </div>
-
-        <div class="sim-layout">
-          <!-- Left: Interactive Canvas + Controls -->
-          <div class="card canvas-card">
-            <div class="canvas-header">
-              <span class="canvas-title" id="simCanvasTitle">GeoGebra Simulation — Coastal Observation Problem (Group 2 – 10A7)</span>
-              <span class="badge badge-accent" id="simModeBadge">Live Canvas</span>
-            </div>
-
-            <div class="canvas-box">
-              <canvas id="geogebraCanvas" aria-label="Khung vẽ mô phỏng hình học tam giác"></canvas>
-            </div>
-
-            <div class="algebra-bar" aria-live="polite">
-              <div class="alg-item">
-                <span class="alg-label" id="algLabel1">Segment AC</span>
-                <span class="alg-val" id="algVal1">90 m</span>
-              </div>
-              <div class="alg-item">
-                <span class="alg-label" id="algLabel2">Segment BC</span>
-                <span class="alg-val" id="algVal2">120 m</span>
-              </div>
-              <div class="alg-item">
-                <span class="alg-label" id="algLabelAngle">Angle C</span>
-                <span class="alg-val" id="algValAngle">60°</span>
-              </div>
-              <div class="alg-item highlight">
-                <span class="alg-label" id="algLabelOut">Segment AB</span>
-                <span class="alg-val" id="algValOut">108.17 m</span>
-              </div>
-            </div>
-
-            <div class="controls-panel">
-              <div class="control-row">
-                <div class="control-top">
-                  <label for="sliderSide1" id="ctrlLabel1">Cạnh kề 1 (AC):</label>
-                  <span class="control-val" id="ctrlVal1">90 m</span>
-                </div>
-                <input type="range" id="sliderSide1" min="1" max="200" step="1" value="90" />
-              </div>
-
-              <div class="control-row">
-                <div class="control-top">
-                  <label for="sliderSide2" id="ctrlLabel2">Cạnh kề 2 (BC):</label>
-                  <span class="control-val" id="ctrlVal2">120 m</span>
-                </div>
-                <input type="range" id="sliderSide2" min="1" max="200" step="1" value="120" />
-              </div>
-
-              <div class="control-row">
-                <div class="control-top">
-                  <label for="sliderAngle" id="ctrlLabelAngle">Góc xen giữa (Included Angle):</label>
-                  <span class="control-val" id="ctrlValAngle">60°</span>
-                </div>
-                <input type="range" id="sliderAngle" min="10" max="170" step="1" value="60" />
-              </div>
-
-              <div class="unit-row">
-                <span>Đơn vị đo (Unit):</span>
-                <div class="unit-pills">
-                  <button type="button" class="unit-pill active" data-unit="m">Mét (m)</button>
-                  <button type="button" class="unit-pill" data-unit="km">Kilômét (km)</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Live Bilingual Worksheet -->
-          <div class="card worksheet-card">
-            <div class="worksheet-head">
-              <div>
-                <h3>Group 2 — Worksheet Product</h3>
-                <p id="wsSubtitle">Class 10A7 • Task: Calculate the distance AB between two observation points on the beach.</p>
-              </div>
-              <span class="badge badge-teal">CLIL 4 Steps</span>
-            </div>
-
-            <div class="ws-step">
-              <div class="ws-step-title">1. Given Information (Dữ kiện)</div>
-              <ul id="wsGivenList"></ul>
-            </div>
-
-            <div class="ws-step">
-              <div class="ws-step-title">2. Mathematical Formula (Công thức áp dụng)</div>
-              <p>Because we know two sides and the included angle, we apply <strong>the Law of Cosines</strong>:</p>
-              <div class="math-box" id="wsFormulaBox"></div>
-            </div>
-
-            <div class="ws-step">
-              <div class="ws-step-title">3. Calculation (Tính toán chi tiết)</div>
-              <div class="math-box" id="wsCalcBox"></div>
-            </div>
-
-            <div class="ws-conclusion" id="wsConclusionBox"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 2: STEAM PROJECT ==================== -->
-    <section class="section" id="steam">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">
-            <span class="badge badge-accent">Minh chứng 2</span>
-            <span class="badge">Dự án STEAM Thực tiễn</span>
-          </div>
-          <h2 class="section-title">Ứng dụng Định lý Cosin Đo Khoảng Cách Từ Mũi Né Đến Hòn Rơm</h2>
-          <p class="section-desc">
-            Mô hình hóa bài toán đo đạc gián tiếp trên vịnh biển Phan Thiết khi không thể kéo thước đo trực tiếp qua mặt nước — kết nối liên môn Khoa học, Công nghệ, Kỹ thuật, Nghệ thuật và Toán học.
-          </p>
-        </div>
-
-        <!-- 5 STEAM Pillars -->
-        <div class="steam-grid">
-          <article class="steam-card">
-            <div class="steam-letter steam-s">S</div>
-            <h3>Science (Địa lý / Hàng hải)</h3>
-            <p>Xác định tọa độ, góc phương vị giữa hai tuyến di chuyển của tàu du lịch và khoảng cách thực tế trên vịnh biển.</p>
-          </article>
-
-          <article class="steam-card">
-            <div class="steam-letter steam-t">T</div>
-            <h3>Technology (CNTT &amp; AI)</h3>
-            <p>Sử dụng Google Maps đo thực địa, phần mềm GeoGebra dựng hình kiểm chứng và AI hỗ trợ hiệu đính thuật ngữ tiếng Anh.</p>
-          </article>
-
-          <article class="steam-card">
-            <div class="steam-letter steam-e">E</div>
-            <h3>Engineering (Kỹ thuật đo đạc)</h3>
-            <p>Thiết lập mô hình đo đạc gián tiếp từ bến cảng O tới rạn san hô A và làng chài B mà không cần đo thẳng trên biển.</p>
-          </article>
-
-          <article class="steam-card">
-            <div class="steam-letter steam-a">A</div>
-            <h3>Arts (Thiết kế trình bày)</h3>
-            <p>Xây dựng poster báo cáo song ngữ và giao diện trực quan, khoa học giúp người học dễ dàng theo dõi từng bước giải.</p>
-          </article>
-
-          <article class="steam-card">
-            <div class="steam-letter steam-m">M</div>
-            <h3>Mathematics (Toán học)</h3>
-            <p>Vận dụng chính xác Định lý Cosin (<strong>AB² = OA² + OB² − 2·OA·OB·cos O</strong>) giải quyết bài toán không gian thực tiễn.</p>
-          </article>
-        </div>
-
-        <!-- Bilingual STEAM Poster -->
-        <div class="poster-card">
-          <div class="poster-map">
-            <span class="poster-map-badge">REAL-LIFE STEAM PROJECT • PHAN THIẾT BAY</span>
-            <svg viewBox="0 0 420 300" role="img" aria-label="Sơ đồ bài toán Distance Across the Bay từ cảng O đến rạn san hô A và làng chài B">
-              <!-- Subtle sea waves -->
-              <g stroke="rgba(255,255,255,0.14)" stroke-width="1.5" fill="none">
-                <path d="M 15 60 Q 40 50, 65 60 T 115 60"></path>
-                <path d="M 290 48 Q 315 38, 340 48 T 390 48"></path>
-                <path d="M 270 250 Q 295 240, 320 250 T 370 250"></path>
-              </g>
-              <!-- Coastline hint -->
-              <path d="M 0 180 Q 60 190, 95 225 Q 125 255, 110 300 L 0 300 Z" fill="rgba(253, 224, 71, 0.22)" stroke="rgba(253, 224, 71, 0.45)" stroke-width="1.5"></path>
-              <!-- Triangle O(86,232), A(162,74), B(345,212) -->
-              <polygon points="86,232 162,74 345,212" fill="rgba(56, 189, 248, 0.22)"></polygon>
-              <!-- Angle 75 deg arc at O -->
-              <path d="M 130,228 A 44,44 0 0 0 105,192" fill="rgba(251, 146, 60, 0.30)" stroke="#FDBA74" stroke-width="2.4"></path>
-              <!-- Segments -->
-              <line x1="86" y1="232" x2="162" y2="74" stroke="#E0F2FE" stroke-width="3.2" stroke-linecap="round"></line>
-              <line x1="86" y1="232" x2="345" y2="212" stroke="#E0F2FE" stroke-width="3.2" stroke-linecap="round"></line>
-              <line x1="162" y1="74" x2="345" y2="212" stroke="#FB923C" stroke-width="3.6" stroke-dasharray="8 6" stroke-linecap="round"></line>
-              <!-- Points -->
-              <circle cx="86" cy="232" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"></circle>
-              <circle cx="162" cy="74" r="7" fill="#38BDF8" stroke="#0F172A" stroke-width="2"></circle>
-              <circle cx="345" cy="212" r="7" fill="#34D399" stroke="#0F172A" stroke-width="2"></circle>
-              <!-- Labels -->
-              <text x="84" y="260" text-anchor="middle" fill="#FEF08A" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">O (Harbor / Cảng)</text>
-              <text x="162" y="54" text-anchor="middle" fill="#E0F2FE" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">A (Coral Reef / Rạn san hô)</text>
-              <text x="330" y="238" text-anchor="middle" fill="#A7F3D0" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">B (Fishing Village / Làng chài)</text>
-
-              <text x="108" y="146" fill="#FFFFFF" font-size="12.5" font-weight="700" font-family="JetBrains Mono, monospace" transform="rotate(-64 108 146)">OA = 3.2 km</text>
-              <text x="218" y="242" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700" font-family="JetBrains Mono, monospace">OB = 4.5 km</text>
-              <text x="268" y="128" fill="#FDBA74" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace" transform="rotate(37 268 128)">AB ≈ 4.80 km</text>
-              <text x="136" y="206" fill="#FDE68A" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">75°</text>
-            </svg>
-            <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <span style="font-size:0.8rem; opacity:0.9;">Mũi Né Cape — Hòn Rơm Bay Model</span>
-              <button type="button" id="loadBayToSim" class="btn" style="padding:7px 14px; font-size:0.8rem; background:#fff; color:#0369A1;">
-                Mở trên GeoGebra Canvas &uarr;
-              </button>
-            </div>
-          </div>
-
+    <!-- TAB 3: PRACTICE ARENA -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="card">
+        <div class="quiz-header">
           <div>
-            <div class="lang-toggle" role="tablist" aria-label="Ngôn ngữ lời giải STEAM">
-              <button type="button" class="lang-btn active" data-poster-lang="en">English (CLIL)</button>
-              <button type="button" class="lang-btn" data-poster-lang="vi">Tiếng Việt</button>
-            </div>
-
-            <h3 id="posterTitle" style="font-size:1.35rem; font-weight:800; margin-bottom:10px;">
-              Distance Across the Bay
-            </h3>
-            <p id="posterStatement" style="font-size:0.93rem; color:var(--text-muted);"></p>
-
-            <ol class="poster-steps" id="posterSteps"></ol>
+            <span class="en-title" style="font-size:1.25rem; color:var(--accent-blue);">INTERACTIVE QUIZ ARENA</span>
+            <span class="vn-sub">Thử thách 12 câu hỏi trắc nghiệm từ cơ bản đến vận dụng thực tế</span>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <div class="score-pill" id="quiz-progress">Question 1 / 12</div>
+            <div class="score-pill" id="quiz-score" style="border-color:var(--accent-emerald); color:var(--accent-emerald);">Score: 0 | Streak: 0 🔥</div>
+          </div>
+        </div>
+        <div id="quiz-container">
+          <div style="margin-bottom:8px;">
+            <span id="q-level" class="badge-top">Level: Basic</span>
+          </div>
+          <div id="q-text-en" style="font-size:1.18rem; font-weight:800; color:#fff;"></div>
+          <div id="q-text-vn" class="vn-sub" style="font-size:0.95rem; margin-bottom:14px;"></div>
+          <div class="quiz-options" id="q-options"></div>
+          <div class="feedback-box" id="q-feedback"></div>
+          <div style="margin-top:18px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" style="max-width:170px;" onclick="restartQuiz()">
+              <span class="en-title">Restart</span>
+              <span class="vn-sub">Làm lại từ đầu</span>
+            </button>
+            <button type="button" class="btn-primary" style="max-width:230px;" id="next-q-btn" onclick="nextQuestion()">
+              <span class="en-title">Next Question →</span>
+              <span class="vn-sub" style="color:#e0f2fe;">Câu tiếp theo</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 3: FORMULAS & CLIL GLOSSARY ==================== -->
-    <section class="section" id="formulas">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">
-            <span class="badge">Kiến thức trọng tâm</span>
-            <span class="badge badge-teal">CLIL Math Glossary</span>
-          </div>
-          <h2 class="section-title">Hệ thống Công thức &amp; Từ điển Thuật ngữ Toán Tiếng Anh</h2>
-          <p class="section-desc">
-            Tổng hợp đầy đủ các hệ thức lượng trong tam giác (Toán 10) cùng bảng từ vựng CLIL chuẩn hóa tích hợp phát âm giọng bản ngữ giúp luyện thuyết trình tự tin.
-          </p>
-        </div>
-
-        <div class="formula-tabs" role="tablist" aria-label="Nhóm công thức tam giác">
-          <button type="button" class="tab-btn active" data-tab="cos">Định lý Cosin (Law of Cosines)</button>
-          <button type="button" class="tab-btn" data-tab="sin">Định lý Sin (Law of Sines)</button>
-          <button type="button" class="tab-btn" data-tab="area">Diện tích tam giác (Area)</button>
-          <button type="button" class="tab-btn" data-tab="angle">Hệ quả tính góc (Angles)</button>
-        </div>
-
-        <!-- Tab 1: Law of Cosines -->
-        <div class="formula-panel active" id="tab-cos">
-          <div class="formula-box">
-            <span class="formula-name">Tính cạnh a (đối diện góc A)</span>
-            <div class="formula-eq">a² = b² + c² − 2bc·cos A</div>
-            <p class="formula-note">Dùng khi biết độ dài hai cạnh kề <strong>b, c</strong> và góc xen giữa <strong>A</strong>.</p>
-          </div>
-          <div class="formula-box">
-            <span class="formula-name">Tính cạnh b (đối diện góc B)</span>
-            <div class="formula-eq">b² = a² + c² − 2ac·cos B</div>
-            <p class="formula-note">Khi góc B = 90°, cos 90° = 0 và công thức trở về Định lý Pythagoras.</p>
-          </div>
-          <div class="formula-box">
-            <span class="formula-name">Tính cạnh c (đối diện góc C)</span>
-            <div class="formula-eq">c² = a² + b² − 2ab·cos C</div>
-            <p class="formula-note">Công thức trọng tâm áp dụng trong bài toán bờ biển Phan Thiết (c = AB).</p>
-          </div>
-        </div>
-
-        <!-- Tab 2: Law of Sines -->
-        <div class="formula-panel" id="tab-sin">
-          <div class="formula-box">
-            <span class="formula-name">Định lý Sin tổng quát</span>
-            <div class="formula-eq">
-              <span class="frac"><span class="frac-num">a</span><span class="frac-den">sin A</span></span>
-              =
-              <span class="frac"><span class="frac-num">b</span><span class="frac-den">sin B</span></span>
-              =
-              <span class="frac"><span class="frac-num">c</span><span class="frac-den">sin C</span></span>
-              = 2R
-            </div>
-            <p class="formula-note">Trong đó <strong>R</strong> là bán kính đường tròn ngoại tiếp tam giác ABC.</p>
-          </div>
-          <div class="formula-box">
-            <span class="formula-name">Tính bán kính ngoại tiếp R</span>
-            <div class="formula-eq">
-              R =
-              <span class="frac"><span class="frac-num">a</span><span class="frac-den">2·sin A</span></span>
-            </div>
-            <p class="formula-note">Xác định nhanh kích thước đường tròn đi qua cả 3 đỉnh của tam giác.</p>
-          </div>
-          <div class="formula-box">
-            <span class="formula-name">Tìm cạnh theo tỉ số Sin</span>
-            <div class="formula-eq">
-              a = b ·
-              <span class="frac"><span class="frac-num">sin A</span><span class="frac-den">sin B</span></span>
-            </div>
-            <p class="formula-note">Hữu ích khi biết 1 cạnh và 2 góc trong bài toán đo chiều cao tháp, cột cờ.</p>
-          </div>
-        </div>
-
-        <!-- Tab 3: Area -->
-        <div class="formula-panel" id="tab-area">
-          <div class="formula-box">
-            <span class="formula-name">Theo hai cạnh và góc xen giữa</span>
-            <div class="formula-eq">
-              S = <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span> ab·sin C
-            </div>
-            <p class="formula-note">Tương tự: S = ½bc·sin A = ½ac·sin B.</p>
-          </div>
-          <div class="formula-box">
-            <span class="formula-name">Công thức Hê-rông (Heron)</span>
-            <div class="formula-eq">S = √[ p(p − a)(p − b)(p − c) ]</div>
-            <p class="formula-note">Với nửa chu vi <strong>p = (a + b + c) / 2</strong>. Dùng khi biết đủ 3 cạnh.</p>
-          </div>
-          <div class="formula-box">
-            <span class="formula-name">Theo bán kính R và r</span>
-            <div class="formula-eq">
-              S = <span class="frac"><span class="frac-num">abc</span><span class="frac-den">4R</span></span> = p·r
-            </div>
-            <p class="formula-note">Với <strong>r</strong> là bán kính đường tròn nội tiếp tam giác ABC.</p>
-          </div>
-        </div>
-
-        <!-- Tab 4: Angle Corollaries -->
-        <div class="formula-panel" id="tab-angle">
-          <div class="formula-box">
-            <span class="formula-name">Tính cos A từ 3 cạnh</span>
-            <div class="formula-eq">
-              cos A =
-              <span class="frac"><span class="frac-num">b² + c² − a²</span><span class="frac-den">2bc</span></span>
-            </div>
-            <p class="formula-note">Nếu cos A &gt; 0: góc nhọn; cos A = 0: góc vuông; cos A &lt; 0: góc tù.</p>
-          </div>
-          <div class="formula-box">
-            <span class="formula-name">Tính cos B từ 3 cạnh</span>
-            <div class="formula-eq">
-              cos B =
-              <span class="frac"><span class="frac-num">a² + c² − b²</span><span class="frac-den">2ac</span></span>
-            </div>
-            <p class="formula-note">Bấm <strong>Shift + cos (arccos)</strong> trên máy tính cầm tay để suy ra số đo góc B.</p>
-          </div>
-          <div class="formula-box">
-            <span class="formula-name">Tính cos C từ 3 cạnh</span>
-            <div class="formula-eq">
-              cos C =
-              <span class="frac"><span class="frac-num">a² + b² − c²</span><span class="frac-den">2ab</span></span>
-            </div>
-            <p class="formula-note">Kiểm chứng lại góc phương vị khi đã đo đủ 3 khoảng cách thực địa.</p>
-          </div>
-        </div>
-
-        <!-- CLIL Glossary -->
-        <div class="glossary-head">
-          <div>
-            <h3 style="font-size:1.35rem; font-weight:800;">Bảng Thuật Ngữ CLIL (Có Phát Âm Chuẩn)</h3>
-            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Bấm vào biểu tượng loa ở từng thẻ để nghe phát âm tiếng Anh chuẩn qua Web Speech API.</p>
-          </div>
-          <span class="badge badge-accent">Chú ý phát âm: Cosine /ˈkoʊ.saɪn/</span>
-        </div>
-
-        <div class="glossary-grid" id="glossaryGrid"></div>
-      </div>
+    <!-- TAB 4: BILINGUAL DICTIONARY -->
+    <section id="tab-dict" class="tab-panel">
+      <input
+        type="text"
+        class="search-bar"
+        id="dict-search"
+        oninput="filterDictionary()"
+        placeholder="Search English or Vietnamese math terms (e.g., Law of Cosines, Inradius, Bán kính ngoại tiếp)..."
+      />
+      <div class="dict-grid" id="dict-grid"></div>
     </section>
 
-    <!-- ==================== SECTION 4: QUICK QUIZ CLIL ==================== -->
-    <section class="section" id="quiz">
-      <div class="container">
-        <div class="section-header" style="margin-left:auto; margin-right:auto; text-align:center;">
-          <div class="section-kicker" style="justify-content:center;">
-            <span class="badge badge-teal">Luyện tập tương tác</span>
-            <span class="badge">Quick Quiz CLIL</span>
-          </div>
-          <h2 class="section-title">Thử Thách Nhanh: Hệ Thức Lượng &amp; Thuật Ngữ Tiếng Anh</h2>
-          <p class="section-desc">
-            5 câu hỏi trắc nghiệm song ngữ giúp củng cố công thức Định lý Cosin, nhận diện thuật ngữ hình học tiếng Anh và thực hành tính toán nhanh.
+    <!-- TAB 5: SURVEYING & CASIO TIPS -->
+    <section id="tab-field" class="tab-panel">
+      <div class="field-grid">
+        <!-- River Width Triangulation Simulator -->
+        <div class="card">
+          <span class="en-title" style="font-size:1.2rem; color:var(--accent-emerald);">REAL-WORLD APPLICATION: RIVER WIDTH</span>
+          <span class="vn-sub">Ứng dụng đo khoảng cách không thể tới trực tiếp (bài toán đo chiều rộng khúc sông)</span>
+
+          <p style="margin:12px 0; font-size:0.94rem;">
+            A surveyor stands at point <span class="hl-amber">A</span>, walks a baseline <span class="hl-blue">AB = c</span> along the riverbank, and measures angles <span class="hl-emerald">∠CAB = α</span> and <span class="hl-emerald">∠CBA = β</span> toward tree <span class="hl-rose">C</span> on the opposite bank.
           </p>
+
+          <div class="surv-inputs">
+            <div class="input-group">
+              <label for="surv-c"><span class="en-title">Baseline AB (m)</span><span class="vn-sub">Đoạn chuẩn c</span></label>
+              <input type="number" id="surv-c" value="50" min="1" step="any" oninput="updateSurveying()" />
+            </div>
+            <div class="input-group">
+              <label for="surv-a"><span class="en-title">Angle α (°)</span><span class="vn-sub">Góc tại A</span></label>
+              <input type="number" id="surv-a" value="62" min="1" max="178" step="any" oninput="updateSurveying()" />
+            </div>
+            <div class="input-group">
+              <label for="surv-b"><span class="en-title">Angle β (°)</span><span class="vn-sub">Góc tại B</span></label>
+              <input type="number" id="surv-b" value="48" min="1" max="178" step="any" oninput="updateSurveying()" />
+            </div>
+          </div>
+
+          <div class="svg-stage" style="margin-bottom:14px;">
+            <svg id="surv-svg" width="100%" height="185" viewBox="0 0 420 185" role="img" aria-label="River Width Triangulation Diagram"></svg>
+          </div>
+
+          <div id="surv-result" class="steps-box" style="border-left-color:var(--accent-emerald);"></div>
         </div>
 
-        <div class="card quiz-wrap" id="quizContainer"></div>
+        <!-- Casio fx-570VN PLUS / fx-580VN X Calculator Tips -->
+        <div class="card">
+          <span class="en-title" style="font-size:1.2rem; color:var(--accent-amber);">CASIO fx-570VN PLUS &amp; fx-580VN X GUIDE</span>
+          <span class="vn-sub">Mẹo bấm máy tính cầm tay chuẩn xác, tránh sai số &amp; nhầm đơn vị</span>
+
+          <div class="casio-step">
+            <div class="casio-step-title">1. Kiểm tra chế độ ĐỘ (Degree — chữ D trên màn hình)</div>
+            <p><b>fx-580VN X:</b> <span class="casio-key shift">SHIFT</span> <span class="casio-key">MENU</span> → <span class="casio-key">2</span> (Angle Unit) → <span class="casio-key">1</span> (Degree)</p>
+            <p><b>fx-570VN PLUS:</b> <span class="casio-key shift">SHIFT</span> <span class="casio-key">MODE</span> → <span class="casio-key">3</span> (Deg)</p>
+            <p class="vn-sub">Lưu ý: Nếu màn hình hiện chữ <b>R</b> (Radian), kết quả sin/cos góc độ sẽ bị sai hoàn toàn!</p>
+          </div>
+
+          <div class="casio-step">
+            <div class="casio-step-title">2. Tìm số đo góc A từ cos A (Đổi sang Độ - Phút - Giây)</div>
+            <p>Bấm: <span class="casio-key shift">SHIFT</span> <span class="casio-key">cos</span> → nhập phân số <span class="hl-blue">(b² + c² − a²) / (2bc)</span> → <span class="casio-key">=</span></p>
+            <p>Để đổi từ độ thập phân sang Độ–Phút–Giây, bấm thêm phím: <span class="casio-key">° ' "</span></p>
+          </div>
+
+          <div class="casio-step">
+            <div class="casio-step-title">3. Tính nhanh công thức Hê-rông không bị sai số làm tròn</div>
+            <p>Gán nửa chu vi <b>p</b> vào biến nhớ <b>A</b>: nhập <span class="hl-amber">(a+b+c)÷2</span> → <span class="casio-key">STO</span> <span class="casio-key alpha">A</span> (trên fx-570VN: <span class="casio-key shift">SHIFT</span> <span class="casio-key">RCL</span> <span class="casio-key alpha">A</span>).</p>
+            <p>Sau đó bấm: <span class="casio-key">√</span> <span class="hl-emerald">A(A − a)(A − b)(A − c)</span> → <span class="casio-key">=</span></p>
+          </div>
+
+          <div class="casio-step">
+            <div class="casio-step-title">4. Tránh bẫy <span class="hl-rose">sin⁻¹</span> khi tìm góc tù</div>
+            <p>Phím <span class="casio-key shift">SHIFT</span> <span class="casio-key">sin</span> chỉ trả về góc nhọn (≤ 90°). Khi giải tam giác có thể có góc tù, hãy luôn dùng <span class="casio-key shift">SHIFT</span> <span class="casio-key">cos</span> cho <b>cạnh lớn nhất</b> trước để xác định chính xác góc nhọn hay góc tù!</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Hồ Sơ Sản Phẩm Học Tập</h4>
-          <p>
-            <strong>Dự án:</strong> Các hệ thức lượng trong tam giác (Định hướng CLIL &amp; Giáo dục STEAM)<br />
-            <strong>Thực hiện:</strong> Nhóm 2 – Lớp 10A7<br />
-            <strong>Giáo viên hướng dẫn:</strong> Thầy Võ Minh Tuấn (Tổ Toán)
-          </p>
-        </div>
-
-        <div>
-          <h4>Đơn Vị Thực Hiện</h4>
-          <ul>
-            <li>Sở Giáo dục và Đào tạo Lâm Đồng</li>
-            <li>Trường THPT Phan Chu Trinh – Phan Thiết</li>
-            <li>Tổ chuyên môn: Toán học</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Liên Hệ &amp; Mã Nguồn</h4>
-          <!-- CHỈNH SỬA: Thay Email và Link GitHub thực tế của nhóm tại đây -->
-          <ul>
-            <li>Email nhóm: <span style="font-family:var(--font-mono); color:var(--primary);">nhom2.10a7@example.edu.vn</span></li>
-            <li>GitHub Pages: <span style="font-family:var(--font-mono); color:var(--primary);">Hỗ trợ PWA &amp; Offline</span></li>
-            <li>Công cụ tích hợp: GeoGebra • HTML5 Canvas • Web Speech API</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 Nhóm 2 – Lớp 10A7 • Trường THPT Phan Chu Trinh – Phan Thiết</span>
-        <span>Chuyên đề Ứng dụng CNTT &amp; Dạy học Toán bằng tiếng Anh (CLIL)</span>
-      </div>
-    </div>
+  <footer>
+    Grade 10 Math — Metric Relations in a Triangle • Class 10A7 STEM Interactive Learning Hub
   </footer>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     (function () {
       'use strict';
 
-      /* ---------- 1. THEME TOGGLE & MOBILE MENU ---------- */
-      const root = document.documentElement;
-      const themeToggle = document.getElementById('themeToggle');
-      const iconMoon = document.getElementById('iconMoon');
-      const iconSun = document.getElementById('iconSun');
-      const menuToggle = document.getElementById('menuToggle');
-      const mobileMenu = document.getElementById('mobileMenu');
-
-      function applyTheme(theme) {
-        root.setAttribute('data-theme', theme);
-        localStorage.setItem('htl_theme', theme);
-        const isDark = theme === 'dark';
-        iconMoon.style.display = isDark ? 'none' : 'block';
-        iconSun.style.display = isDark ? 'block' : 'none';
-        drawGeoGebra();
-      }
-
-      const savedTheme = localStorage.getItem('htl_theme') || 'light';
-
-      themeToggle.addEventListener('click', () => {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-      });
-
-      menuToggle.addEventListener('click', () => {
-        const isOpen = mobileMenu.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-      });
-
-      mobileMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-
-      /* ---------- 2. GEOGEBRA INTERACTIVE SIMULATOR ---------- */
-      const canvas = document.getElementById('geogebraCanvas');
-      const ctx = canvas.getContext('2d');
-
-      const sliderSide1 = document.getElementById('sliderSide1');
-      const sliderSide2 = document.getElementById('sliderSide2');
-      const sliderAngle = document.getElementById('sliderAngle');
-
-      const simState = {
-        mode: 'coastal',
-        s1: 90,
-        s2: 120,
-        angle: 60,
-        unit: 'm',
-        vertexO: 'C',
-        vertexA: 'A',
-        vertexB: 'B',
-        labelO: 'C (Boat / Tàu)',
-        labelA: 'A (Point A)',
-        labelB: 'B (Point B)',
-        title: 'GeoGebra Simulation — Coastal Observation Problem (Group 2 – 10A7)',
-        task: 'Class 10A7 • Task: Calculate the distance AB between two observation points on the beach.'
+      /* ================= HELPER MATH FUNCTIONS ================= */
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const toDeg = (rad) => (rad * 180) / Math.PI;
+      const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+      const fmt = (n, d = 2) => {
+        if (!Number.isFinite(n)) return '—';
+        return Number(n.toFixed(d)).toString();
       };
 
-      const presets = {
-        coastal: {
-          mode: 'coastal', s1: 90, s2: 120, angle: 60, unit: 'm',
-          min: 20, max: 200, step: 1,
-          vertexO: 'C', vertexA: 'A', vertexB: 'B',
-          labelO: 'C (Boat / Tàu)', labelA: 'A (Point A)', labelB: 'B (Point B)',
-          title: 'GeoGebra Simulation — Coastal Observation Problem (Group 2 – 10A7)',
-          task: 'Class 10A7 • Task: Calculate the distance AB between two observation points on the beach.'
-        },
-        bay: {
-          mode: 'bay', s1: 3.2, s2: 4.5, angle: 75, unit: 'km',
-          min: 0.5, max: 10, step: 0.1,
-          vertexO: 'O', vertexA: 'A', vertexB: 'B',
-          labelO: 'O (Harbor / Cảng)', labelA: 'A (Coral Reef)', labelB: 'B (Fishing Village)',
-          title: 'GeoGebra Simulation — Distance Across Phan Thiết Bay (Mũi Né – Hòn Rơm)',
-          task: 'STEAM Project • Task: Calculate the direct distance AB from the coral reef to the fishing village.'
-        },
-        custom: {
-          mode: 'custom', s1: 75, s2: 110, angle: 50, unit: 'm',
-          min: 10, max: 200, step: 1,
-          vertexO: 'C', vertexA: 'A', vertexB: 'B',
-          labelO: 'C (Origin)', labelA: 'A (Point A)', labelB: 'B (Point B)',
-          title: 'GeoGebra Custom Explorer — Interactive Law of Cosines',
-          task: 'Custom Exploration • Kéo thanh trượt để quan sát tam giác và kiểm chứng Định lý Cosin.'
-        }
+      function degToDMS(deg) {
+        const totalSec = Math.round(deg * 3600);
+        const d = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return `${d}°${String(m).padStart(2, '0')}'${String(s).padStart(2, '0')}"`;
+      }
+
+      function stripAccents(str) {
+        return str
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'D')
+          .toLowerCase();
+      }
+
+      /* ================= TAB NAVIGATION ================= */
+      window.switchTab = function (tabId, btnEl) {
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        const panel = document.getElementById('tab-' + tabId);
+        if (panel) panel.classList.add('active');
+        if (btnEl) btnEl.classList.add('active');
       };
 
-      function fmtNum(n) {
-        return Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString();
-      }
+      /* ================= MODULE 1: TRIANGLE SOLVER ================= */
+      let currentMode = 'SSS';
 
-      function setUnitUI(unit) {
-        simState.unit = unit;
-        document.querySelectorAll('.unit-pill').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.unit === unit);
-        });
-      }
-
-      function applyPreset(key) {
-        const p = presets[key];
-        if (!p) return;
-        Object.assign(simState, {
-          mode: p.mode, s1: p.s1, s2: p.s2, angle: p.angle, unit: p.unit,
-          vertexO: p.vertexO, vertexA: p.vertexA, vertexB: p.vertexB,
-          labelO: p.labelO, labelA: p.labelA, labelB: p.labelB,
-          title: p.title, task: p.task
-        });
-
-        sliderSide1.min = p.min; sliderSide1.max = p.max; sliderSide1.step = p.step; sliderSide1.value = p.s1;
-        sliderSide2.min = p.min; sliderSide2.max = p.max; sliderSide2.step = p.step; sliderSide2.value = p.s2;
-        sliderAngle.value = p.angle;
-
-        document.querySelectorAll('.preset-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.preset === key);
-        });
-        setUnitUI(p.unit);
-        updateSimulator();
-      }
-
-      function updateSimulator() {
-        const { s1, s2, angle, unit, vertexO, vertexA, vertexB } = simState;
-        const rad = (angle * Math.PI) / 180;
-        const cosVal = Math.cos(rad);
-        const abSq = s1 * s1 + s2 * s2 - 2 * s1 * s2 * cosVal;
-        const ab = Math.sqrt(Math.max(0, abSq));
-
-        const seg1Name = vertexA + vertexO;
-        const seg2Name = vertexB + vertexO;
-        const segOutName = vertexA + vertexB;
-
-        document.getElementById('simCanvasTitle').textContent = simState.title;
-        document.getElementById('wsSubtitle').textContent = simState.task;
-
-        document.getElementById('algLabel1').textContent = 'Segment ' + seg1Name;
-        document.getElementById('algLabel2').textContent = 'Segment ' + seg2Name;
-        document.getElementById('algLabelAngle').textContent = 'Angle ' + vertexO;
-        document.getElementById('algLabelOut').textContent = 'Segment ' + segOutName;
-
-        document.getElementById('algVal1').textContent = fmtNum(s1) + ' ' + unit;
-        document.getElementById('algVal2').textContent = fmtNum(s2) + ' ' + unit;
-        document.getElementById('algValAngle').textContent = angle + '°';
-        document.getElementById('algValOut').textContent = ab.toFixed(2) + ' ' + unit;
-
-        document.getElementById('ctrlLabel1').textContent = 'Cạnh kề 1 (' + seg1Name + '):';
-        document.getElementById('ctrlLabel2').textContent = 'Cạnh kề 2 (' + seg2Name + '):';
-        document.getElementById('ctrlLabelAngle').textContent = 'Góc xen giữa (∠' + vertexA + vertexO + vertexB + '):';
-        document.getElementById('ctrlVal1').textContent = fmtNum(s1) + ' ' + unit;
-        document.getElementById('ctrlVal2').textContent = fmtNum(s2) + ' ' + unit;
-        document.getElementById('ctrlValAngle').textContent = angle + '°';
-
-        // Update Worksheet
-        document.getElementById('wsGivenList').innerHTML = `
-          <li>In triangle ${vertexO}${vertexA}${vertexB}, we know two sides: <strong>${seg1Name} = ${fmtNum(s1)} ${unit}</strong> and <strong>${seg2Name} = ${fmtNum(s2)} ${unit}</strong>.</li>
-          <li>The included angle is <strong>∠${vertexA}${vertexO}${vertexB} = ${angle}°</strong>.</li>
-          <li>We need to find the opposite side <strong>${segOutName}</strong>.</li>
-        `;
-
-        document.getElementById('wsFormulaBox').textContent =
-          `${segOutName}² = ${seg1Name}² + ${seg2Name}² − 2 · ${seg1Name} · ${seg2Name} · cos(${vertexO})`;
-
-        const s1Sq = (s1 * s1).toFixed(2).replace(/\.00$/, '');
-        const s2Sq = (s2 * s2).toFixed(2).replace(/\.00$/, '');
-        const prod = (2 * s1 * s2 * cosVal).toFixed(4).replace(/\.?0+$/, '');
-        const cosStr = cosVal.toFixed(4);
-
-        document.getElementById('wsCalcBox').innerHTML =
-          `${segOutName}² = ${fmtNum(s1)}² + ${fmtNum(s2)}² − 2·${fmtNum(s1)}·${fmtNum(s2)}·cos(${angle}°)<br>` +
-          `${segOutName}² = ${s1Sq} + ${s2Sq} − (${prod === '' ? '0' : prod})  [cos ${angle}° ≈ ${cosStr}]<br>` +
-          `${segOutName}² ≈ ${abSq.toFixed(4)}<br>` +
-          `<strong>${segOutName} = √${abSq.toFixed(2)} ≈ ${ab.toFixed(2)} ${unit}</strong>`;
-
-        document.getElementById('wsConclusionBox').innerHTML =
-          `<strong>4. Verification &amp; Conclusion:</strong> GeoGebra Canvas confirms <strong>${segOutName} ≈ ${ab.toFixed(2)} ${unit}</strong>, matching our Law of Cosines calculation.`;
-
-        drawGeoGebra();
-      }
-
-      function drawGeoGebra() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const W = rect.width;
-        const H = rect.height;
-        const isDark = root.getAttribute('data-theme') === 'dark';
-
-        // Background
-        ctx.fillStyle = isDark ? '#0F1B30' : '#FFFFFF';
-        ctx.fillRect(0, 0, W, H);
-
-        const { s1, s2, angle, unit, labelO, labelA, labelB, vertexO, vertexA, vertexB } = simState;
-        const rad = (angle * Math.PI) / 180;
-        const ax = s1 * Math.cos(rad);
-        const ay = s1 * Math.sin(rad);
-        const bx = s2;
-        const by = 0;
-
-        // World bounds with padding
-        const minX = Math.min(0, ax, bx);
-        const maxX = Math.max(0, ax, bx);
-        const minY = 0;
-        const maxY = Math.max(ay, Math.max(s1, s2) * 0.35);
-
-        const spanX = Math.max(maxX - minX, 1);
-        const spanY = Math.max(maxY - minY, 1);
-        const padLeft = 50;
-        const padRight = 32;
-        const padTop = 36;
-        const padBottom = 42;
-
-        const scale = Math.min(
-          (W - padLeft - padRight) / (spanX * 1.24),
-          (H - padTop - padBottom) / (spanY * 1.28)
-        );
-
-        const worldCenterX = (minX + maxX) / 2;
-        const worldCenterY = (minY + maxY) / 2;
-        const screenCenterX = padLeft + (W - padLeft - padRight) / 2;
-        const screenCenterY = padTop + (H - padTop - padBottom) / 2 + 10;
-
-        function toScreen(wx, wy) {
-          return {
-            x: screenCenterX + (wx - worldCenterX) * scale,
-            y: screenCenterY - (wy - worldCenterY) * scale
-          };
-        }
-
-        // Nice grid step
-        const rawStep = Math.max(spanX, spanY) / 6;
-        const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
-        const norm = rawStep / mag;
-        const niceStep = (norm < 1.5 ? 1 : norm < 3.5 ? 2 : norm < 7.5 ? 5 : 10) * mag;
-
-        const worldLeft = worldCenterX - (screenCenterX - padLeft) / scale;
-        const worldRight = worldCenterX + (W - padRight - screenCenterX) / scale;
-        const worldBottom = worldCenterY - (H - padBottom - screenCenterY) / scale;
-        const worldTop = worldCenterY + (screenCenterY - padTop) / scale;
-
-        // Draw grid lines
-        ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(148,163,184,0.28)';
-        ctx.lineWidth = 1;
-        ctx.font = '600 10px "JetBrains Mono", monospace';
-        ctx.fillStyle = isDark ? '#94A3B8' : '#64748B';
-
-        const startX = Math.floor(worldLeft / niceStep) * niceStep;
-        for (let gx = startX; gx <= worldRight; gx += niceStep) {
-          const sx = toScreen(gx, 0).x;
-          if (sx < padLeft - 4 || sx > W - padRight + 4) continue;
-          ctx.beginPath();
-          ctx.moveTo(sx, padTop);
-          ctx.lineTo(sx, H - padBottom);
-          ctx.stroke();
-          ctx.textAlign = 'center';
-          ctx.fillText(fmtNum(Math.round(gx * 100) / 100), sx, H - padBottom + 16);
-        }
-
-        const startY = Math.floor(worldBottom / niceStep) * niceStep;
-        for (let gy = startY; gy <= worldTop; gy += niceStep) {
-          const sy = toScreen(0, gy).y;
-          if (sy < padTop - 4 || sy > H - padBottom + 4) continue;
-          ctx.beginPath();
-          ctx.moveTo(padLeft, sy);
-          ctx.lineTo(W - padRight, sy);
-          ctx.stroke();
-          ctx.textAlign = 'right';
-          ctx.fillText(fmtNum(Math.round(gy * 100) / 100), padLeft - 8, sy + 3);
-        }
-
-        // Draw coordinate axes (x=0, y=0)
-        const origin = toScreen(0, 0);
-        ctx.strokeStyle = isDark ? 'rgba(203,213,225,0.45)' : 'rgba(15,23,42,0.45)';
-        ctx.lineWidth = 1.4;
-        if (origin.y >= padTop && origin.y <= H - padBottom) {
-          ctx.beginPath();
-          ctx.moveTo(padLeft, origin.y);
-          ctx.lineTo(W - padRight, origin.y);
-          ctx.stroke();
-        }
-        if (origin.x >= padLeft && origin.x <= W - padRight) {
-          ctx.beginPath();
-          ctx.moveTo(origin.x, padTop);
-          ctx.lineTo(origin.x, H - padBottom);
-          ctx.stroke();
-        }
-
-        // Plot frame border
-        ctx.strokeStyle = isDark ? '#33486B' : '#CBD5E1';
-        ctx.lineWidth = 1.2;
-        ctx.strokeRect(padLeft, padTop, W - padLeft - padRight, H - padTop - padBottom);
-
-        // Vertices in screen space
-        const pO = toScreen(0, 0);
-        const pA = toScreen(ax, ay);
-        const pB = toScreen(bx, by);
-
-        // Triangle fill
-        ctx.beginPath();
-        ctx.moveTo(pO.x, pO.y);
-        ctx.lineTo(pA.x, pA.y);
-        ctx.lineTo(pB.x, pB.y);
-        ctx.closePath();
-        ctx.fillStyle = isDark ? 'rgba(56, 189, 248, 0.16)' : 'rgba(2, 132, 199, 0.12)';
-        ctx.fill();
-
-        // Angle arc at O
-        const arcR = Math.max(22, Math.min(42, Math.hypot(pA.x - pO.x, pA.y - pO.y) * 0.28, Math.hypot(pB.x - pO.x, pB.y - pO.y) * 0.28));
-        ctx.beginPath();
-        ctx.moveTo(pO.x, pO.y);
-        ctx.arc(pO.x, pO.y, arcR, -rad, 0, false);
-        ctx.closePath();
-        ctx.fillStyle = isDark ? 'rgba(45, 212, 191, 0.22)' : 'rgba(13, 148, 136, 0.18)';
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(pO.x, pO.y, arcR, -rad, 0, false);
-        ctx.strokeStyle = isDark ? '#2DD4BF' : '#0D9488';
-        ctx.lineWidth = 2.4;
-        ctx.stroke();
-
-        // Angle label
-        const midAng = -rad / 2;
-        ctx.fillStyle = isDark ? '#2DD4BF' : '#0D9488';
-        ctx.font = '700 12px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(angle + '°', pO.x + Math.cos(midAng) * (arcR + 18), pO.y + Math.sin(midAng) * (arcR + 18) + 4);
-
-        // Sides OA and OB
-        ctx.strokeStyle = isDark ? '#38BDF8' : '#0284C7';
-        ctx.lineWidth = 3;
-        ctx.setLineDash([]);
-        ctx.beginPath();
-        ctx.moveTo(pO.x, pO.y);
-        ctx.lineTo(pA.x, pA.y);
-        ctx.moveTo(pO.x, pO.y);
-        ctx.lineTo(pB.x, pB.y);
-        ctx.stroke();
-
-        // Opposite side AB (dashed coral orange)
-        ctx.strokeStyle = '#F97316';
-        ctx.lineWidth = 3.2;
-        ctx.setLineDash([8, 6]);
-        ctx.beginPath();
-        ctx.moveTo(pA.x, pA.y);
-        ctx.lineTo(pB.x, pB.y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Side length labels
-        const ab = Math.sqrt(Math.max(0, s1 * s1 + s2 * s2 - 2 * s1 * s2 * Math.cos(rad)));
-        ctx.font = '700 11.5px "JetBrains Mono", monospace';
-
-        // Label OA
-        const midOA = { x: (pO.x + pA.x) / 2, y: (pO.y + pA.y) / 2 };
-        ctx.fillStyle = isDark ? '#7DD3FC' : '#0369A1';
-        ctx.textAlign = 'right';
-        ctx.fillText(`${vertexA}${vertexO} = ${fmtNum(s1)} ${unit}`, midOA.x - 8, midOA.y - 4);
-
-        // Label OB
-        const midOB = { x: (pO.x + pB.x) / 2, y: (pO.y + pB.y) / 2 };
-        ctx.textAlign = 'center';
-        ctx.fillText(`${vertexB}${vertexO} = ${fmtNum(s2)} ${unit}`, midOB.x, midOB.y + 18);
-
-        // Label AB
-        const midAB = { x: (pA.x + pB.x) / 2, y: (pA.y + pB.y) / 2 };
-        ctx.fillStyle = '#F97316';
-        ctx.textAlign = 'left';
-        ctx.fillText(`${vertexA}${vertexB} ≈ ${ab.toFixed(2)} ${unit}`, midAB.x + 10, midAB.y - 6);
-
-        // Vertices dots & labels
-        const pts = [
-          { p: pO, lbl: labelO, dx: 0, dy: 20, align: 'center' },
-          { p: pA, lbl: labelA, dx: 0, dy: -12, align: 'center' },
-          { p: pB, lbl: labelB, dx: 0, dy: 20, align: 'center' }
-        ];
-
-        pts.forEach((item) => {
-          ctx.beginPath();
-          ctx.arc(item.p.x, item.p.y, 5.5, 0, Math.PI * 2);
-          ctx.fillStyle = isDark ? '#F8FAFC' : '#0F172A';
-          ctx.fill();
-          ctx.strokeStyle = isDark ? '#0F172A' : '#FFFFFF';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          ctx.fillStyle = isDark ? '#F1F5F9' : '#0F172A';
-          ctx.font = '700 11.5px "Be Vietnam Pro", sans-serif';
-          ctx.textAlign = item.align;
-          ctx.fillText(item.lbl, item.p.x + item.dx, item.p.y + item.dy);
-        });
-
-        // Axis labels
-        ctx.fillStyle = isDark ? '#94A3B8' : '#475569';
-        ctx.font = '600 10.5px "Be Vietnam Pro", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`Distance (${unit})`, padLeft + (W - padLeft - padRight) / 2, H - 8);
-      }
-
-      document.querySelectorAll('.preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
-      });
-
-      [sliderSide1, sliderSide2, sliderAngle].forEach((el) => {
-        el.addEventListener('input', () => {
-          simState.s1 = parseFloat(sliderSide1.value);
-          simState.s2 = parseFloat(sliderSide2.value);
-          simState.angle = parseFloat(sliderAngle.value);
-          updateSimulator();
-        });
-      });
-
-      document.querySelectorAll('.unit-pill').forEach((pill) => {
-        pill.addEventListener('click', () => {
-          setUnitUI(pill.dataset.unit);
-          updateSimulator();
-        });
-      });
-
-      document.getElementById('loadBayToSim').addEventListener('click', () => {
-        applyPreset('bay');
-        document.getElementById('geogebra').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      window.addEventListener('resize', drawGeoGebra);
-
-      /* ---------- 3. STEAM POSTER BILINGUAL TOGGLE ---------- */
-      const posterData = {
-        en: {
-          title: 'Real-Life STEAM Project: Distance Across the Bay',
-          statement: 'A tour boat starts from a harbor at point O. It travels 3.2 km to a coral reef at point A, and then travels 4.5 km from O in another direction to reach a fishing village at point B. The angle between the two paths is ∠AOB = 75°. How far is it directly from the coral reef (A) to the fishing village (B)?',
-          steps: [
-            'Model the situation as triangle OAB with OA = 3.2 km, OB = 4.5 km, and included angle O = 75°.',
-            'Apply the Law of Cosines: AB² = OA² + OB² − 2 · OA · OB · cos 75°.',
-            'Substitute values: AB² = 3.2² + 4.5² − 2 · 3.2 · 4.5 · 0.2588 = 10.24 + 20.25 − 7.4534 = 23.0366.',
-            'Take the square root: AB = √23.0366 ≈ 4.80 km.',
-            'Conclusion: The direct distance between the coral reef and the fishing village is approximately 4.80 km.'
-          ]
-        },
-        vi: {
-          title: 'Dự án STEAM Thực tiễn: Đo Khoảng Cách Qua Vịnh Biển',
-          statement: 'Một tàu du lịch xuất phát từ cảng tại điểm O. Tàu đi 3,2 km đến rạn san hô (điểm A), và đi 4,5 km từ O theo hướng khác đến làng chài ven biển (điểm B). Góc giữa hai hướng đi là ∠AOB = 75°. Hỏi khoảng cách trực tiếp từ rạn san hô (A) đến làng chài (B) là bao nhiêu?',
-          steps: [
-            'Mô hình hóa tình huống bằng tam giác OAB với OA = 3,2 km, OB = 4,5 km và góc xen giữa ∠O = 75°.',
-            'Áp dụng Định lý Cosin: AB² = OA² + OB² − 2 · OA · OB · cos 75°.',
-            'Thay số: AB² = 3,2² + 4,5² − 2 · 3,2 · 4,5 · 0,2588 = 10,24 + 20,25 − 7,4534 = 23,0366.',
-            'Lấy căn bậc hai: AB = √23,0366 ≈ 4,80 km.',
-            'Kết luận: Khoảng cách trực tiếp từ rạn san hô đến làng chài xấp xỉ 4,80 km.'
-          ]
-        }
+      const modeFields = {
+        SSS: [
+          { id: 'in-1', en: 'Side a (opposite A / cạnh BC)', vn: 'Độ dài cạnh a', val: 5 },
+          { id: 'in-2', en: 'Side b (opposite B / cạnh AC)', vn: 'Độ dài cạnh b', val: 6 },
+          { id: 'in-3', en: 'Side c (opposite C / cạnh AB)', vn: 'Độ dài cạnh c', val: 7 }
+        ],
+        SAS: [
+          { id: 'in-1', en: 'Side b (cạnh AC)', vn: 'Độ dài cạnh b', val: 6 },
+          { id: 'in-2', en: 'Side c (cạnh AB)', vn: 'Độ dài cạnh c', val: 8 },
+          { id: 'in-3', en: 'Included Angle A (°)', vn: 'Góc xen giữa A (0° < A < 180°)', val: 60 }
+        ],
+        ASA: [
+          { id: 'in-1', en: 'Side a (cạnh BC)', vn: 'Độ dài cạnh a', val: 10 },
+          { id: 'in-2', en: 'Angle B (°)', vn: 'Số đo góc B (0° < B < 180°)', val: 45 },
+          { id: 'in-3', en: 'Angle C (°)', vn: 'Số đo góc C (B + C < 180°)', val: 75 }
+        ]
       };
 
-      function renderPoster(lang) {
-        const d = posterData[lang];
-        document.getElementById('posterTitle').textContent = d.title;
-        document.getElementById('posterStatement').textContent = d.statement;
-        document.getElementById('posterSteps').innerHTML = d.steps
-          .map((txt, idx) => `<li><span class="step-num">${idx + 1}</span><span>${txt}</span></li>`)
+      function renderCalcInputs(values) {
+        const container = document.getElementById('calc-inputs');
+        const fields = modeFields[currentMode];
+        container.innerHTML = fields
+          .map((f, i) => {
+            const v = values ? values[i] : f.val;
+            return `
+              <div class="input-group">
+                <label for="${f.id}">
+                  <span class="en-title">${f.en}</span>
+                  <span class="vn-sub">${f.vn}</span>
+                </label>
+                <input type="number" id="${f.id}" value="${v}" step="any" min="0.0001"
+                       onkeydown="if(event.key==='Enter') solveTriangle()" />
+              </div>
+            `;
+          })
           .join('');
       }
 
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderPoster(btn.dataset.posterLang);
-        });
-      });
+      window.setCalcMode = function (mode, customVals) {
+        currentMode = mode;
+        document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+        const activeBtn = document.getElementById('mode-' + mode.toLowerCase());
+        if (activeBtn) activeBtn.classList.add('active');
+        renderCalcInputs(customVals);
+        solveTriangle();
+      };
 
-      /* ---------- 4. FORMULA TABS ---------- */
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-          document.querySelectorAll('.formula-panel').forEach((p) => p.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-        });
-      });
+      window.applyPreset = function (mode, v1, v2, v3) {
+        setCalcMode(mode, [v1, v2, v3]);
+      };
 
-      /* ---------- 5. CLIL GLOSSARY + WEB SPEECH API ---------- */
-      const glossaryItems = [
-        { en: 'Cosine', ipa: '/ˈkoʊ.saɪn/', vi: 'Côsin (hàm số lượng giác)', ex: 'Use the cosine of angle C.', featured: true },
-        { en: 'Law of Cosines', ipa: '/lɔː əv ˈkoʊ.saɪnz/', vi: 'Định lý Cosin', ex: 'We apply the Law of Cosines to find AB.', featured: true },
-        { en: 'Included angle', ipa: '/ɪnˈkluː.dɪd ˈæŋ.ɡəl/', vi: 'Góc xen giữa hai cạnh', ex: 'The included angle is 60 degrees.' },
-        { en: 'Opposite side', ipa: '/ˈɒp.ə.zɪt saɪd/', vi: 'Cạnh đối diện góc', ex: 'AB is the opposite side of angle C.' },
-        { en: 'Adjacent side', ipa: '/əˈdʒeɪ.sənt saɪd/', vi: 'Cạnh kề', ex: 'AC and BC are adjacent sides to angle C.' },
-        { en: 'Law of Sines', ipa: '/lɔː əv saɪnz/', vi: 'Định lý Sin', ex: 'Use the Law of Sines with circumradius R.' },
-        { en: 'Square root', ipa: '/skweər ruːt/', vi: 'Căn bậc hai', ex: 'Taking the square root gives 108.17 m.' },
-        { en: 'Approximately', ipa: '/əˈprɒk.sɪ.mət.li/', vi: 'Xấp xỉ, gần bằng (≈)', ex: 'The distance is approximately 4.80 km.' }
+      let sampleIdx = 0;
+      const sampleList = [
+        ['SSS', 5, 6, 7],
+        ['SSS', 3, 4, 5],
+        ['SSS', 5, 8, 11],
+        ['SAS', 6, 8, 60],
+        ['ASA', 10, 45, 75]
       ];
+      window.loadExamplePreset = function () {
+        sampleIdx = (sampleIdx + 1) % sampleList.length;
+        const [m, v1, v2, v3] = sampleList[sampleIdx];
+        applyPreset(m, v1, v2, v3);
+      };
 
-      function speakTerm(text, btn) {
-        if (!('speechSynthesis' in window)) {
-          alert('Trình duyệt của bạn chưa hỗ trợ đọc phát âm tự động.');
-          return;
-        }
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'en-US';
-        utter.rate = 0.92;
-        btn.classList.add('speaking');
-        utter.onend = () => btn.classList.remove('speaking');
-        utter.onerror = () => btn.classList.remove('speaking');
-        window.speechSynthesis.speak(utter);
+      function showCalcError(enMsg, vnMsg) {
+        const badge = document.getElementById('tri-type-badge');
+        badge.className = 'tri-badge error';
+        badge.textContent = 'Invalid Triangle • Dữ kiện không hợp lệ';
+
+        document.getElementById('tri-svg').innerHTML = `
+          <text x="210" y="112" text-anchor="middle" fill="#fb7185" font-size="15" font-weight="800">${enMsg}</text>
+          <text x="210" y="138" text-anchor="middle" fill="#94a3b8" font-size="13">${vnMsg}</text>
+        `;
+        document.getElementById('metrics-output').innerHTML = '';
+        const stepsEl = document.getElementById('steps-output');
+        stepsEl.className = 'steps-box error-box';
+        stepsEl.innerHTML = `<p><b>Error:</b> ${enMsg}</p><p>${vnMsg}</p>`;
       }
 
-      const glossaryGrid = document.getElementById('glossaryGrid');
-      glossaryItems.forEach((item) => {
-        const card = document.createElement('div');
-        card.className = 'gloss-card' + (item.featured ? ' featured' : '');
-        card.innerHTML = `
-          <div class="gloss-top">
-            <div>
-              <div class="gloss-en">${item.en}</div>
-              <div class="gloss-ipa">${item.ipa}</div>
-            </div>
-            <button type="button" class="speak-btn" aria-label="Nghe phát âm ${item.en}" title="Nghe phát âm">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-              </svg>
-            </button>
-          </div>
-          <div class="gloss-vi">${item.vi}</div>
-          <div class="gloss-ex">“${item.ex}”</div>
-        `;
-        card.querySelector('.speak-btn').addEventListener('click', (e) => {
-          speakTerm(item.en, e.currentTarget);
+      function drawTriangleSVG(a, b, c, A, B, C) {
+        const svg = document.getElementById('tri-svg');
+        const W = 420;
+        const H = 240;
+
+        // Place B(0,0), C(a,0), A(c*cosB, c*sinB)
+        const radB = toRad(B);
+        const rawB = { x: 0, y: 0 };
+        const rawC = { x: a, y: 0 };
+        const rawA = { x: c * Math.cos(radB), y: c * Math.sin(radB) };
+
+        const xs = [rawA.x, rawB.x, rawC.x];
+        const ys = [rawA.y, rawB.y, rawC.y];
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
+
+        const spanX = Math.max(maxX - minX, 0.001);
+        const spanY = Math.max(maxY - minY, 0.001);
+
+        const padX = 72;
+        const padTop = 42;
+        const padBottom = 46;
+        const scale = Math.min((W - 2 * padX) / spanX, (H - padTop - padBottom) / spanY);
+
+        const cxWorld = (minX + maxX) / 2;
+        const cyWorld = (minY + maxY) / 2;
+        const cxScr = W / 2;
+        const cyScr = padTop + (H - padTop - padBottom) / 2;
+
+        const mapPt = (pt) => ({
+          x: cxScr + (pt.x - cxWorld) * scale,
+          y: cyScr - (pt.y - cyWorld) * scale
         });
-        glossaryGrid.appendChild(card);
-      });
 
-      /* ---------- 6. INTERACTIVE QUICK QUIZ CLIL ---------- */
-      const quizQuestions = [
-        {
-          tag: 'Formula Identification',
-          q: 'Which formula correctly represents the Law of Cosines for finding side a in triangle ABC?',
-          options: [
-            'a² = b² + c² + 2bc · cos A',
-            'a² = b² + c² − 2bc · cos A',
-            'a² = b² + c² − 2bc · sin A',
-            'a = b² + c² − 2bc · cos A'
-          ],
-          ans: 1,
-          exp: 'Định lý Cosin chuẩn là a² = b² + c² − 2bc·cos A (dấu trừ trước 2bc·cos A).'
-        },
-        {
-          tag: 'CLIL Terminology',
-          q: 'In triangle ABC, if we know AC = 90 m, BC = 120 m, and ∠ACB = 60°, what is ∠ACB called in English?',
-          options: [
-            'Opposite side',
-            'Right angle',
-            'Included angle',
-            'Circumradius'
-          ],
-          ans: 2,
-          exp: '“Included angle” nghĩa là góc xen giữa hai cạnh đã biết (AC và BC).'
-        },
-        {
-          tag: 'Coastal Problem (Phan Thiết)',
-          q: 'Given AC = 90 m, BC = 120 m, and ∠C = 60° (cos 60° = 0.5). What is the approximate length of AB?',
-          options: [
-            '108.17 m',
-            '150.00 m',
-            '95.40 m',
-            '117.00 m'
-          ],
-          ans: 0,
-          exp: 'AB² = 90² + 120² − 2·90·120·0.5 = 8100 + 14400 − 10800 = 11700 ⇒ AB = √11700 ≈ 108.17 m.'
-        },
-        {
-          tag: 'STEAM Bay Project',
-          q: 'In the Mũi Né – Hòn Rơm bay problem (OA = 3.2 km, OB = 4.5 km, ∠O = 75°), why can we NOT use the Pythagorean theorem?',
-          options: [
-            'Because the unit is in kilometers',
-            'Because triangle OAB is not a right triangle (∠O = 75° ≠ 90°)',
-            'Because OA is shorter than OB',
-            'Because cos 75° equals 0'
-          ],
-          ans: 1,
-          exp: 'Định lý Pythagoras chỉ áp dụng cho tam giác vuông (90°). Với góc 75°, ta dùng Định lý Cosin.'
-        },
-        {
-          tag: 'English Grammar in Math',
-          q: 'Choose the grammatically correct English math sentence for presenting your solution:',
-          options: [
-            'We use Law of Cosine to find distance AB.',
-            'Angle between two path is 75 degree.',
-            'We use the Law of Cosines to find the distance AB.',
-            'The Law of Cosines find distance AB.'
-          ],
-          ans: 2,
-          exp: 'Chuẩn thuật ngữ Toán tiếng Anh luôn dùng “the Law of Cosines” (có “the” và “Cosines” số nhiều) và “the distance AB”.'
+        const pA = mapPt(rawA);
+        const pB = mapPt(rawB);
+        const pC = mapPt(rawC);
+
+        // Centroid for pushing labels outward
+        const gX = (pA.x + pB.x + pC.x) / 3;
+        const gY = (pA.y + pB.y + pC.y) / 3;
+
+        function pushOut(pt, dist) {
+          const vx = pt.x - gX;
+          const vy = pt.y - gY;
+          const len = Math.hypot(vx, vy) || 1;
+          return { x: pt.x + (vx / len) * dist, y: pt.y + (vy / len) * dist };
         }
-      ];
 
-      let currentQ = 0;
-      let score = 0;
-      let answered = false;
-      const quizContainer = document.getElementById('quizContainer');
+        function midOut(p1, p2, dist) {
+          const mid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+          // Edge normal pointing away from centroid
+          const dx = p2.x - p1.x;
+          const dy = p2.y - p1.y;
+          let nx = -dy, ny = dx;
+          const nlen = Math.hypot(nx, ny) || 1;
+          nx /= nlen; ny /= nlen;
+          if (nx * (mid.x - gX) + ny * (mid.y - gY) < 0) {
+            nx = -nx; ny = -ny;
+          }
+          return { x: mid.x + nx * dist, y: mid.y + ny * dist };
+        }
 
-      function renderQuiz() {
-        if (currentQ >= quizQuestions.length) {
-          const pct = Math.round((score / quizQuestions.length) * 100);
-          const msg = pct === 100
-            ? 'Xuất sắc! Bạn đã nắm vững hoàn toàn Định lý Cosin và thuật ngữ CLIL.'
-            : pct >= 80
-            ? 'Rất tốt! Bạn đã làm chủ gần như toàn bộ kiến thức và từ vựng tiếng Anh.'
-            : 'Cố gắng thêm nhé! Hãy xem lại phần Công thức & Từ điển CLIL rồi thử lại.';
+        function angleArc(vertex, p1, p2, radius, color, isRight) {
+          const v1x = p1.x - vertex.x, v1y = p1.y - vertex.y;
+          const v2x = p2.x - vertex.x, v2y = p2.y - vertex.y;
+          const l1 = Math.hypot(v1x, v1y) || 1;
+          const l2 = Math.hypot(v2x, v2y) || 1;
+          const r = Math.min(radius, l1 * 0.28, l2 * 0.28);
 
-          quizContainer.innerHTML = `
-            <div class="quiz-result">
-              <div class="score-circle">${score}/${quizQuestions.length}</div>
-              <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:8px;">Hoàn thành Quick Quiz (${pct}%)</h3>
-              <p style="color:var(--text-muted); max-width:480px; margin:0 auto 22px;">${msg}</p>
-              <button type="button" class="btn btn-primary" id="restartQuizBtn">Làm lại Quick Quiz</button>
-            </div>
+          const u1x = v1x / l1, u1y = v1y / l1;
+          const u2x = v2x / l2, u2y = v2y / l2;
+
+          if (isRight) {
+            const q1x = vertex.x + u1x * r, q1y = vertex.y + u1y * r;
+            const q2x = vertex.x + u2x * r, q2y = vertex.y + u2y * r;
+            const q3x = vertex.x + (u1x + u2x) * r, q3y = vertex.y + (u1y + u2y) * r;
+            return `<polyline points="${q1x.toFixed(1)},${q1y.toFixed(1)} ${q3x.toFixed(1)},${q3y.toFixed(1)} ${q2x.toFixed(1)},${q2y.toFixed(1)}" fill="none" stroke="${color}" stroke-width="2" />`;
+          }
+
+          const s1x = vertex.x + u1x * r, s1y = vertex.y + u1y * r;
+          const s2x = vertex.x + u2x * r, s2y = vertex.y + u2y * r;
+          const cross = u1x * u2y - u1y * u2x;
+          const sweep = cross >= 0 ? 1 : 0;
+          return `<path d="M ${s1x.toFixed(1)} ${s1y.toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${sweep} ${s2x.toFixed(1)} ${s2y.toFixed(1)}" fill="none" stroke="${color}" stroke-width="2.2" />`;
+        }
+
+        const lblA = pushOut(pA, 22);
+        const lblB = pushOut(pB, 24);
+        const lblC = pushOut(pC, 24);
+
+        const mA = midOut(pB, pC, 18); // side a = BC
+        const mB = midOut(pA, pC, 20); // side b = AC
+        const mC = midOut(pA, pB, 20); // side c = AB
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="triGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#34d399" stop-opacity="0.12" />
+            </linearGradient>
+          </defs>
+
+          <polygon points="${pA.x.toFixed(1)},${pA.y.toFixed(1)} ${pB.x.toFixed(1)},${pB.y.toFixed(1)} ${pC.x.toFixed(1)},${pC.y.toFixed(1)}"
+                   fill="url(#triGrad)" stroke="#38bdf8" stroke-width="2.8" stroke-linejoin="round" />
+
+          ${angleArc(pA, pB, pC, 22, '#fbbf24', Math.abs(A - 90) < 0.05)}
+          ${angleArc(pB, pA, pC, 22, '#34d399', Math.abs(B - 90) < 0.05)}
+          ${angleArc(pC, pA, pB, 22, '#fb7185', Math.abs(C - 90) < 0.05)}
+
+          <circle cx="${pA.x.toFixed(1)}" cy="${pA.y.toFixed(1)}" r="5" fill="#fbbf24" stroke="#0f172a" stroke-width="2" />
+          <circle cx="${pB.x.toFixed(1)}" cy="${pB.y.toFixed(1)}" r="5" fill="#34d399" stroke="#0f172a" stroke-width="2" />
+          <circle cx="${pC.x.toFixed(1)}" cy="${pC.y.toFixed(1)}" r="5" fill="#fb7185" stroke="#0f172a" stroke-width="2" />
+
+          <text x="${clamp(lblA.x, 42, W - 42).toFixed(1)}" y="${clamp(lblA.y, 18, H - 10).toFixed(1)}" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="800">A (${fmt(A, 1)}°)</text>
+          <text x="${clamp(lblB.x, 42, W - 42).toFixed(1)}" y="${clamp(lblB.y + 4, 18, H - 8).toFixed(1)}" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="800">B (${fmt(B, 1)}°)</text>
+          <text x="${clamp(lblC.x, 42, W - 42).toFixed(1)}" y="${clamp(lblC.y + 4, 18, H - 8).toFixed(1)}" text-anchor="middle" fill="#fb7185" font-size="12.5" font-weight="800">C (${fmt(C, 1)}°)</text>
+
+          <text x="${clamp(mA.x, 32, W - 32).toFixed(1)}" y="${clamp(mA.y + 4, 16, H - 6).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">a = ${fmt(a)}</text>
+          <text x="${clamp(mB.x, 32, W - 32).toFixed(1)}" y="${clamp(mB.y + 4, 16, H - 6).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">b = ${fmt(b)}</text>
+          <text x="${clamp(mC.x, 32, W - 32).toFixed(1)}" y="${clamp(mC.y + 4, 16, H - 6).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">c = ${fmt(c)}</text>
+        `;
+      }
+
+      window.solveTriangle = function () {
+        const v1 = parseFloat(document.getElementById('in-1').value);
+        const v2 = parseFloat(document.getElementById('in-2').value);
+        const v3 = parseFloat(document.getElementById('in-3').value);
+
+        if (!Number.isFinite(v1) || !Number.isFinite(v2) || !Number.isFinite(v3) || v1 <= 0 || v2 <= 0 || v3 <= 0) {
+          showCalcError('All inputs must be positive numbers (> 0).', 'Tất cả dữ kiện nhập vào phải là số dương (> 0).');
+          return;
+        }
+
+        let a, b, c, A, B, C;
+        let stepsHTML = '';
+
+        if (currentMode === 'SSS') {
+          a = v1; b = v2; c = v3;
+          if (a + b <= c || a + c <= b || b + c <= a) {
+            showCalcError(
+              'Triangle Inequality violated: sum of any 2 sides must exceed the 3rd.',
+              'Vi phạm bất đẳng thức tam giác: tổng hai cạnh bất kỳ phải lớn hơn cạnh còn lại.'
+            );
+            return;
+          }
+          const cosA = clamp((b * b + c * c - a * a) / (2 * b * c), -1, 1);
+          const cosB = clamp((a * a + c * c - b * b) / (2 * a * c), -1, 1);
+          A = toDeg(Math.acos(cosA));
+          B = toDeg(Math.acos(cosB));
+          C = 180 - A - B;
+
+          stepsHTML = `
+            <p><span class="hl-amber">Step 1 (Law of Cosines / Định lí Côsin):</span><br />
+            cos A = (${fmt(b)}² + ${fmt(c)}² − ${fmt(a)}²) / (2·${fmt(b)}·${fmt(c)}) = <b>${fmt(cosA, 4)}</b> ⇒ <b>A ≈ ${fmt(A, 2)}°</b> (${degToDMS(A)})</p>
+            <p><span class="hl-blue">Step 2 (Angle B &amp; Angle C):</span><br />
+            cos B = (${fmt(a)}² + ${fmt(c)}² − ${fmt(b)}²) / (2·${fmt(a)}·${fmt(c)}) = <b>${fmt(cosB, 4)}</b> ⇒ <b>B ≈ ${fmt(B, 2)}°</b> (${degToDMS(B)})<br />
+            C = 180° − (A + B) ≈ <b>${fmt(C, 2)}°</b> (${degToDMS(C)})</p>
           `;
-          document.getElementById('restartQuizBtn').addEventListener('click', () => {
-            currentQ = 0; score = 0; answered = false;
-            renderQuiz();
-          });
+        } else if (currentMode === 'SAS') {
+          b = v1; c = v2; A = v3;
+          if (A <= 0 || A >= 180) {
+            showCalcError('Included angle A must satisfy 0° < A < 180°.', 'Góc xen giữa A phải nằm trong khoảng (0°, 180°).');
+            return;
+          }
+          const cosA = Math.cos(toRad(A));
+          const aSq = b * b + c * c - 2 * b * c * cosA;
+          a = Math.sqrt(Math.max(0, aSq));
+          const cosB = clamp((a * a + c * c - b * b) / (2 * a * c), -1, 1);
+          B = toDeg(Math.acos(cosB));
+          C = 180 - A - B;
+
+          stepsHTML = `
+            <p><span class="hl-amber">Step 1 (Find side a via Law of Cosines):</span><br />
+            a² = ${fmt(b)}² + ${fmt(c)}² − 2·${fmt(b)}·${fmt(c)}·cos(${fmt(A)}°) ≈ <b>${fmt(aSq, 4)}</b> ⇒ <b>a ≈ ${fmt(a, 2)}</b></p>
+            <p><span class="hl-blue">Step 2 (Find angles B &amp; C):</span><br />
+            cos B = (a² + c² − b²) / (2ac) ≈ <b>${fmt(cosB, 4)}</b> ⇒ <b>B ≈ ${fmt(B, 2)}°</b>, <b>C = 180° − A − B ≈ ${fmt(C, 2)}°</b></p>
+          `;
+        } else {
+          a = v1; B = v2; C = v3;
+          if (B <= 0 || C <= 0 || B + C >= 180) {
+            showCalcError('Angles B and C must be positive with B + C < 180°.', 'Hai góc B, C phải dương và có tổng B + C < 180°.');
+            return;
+          }
+          A = 180 - B - C;
+          const ratio = a / Math.sin(toRad(A)); // 2R
+          b = ratio * Math.sin(toRad(B));
+          c = ratio * Math.sin(toRad(C));
+
+          stepsHTML = `
+            <p><span class="hl-amber">Step 1 (Angle Sum / Tổng 3 góc tam giác):</span><br />
+            A = 180° − (${fmt(B)}° + ${fmt(C)}°) = <b>${fmt(A, 2)}°</b></p>
+            <p><span class="hl-blue">Step 2 (Law of Sines / Định lí Sin):</span><br />
+            2R = a / sin A = ${fmt(a)} / sin(${fmt(A)}°) ≈ <b>${fmt(ratio, 3)}</b><br />
+            b = 2R·sin(${fmt(B)}°) ≈ <b>${fmt(b, 2)}</b> &nbsp;|&nbsp; c = 2R·sin(${fmt(C)}°) ≈ <b>${fmt(c, 2)}</b></p>
+          `;
+        }
+
+        const p = (a + b + c) / 2;
+        const S = Math.sqrt(Math.max(0, p * (p - a) * (p - b) * (p - c)));
+        const R = (a * b * c) / (4 * S);
+        const r = S / p;
+        const ha = (2 * S) / a;
+
+        stepsHTML += `
+          <p><span class="hl-emerald">Step 3 (Area &amp; Radii / Diện tích &amp; Bán kính):</span><br />
+          p = (a + b + c)/2 = <b>${fmt(p, 2)}</b> ⇒ S = √[p(p−a)(p−b)(p−c)] ≈ <b>${fmt(S, 2)}</b><br />
+          R = abc / (4S) ≈ <b>${fmt(R, 2)}</b> &nbsp;|&nbsp; r = S / p ≈ <b>${fmt(r, 2)}</b> &nbsp;|&nbsp; h<sub>a</sub> = 2S / a ≈ <b>${fmt(ha, 2)}</b></p>
+        `;
+
+        // Classification badge
+        const maxAng = Math.max(A, B, C);
+        const badge = document.getElementById('tri-type-badge');
+        const isEqui = Math.abs(a - b) < 0.01 && Math.abs(b - c) < 0.01;
+        const isIso = !isEqui && (Math.abs(a - b) < 0.01 || Math.abs(b - c) < 0.01 || Math.abs(a - c) < 0.01);
+
+        if (Math.abs(maxAng - 90) < 0.05) {
+          badge.className = 'tri-badge right';
+          badge.textContent = isIso ? 'Right Isosceles • Tam giác vuông cân' : 'Right Triangle • Tam giác vuông';
+        } else if (maxAng > 90) {
+          badge.className = 'tri-badge obtuse';
+          badge.textContent = isIso ? 'Obtuse Isosceles • Tam giác cân tù' : 'Obtuse Triangle • Tam giác tù';
+        } else {
+          badge.className = 'tri-badge';
+          badge.textContent = isEqui
+            ? 'Equilateral • Tam giác đều'
+            : isIso
+            ? 'Acute Isosceles • Tam giác cân nhọn'
+            : 'Acute Triangle • Tam giác nhọn';
+        }
+
+        // Render Metrics Grid
+        const metrics = [
+          { en: 'Angle A', vn: degToDMS(A), val: `${fmt(A, 2)}°`, color: 'var(--accent-amber)' },
+          { en: 'Angle B', vn: degToDMS(B), val: `${fmt(B, 2)}°`, color: 'var(--accent-emerald)' },
+          { en: 'Angle C', vn: degToDMS(C), val: `${fmt(C, 2)}°`, color: 'var(--accent-rose)' },
+          { en: 'Sides a, b, c', vn: 'Độ dài 3 cạnh', val: `${fmt(a, 1)} • ${fmt(b, 1)} • ${fmt(c, 1)}`, color: '#f8fafc', small: true },
+          { en: 'Area (S)', vn: 'Diện tích', val: fmt(S, 2), color: 'var(--accent-blue)' },
+          { en: 'Radii R / r', vn: 'Ngoại tiếp / Nội tiếp', val: `${fmt(R, 2)} / ${fmt(r, 2)}`, color: 'var(--accent-purple)', small: true }
+        ];
+
+        document.getElementById('metrics-output').innerHTML = metrics
+          .map(
+            (m) => `
+            <div class="metric-box">
+              <span class="en-title" style="font-size:0.84rem;">${m.en}</span>
+              <span class="vn-sub">${m.vn}</span>
+              <div class="metric-val" style="color:${m.color}; ${m.small ? 'font-size:1.02rem;' : ''}">${m.val}</div>
+            </div>
+          `
+          )
+          .join('');
+
+        const stepsEl = document.getElementById('steps-output');
+        stepsEl.className = 'steps-box';
+        stepsEl.innerHTML = stepsHTML;
+
+        drawTriangleSVG(a, b, c, A, B, C);
+      };
+
+      /* ================= MODULE 3: PRACTICE ARENA (12 QUESTIONS) ================= */
+      const quizData = [
+        {
+          level: 'Basic • Cơ bản',
+          en: '1. In ΔABC, which formula correctly states the Law of Cosines for side a?',
+          vn: 'Trong tam giác ABC, công thức nào biểu diễn đúng Định lí Côsin cho cạnh a?',
+          opts: ['a² = b² + c² + 2bc·cos A', 'a² = b² + c² − 2bc·cos A', 'a² = b² + c² − 2bc·sin A', 'a² = b² − c² − 2bc·cos A'],
+          ans: 1,
+          fb: '<b>Đúng!</b> Định lí Côsin: a² = b² + c² − 2bc·cos A (luôn là dấu trừ trước 2bc·cos A).'
+        },
+        {
+          level: 'Basic • Cơ bản',
+          en: '2. For any angle α with 0° < α < 180°, which statement is ALWAYS true?',
+          vn: 'Với mọi góc α thỏa mãn 0° < α < 180°, khẳng định nào luôn đúng?',
+          opts: ['cos(180° − α) = cos α', 'sin(180° − α) = −sin α', 'sin(180° − α) = sin α', 'tan(180° − α) = tan α'],
+          ans: 2,
+          fb: '<b>Quy tắc "Sin bù":</b> sin(180° − α) = +sin α; còn cos, tan, cot đều đổi dấu thành âm.'
+        },
+        {
+          level: 'Basic • Cơ bản',
+          en: '3. According to the Law of Sines, what does a / sin A equal?',
+          vn: 'Theo Định lí Sin, tỉ số a / sin A bằng đại lượng nào sau đây?',
+          opts: ['R (Circumradius)', '2R (Diameter of circumcircle)', 'r (Inradius)', 'S / p'],
+          ans: 1,
+          fb: '<b>Định lí Sin:</b> a / sin A = b / sin B = c / sin C = 2R (đường kính đường tròn ngoại tiếp).'
+        },
+        {
+          level: 'Basic • Cơ bản',
+          en: '4. If cos A < 0 in triangle ABC, what type of angle is A?',
+          vn: 'Nếu cos A < 0 trong tam giác ABC, góc A là loại góc nào?',
+          opts: ['Acute angle (Góc nhọn)', 'Right angle (Góc vuông)', 'Obtuse angle (Góc tù)', 'Straight angle (Góc bẹt)'],
+          ans: 2,
+          fb: '<b>Quy tắc dấu:</b> cos A < 0 ⇔ 90° < A < 180° (góc tù).'
+        },
+        {
+          level: 'Intermediate • Thông hiểu',
+          en: '5. Triangle ABC has b = 6, c = 8, and ∠A = 60°. Find the area S of ΔABC.',
+          vn: 'Tam giác ABC có b = 6, c = 8 và góc A = 60°. Tính diện tích S của tam giác.',
+          opts: ['12', '12√3', '24', '24√3'],
+          ans: 1,
+          fb: '<b>Áp dụng S = ½·bc·sin A:</b> S = ½ · 6 · 8 · sin 60° = 24 · (√3 / 2) = <b>12√3</b>.'
+        },
+        {
+          level: 'Intermediate • Thông hiểu',
+          en: '6. A triangle has sides a = 5, b = 8, c = 11. What type of triangle is it?',
+          vn: 'Tam giác có ba cạnh a = 5, b = 8, c = 11 là tam giác gì?',
+          opts: ['Acute triangle (Tam giác nhọn)', 'Right triangle (Tam giác vuông)', 'Obtuse triangle (Tam giác tù)', 'Equilateral triangle (Tam giác đều)'],
+          ans: 2,
+          fb: '<b>Kiểm tra góc lớn nhất C:</b> a² + b² = 25 + 64 = 89 < 121 = c² ⇒ cos C < 0 ⇒ <b>Tam giác tù</b>.'
+        },
+        {
+          level: 'Intermediate • Thông hiểu',
+          en: '7. Given ΔABC with a = 6 and ∠A = 30°. Find the circumradius R.',
+          vn: 'Cho tam giác ABC có cạnh a = 6 và góc A = 30°. Tính bán kính đường tròn ngoại tiếp R.',
+          opts: ['R = 3', 'R = 6', 'R = 12', 'R = 3√3'],
+          ans: 1,
+          fb: '<b>Từ 2R = a / sin A:</b> 2R = 6 / sin 30° = 6 / 0.5 = 12 ⇒ <b>R = 6</b>.'
+        },
+        {
+          level: 'Intermediate • Thông hiểu',
+          en: '8. Find the area S of a triangle with sides 5, 6, 7 using Heron’s formula.',
+          vn: 'Tính diện tích S của tam giác có 3 cạnh 5, 6, 7 bằng công thức Hê-rông.',
+          opts: ['6√6', '12√3', '15', '18'],
+          ans: 0,
+          fb: '<b>Hê-rông:</b> p = (5+6+7)/2 = 9 ⇒ S = √[9(9−5)(9−6)(9−7)] = √(9·4·3·2) = √216 = <b>6√6</b>.'
+        },
+        {
+          level: 'Intermediate • Thông hiểu',
+          en: '9. A right triangle has legs 3 and 4, hypotenuse 5. What is its inradius r?',
+          vn: 'Tam giác vuông có ba cạnh 3, 4, 5 có bán kính đường tròn nội tiếp r bằng bao nhiêu?',
+          opts: ['r = 1', 'r = 1.5', 'r = 2', 'r = 2.5'],
+          ans: 0,
+          fb: '<b>Từ S = p·r:</b> S = ½·3·4 = 6 và p = (3+4+5)/2 = 6 ⇒ <b>r = S / p = 6 / 6 = 1</b>.'
+        },
+        {
+          level: 'Applied STEM • Vận dụng',
+          en: '10. A boat at C observes two beach points A and B with AC = 90 m, BC = 120 m, and ∠ACB = 60°. Find AB.',
+          vn: 'Một tàu ở C quan sát hai điểm A, B trên bờ với AC = 90 m, BC = 120 m, góc C = 60°. Tính khoảng cách AB.',
+          opts: ['≈ 98.50 m', '≈ 108.17 m', '≈ 115.20 m', '≈ 150.00 m'],
+          ans: 1,
+          fb: '<b>Định lí Côsin:</b> AB² = 90² + 120² − 2·90·120·cos 60° = 8100 + 14400 − 10800 = 11700 ⇒ AB = √11700 <b>≈ 108.17 m</b>.'
+        },
+        {
+          level: 'Applied STEM • Vận dụng',
+          en: '11. Why is cos⁻¹ preferred over sin⁻¹ when finding the largest angle of a triangle?',
+          vn: 'Vì sao khi tìm góc lớn nhất của tam giác ta nên ưu tiên dùng cos⁻¹ thay vì sin⁻¹?',
+          opts: [
+            'Because cos is always positive',
+            'Because sin⁻¹ only returns acute angles (≤ 90°), missing obtuse angles',
+            'Because calculators do not have a sin⁻¹ key',
+            'Because Law of Sines only works for right triangles'
+          ],
+          ans: 1,
+          fb: '<b>Chính xác!</b> Vì sin(180° − α) = sin α nên bấm sin⁻¹ trên máy tính luôn ra góc nhọn, còn cos⁻¹ phân biệt duy nhất góc nhọn và góc tù.'
+        },
+        {
+          level: 'Applied STEM • Vận dụng',
+          en: '12. A triangle has area S = 24 and side a = 8. What is the altitude hₐ from vertex A?',
+          vn: 'Tam giác có diện tích S = 24 và cạnh đáy a = 8. Đường cao hₐ kẻ từ đỉnh A dài bao nhiêu?',
+          opts: ['hₐ = 3', 'hₐ = 4', 'hₐ = 6', 'hₐ = 12'],
+          ans: 2,
+          fb: '<b>Từ S = ½·a·h<sub>a</sub>:</b> h<sub>a</sub> = 2S / a = (2 · 24) / 8 = <b>6</b>.'
+        }
+      ];
+
+      let qIdx = 0;
+      let qScore = 0;
+      let qStreak = 0;
+      let qAnswered = false;
+
+      function renderQuizQuestion() {
+        const progressEl = document.getElementById('quiz-progress');
+        const scoreEl = document.getElementById('quiz-score');
+        const nextBtn = document.getElementById('next-q-btn');
+        const fbEl = document.getElementById('q-feedback');
+        const optsEl = document.getElementById('q-options');
+
+        scoreEl.textContent = `Score: ${qScore} | Streak: ${qStreak} 🔥`;
+
+        if (qIdx >= quizData.length) {
+          const pct = Math.round((qScore / quizData.length) * 100);
+          progressEl.textContent = 'Completed • Hoàn thành';
+          document.getElementById('q-level').textContent = `Final Result: ${pct}%`;
+          document.getElementById('q-text-en').textContent = `You scored ${qScore} / ${quizData.length} questions!`;
+          document.getElementById('q-text-vn').textContent =
+            pct >= 80
+              ? 'Xuất sắc! Bạn đã nắm vững hệ thức lượng trong tam giác và thuật ngữ Toán tiếng Anh.'
+              : 'Khá tốt! Hãy xem lại các công thức ở Tab 2 và thử làm lại để đạt điểm tối đa nhé.';
+          optsEl.innerHTML = '';
+          fbEl.style.display = 'none';
+          nextBtn.style.display = 'none';
           return;
         }
 
-        const item = quizQuestions[currentQ];
-        const progressPct = ((currentQ) / quizQuestions.length) * 100;
-        const keys = ['A', 'B', 'C', 'D'];
+        const item = quizData[qIdx];
+        qAnswered = false;
+        progressEl.textContent = `Question ${qIdx + 1} / ${quizData.length}`;
+        document.getElementById('q-level').textContent = `Level: ${item.level}`;
+        document.getElementById('q-text-en').textContent = item.en;
+        document.getElementById('q-text-vn').textContent = item.vn;
 
-        quizContainer.innerHTML = `
-          <div class="quiz-progress-row">
-            <span>Câu hỏi ${currentQ + 1} / ${quizQuestions.length}</span>
-            <span>Điểm hiện tại: ${score}</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${progressPct}%"></div>
-          </div>
-          <span class="quiz-q-tag">${item.tag}</span>
-          <div class="quiz-question">${item.q}</div>
-          <div class="quiz-options">
-            ${item.options.map((opt, idx) => `
-              <button type="button" class="quiz-opt" data-idx="${idx}">
-                <span class="opt-key">${keys[idx]}</span>
-                <span>${opt}</span>
-              </button>
-            `).join('')}
-          </div>
-          <div class="quiz-feedback" id="quizFeedback"></div>
-          <div class="quiz-footer">
-            <button type="button" class="btn btn-primary" id="nextQuizBtn" style="display:none;">
-              ${currentQ === quizQuestions.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo →'}
+        fbEl.style.display = 'none';
+        fbEl.className = 'feedback-box';
+        nextBtn.style.display = 'inline-block';
+        nextBtn.querySelector('.en-title').textContent =
+          qIdx === quizData.length - 1 ? 'Finish Quiz →' : 'Next Question →';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        optsEl.innerHTML = item.opts
+          .map(
+            (opt, i) => `
+            <button type="button" class="opt-btn" onclick="selectQuizOption(${i}, this)">
+              <span style="color:var(--accent-blue); margin-right:8px;">${letters[i]}.</span>${opt}
             </button>
-          </div>
-        `;
-
-        answered = false;
-        const opts = quizContainer.querySelectorAll('.quiz-opt');
-        const fb = document.getElementById('quizFeedback');
-        const nextBtn = document.getElementById('nextQuizBtn');
-
-        opts.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (answered) return;
-            answered = true;
-            const chosen = Number(btn.dataset.idx);
-            opts.forEach((o) => (o.disabled = true));
-
-            if (chosen === item.ans) {
-              score++;
-              btn.classList.add('correct');
-              fb.className = 'quiz-feedback show ok';
-              fb.innerHTML = `<strong>Chính xác!</strong> ${item.exp}`;
-            } else {
-              btn.classList.add('wrong');
-              opts[item.ans].classList.add('correct');
-              fb.className = 'quiz-feedback show err';
-              fb.innerHTML = `<strong>Chưa đúng.</strong> ${item.exp}`;
-            }
-            nextBtn.style.display = 'inline-flex';
-          });
-        });
-
-        nextBtn.addEventListener('click', () => {
-          currentQ++;
-          renderQuiz();
-        });
+          `
+          )
+          .join('');
       }
 
-      /* ---------- INITIALIZE APP ---------- */
-      renderPoster('en');
-      renderQuiz();
-      applyPreset('coastal');
-      applyTheme(savedTheme);
-    })();
-  </script>
+      window.selectQuizOption = function (idx, btnEl) {
+        if (qAnswered) return;
+        qAnswered = true;
 
-  <!-- Register PWA Service Worker -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then((reg) => console.log('PWA Service Worker ready:', reg.scope))
-          .catch((err) => console.warn('Service Worker error:', err));
-      });
-    }
+        const item = quizData[qIdx];
+        const allBtns = document.querySelectorAll('#q-options .opt-btn');
+        allBtns.forEach((b) => (b.disabled = true));
+
+        const fbEl = document.getElementById('q-feedback');
+        if (idx === item.ans) {
+          qScore++;
+          qStreak++;
+          btnEl.classList.add('correct');
+          fbEl.className = 'feedback-box';
+          fbEl.innerHTML = `<span class="hl-emerald">CORRECT!</span> ${item.fb}`;
+        } else {
+          qStreak = 0;
+          btnEl.classList.add('wrong');
+          allBtns[item.ans].classList.add('correct');
+          fbEl.className = 'feedback-box wrong-fb';
+          fbEl.innerHTML = `<span class="hl-rose">INCORRECT!</span> ${item.fb}`;
+        }
+        fbEl.style.display = 'block';
+        document.getElementById('quiz-score').textContent = `Score: ${qScore} | Streak: ${qStreak} 🔥`;
+      };
+
+      window.nextQuestion = function () {
+        if (qIdx < quizData.length) {
+          qIdx++;
+          renderQuizQuestion();
+        }
+      };
+
+      window.restartQuiz = function () {
+        qIdx = 0;
+        qScore = 0;
+        qStreak = 0;
+        renderQuizQuestion();
+      };
+
+      /* ================= MODULE 4: BILINGUAL MATH DICTIONARY ================= */
+      const dictTerms = [
+        { en: 'Metric Relations', vn: 'Hệ thức lượng', sym: 'ΔABC', ex: 'Metric relations connect sides and angles of a triangle.' },
+        { en: 'Law of Cosines', vn: 'Định lí Côsin', sym: 'a²=b²+c²−2bc·cosA', ex: 'Use the Law of Cosines for SAS or SSS triangles.' },
+        { en: 'Law of Sines', vn: 'Định lí Sin', sym: 'a/sinA = 2R', ex: 'The Law of Sines relates each side to its opposite angle.' },
+        { en: 'Included Angle', vn: 'Góc xen giữa', sym: '∠A', ex: 'Angle A is the included angle between sides b and c.' },
+        { en: 'Opposite Side', vn: 'Cạnh đối diện', sym: 'a ↔ A', ex: 'Side a = BC is opposite to vertex A.' },
+        { en: 'Adjacent Side', vn: 'Cạnh kề', sym: 'b, c', ex: 'Sides b and c are adjacent to angle A.' },
+        { en: 'Acute Angle', vn: 'Góc nhọn', sym: '0° < α < 90°', ex: 'cos α > 0 means α is an acute angle.' },
+        { en: 'Right Angle', vn: 'Góc vuông', sym: 'α = 90°', ex: 'cos 90° = 0 reduces Law of Cosines to Pythagoras.' },
+        { en: 'Obtuse Angle', vn: 'Góc tù', sym: '90° < α < 180°', ex: 'cos α < 0 guarantees an obtuse angle.' },
+        { en: 'Supplementary Angles', vn: 'Hai góc bù nhau', sym: 'α + β = 180°', ex: 'sin(180° − α) = sin α ("Sin bù").' },
+        { en: 'Semi-perimeter', vn: 'Nửa chu vi', sym: 'p = (a+b+c)/2', ex: 'Semi-perimeter p is used in Heron’s formula and S = p·r.' },
+        { en: 'Circumradius', vn: 'Bán kính đường tròn ngoại tiếp', sym: 'R', ex: 'R = abc / (4S) = a / (2·sin A).' },
+        { en: 'Inradius', vn: 'Bán kính đường tròn nội tiếp', sym: 'r', ex: 'r = S / p, center is the intersection of angle bisectors.' },
+        { en: 'Heron’s Formula', vn: 'Công thức Hê-rông', sym: '√[p(p−a)(p−b)(p−c)]', ex: 'Computes triangle area directly from 3 side lengths.' },
+        { en: 'Altitude / Height', vn: 'Đường cao', sym: 'hₐ = 2S/a', ex: 'The perpendicular segment from a vertex to the opposite side.' },
+        { en: 'Triangulation', vn: 'Phép đo tam giác (đo gián tiếp)', sym: 'AB, α, β', ex: 'Used in surveying to measure river widths and mountain heights.' }
+      ];
+
+      function renderDictionary(list) {
+        const grid = document.getElementById('dict-grid');
+        if (!list.length) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-sub);">No matching math terms found • Không tìm thấy thuật ngữ phù hợp.</div>`;
+          return;
+        }
+        grid.innerHTML = list
+          .map(
+            (t) => `
+            <article class="dict-card">
+              <div class="dict-top">
+                <div>
+                  <span class="en-title" style="font-size:1.04rem; color:#fff;">${t.en}</span>
+                  <span class="vn-sub" style="color:var(--accent-blue); font-weight:600;">${t.vn}</span>
+                </div>
+                <span class="dict-symbol">${t.sym}</span>
+              </div>
+              <div class="dict-example">${t.ex}</div>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      window.filterDictionary = function () {
+        const q = stripAccents(document.getElementById('dict-search').value.trim());
+        if (!q) {
+          renderDictionary(dictTerms);
+          return;
+        }
+        const filtered = dictTerms.filter(
+          (t) =>
+            stripAccents(t.en).includes(q) ||
+            stripAccents(t.vn).includes(q) ||
+            stripAccents(t.ex).includes(q)
+        );
+        renderDictionary(filtered);
+      };
+
+      /* ================= MODULE 5: SURVEYING SIMULATOR ================= */
+      function drawSurveyingSVG(c, alpha, beta, h, ac) {
+        const svg = document.getElementById('surv-svg');
+        // Fixed visual riverbank layout with dynamic labels
+        const xA = 75, yA = 148;
+        const xB = 345, yB = 148;
+        // Estimate proportional xC along top bank
+        const radA = toRad(alpha), radB = toRad(beta);
+        const rawX = (ac * Math.cos(radA)) / c; // fraction along AB
+        const xC = clamp(xA + rawX * (xB - xA), 60, 360);
+        const yC = 36;
+
+        svg.innerHTML = `
+          <!-- Water band -->
+          <rect x="10" y="34" width="400" height="114" rx="10" fill="rgba(56, 189, 248, 0.14)" stroke="rgba(56, 189, 248, 0.25)" />
+          <line x1="10" y1="34" x2="410" y2="34" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4" />
+          <line x1="10" y1="148" x2="410" y2="148" stroke="#38bdf8" stroke-width="2.5" />
+
+          <!-- Sight lines -->
+          <line x1="${xA}" y1="${yA}" x2="${xC.toFixed(1)}" y2="${yC}" stroke="#fbbf24" stroke-width="2.2" />
+          <line x1="${xB}" y1="${yB}" x2="${xC.toFixed(1)}" y2="${yC}" stroke="#fbbf24" stroke-width="2.2" />
+
+          <!-- River width altitude h -->
+          <line x1="${xC.toFixed(1)}" y1="${yC}" x2="${xC.toFixed(1)}" y2="${yA}" stroke="#fb7185" stroke-width="2.4" stroke-dasharray="6 4" />
+          <rect x="${(xC - 9).toFixed(1)}" y="${yA - 9}" width="9" height="9" fill="none" stroke="#fb7185" stroke-width="1.6" />
+
+          <!-- Points -->
+          <circle cx="${xA}" cy="${yA}" r="5" fill="#fbbf24" />
+          <circle cx="${xB}" cy="${yB}" r="5" fill="#38bdf8" />
+          <circle cx="${xC.toFixed(1)}" cy="${yC}" r="5.5" fill="#fb7185" />
+
+          <!-- Labels -->
+          <text x="${xA}" y="170" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="800">A (α = ${fmt(alpha, 1)}°)</text>
+          <text x="${xB}" y="170" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">B (β = ${fmt(beta, 1)}°)</text>
+          <text x="${xC.toFixed(1)}" y="22" text-anchor="middle" fill="#fb7185" font-size="12" font-weight="800">C (Tree / Điểm bên kia bờ)</text>
+          <text x="${(xA + xB) / 2}" y="168" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">AB = ${fmt(c)} m</text>
+          <text x="${clamp(xC + 46, 54, 366).toFixed(1)}" y="96" text-anchor="middle" fill="#fb7185" font-size="12.5" font-weight="800">h ≈ ${fmt(h, 2)} m</text>
+        `;
+      }
+
+      window.updateSurveying = function () {
+        const c = parseFloat(document.getElementById('surv-c').value);
+        const alpha = parseFloat(document.getElementById('surv-a').value);
+        const beta = parseFloat(document.getElementById('surv-b').value);
+        const out = document.getElementById('surv-result');
+
+        if (!Number.isFinite(c) || !Number.isFinite(alpha) || !Number.isFinite(beta) || c <= 0 || alpha <= 0 || beta <= 0) {
+          out.className = 'steps-box error-box';
+          out.innerHTML = '<p><b>Invalid input:</b> Baseline c and angles α, β must be positive numbers.</p>';
+          return;
+        }
+        if (alpha + beta >= 180) {
+          out.className = 'steps-box error-box';
+          out.innerHTML = '<p><b>Invalid angles:</b> Sum α + β must be strictly less than 180° (Tổng hai góc phải nhỏ hơn 180°).</p>';
+          return;
+        }
+
+        const gamma = 180 - alpha - beta;
+        const ac = (c * Math.sin(toRad(beta))) / Math.sin(toRad(gamma));
+        const bc = (c * Math.sin(toRad(alpha))) / Math.sin(toRad(gamma));
+        const widthH = ac * Math.sin(toRad(alpha));
+
+        out.className = 'steps-box';
+        out.style.borderLeftColor = 'var(--accent-emerald)';
+        out.innerHTML = `
+          <p><span class="hl-amber">Step 1:</span> Angle at tree C: <b>∠C = 180° − (${fmt(alpha)}° + ${fmt(beta)}°) = ${fmt(gamma, 2)}°</b></p>
+          <p><span class="hl-blue">Step 2 (Law of Sines):</span> AC = c·sin(β) / sin(C) ≈ <b>${fmt(ac, 2)} m</b> &nbsp;|&nbsp; BC ≈ <b>${fmt(bc, 2)} m</b></p>
+          <p><span class="hl-emerald">Step 3 (River Width / Chiều rộng sông):</span><br />
+          h = AC·sin(α) = c·sin(α)·sin(β) / sin(α + β) ≈ <span class="hl-rose">${fmt(widthH, 2)} m</span></p>
+        `;
+
+        drawSurveyingSVG(c, alpha, beta, widthH, ac);
+      };
+
+      /* ================= INITIALIZE ALL MODULES ================= */
+      setCalcMode('SSS', [5, 6, 7]);
+      renderQuizQuestion();
+      renderDictionary(dictTerms);
+      updateSurveying();
+    })();
   </script>
 </body>
 </html>
