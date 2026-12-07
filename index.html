@@ -1,21 +1,19 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark scroll-smooth">
+<html lang="vi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- CHỈNH SỬA TIÊU ĐỀ VÀ MÔ TẢ TRANG WEB TẠI ĐÂY -->
-  <title>Minh Khôi — Creative Developer & UI Designer</title>
-  <meta name="description" content="Portfolio cá nhân giới thiệu dự án web, giao diện người dùng và công cụ mã nguồn mở." />
+  <title>Các Hệ Thức Lượng Trong Tam Giác — Law of Cosines &amp; Real-Life Applications</title>
+  <meta name="description" content="Hồ sơ Sản phẩm Học sinh (CLIL & STEAM) Toán 10: Ứng dụng Định lý Cosin, phần mềm hình học động GeoGebra và AI giải quyết bài toán đo đạc thực tế vùng biển Phan Thiết." />
 
-  <!-- Google Fonts: Be Vietnam Pro (tối ưu dấu tiếng Việt) & JetBrains Mono -->
+  <!-- Google Fonts: Be Vietnam Pro (tối ưu tiếng Việt) & JetBrains Mono (số liệu kỹ thuật) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // Cấu hình Tailwind CSS hỗ trợ Dark Mode bằng class và font tùy chỉnh
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -25,23 +23,26 @@
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
-            darkbg: '#090d16',
-            darkcard: '#111827',
+            ocean: {
+              deep: '#0F172A',
+              blue: '#0284C7',
+              light: '#38BDF8',
+            },
+            tealbrand: '#0D9488',
+            coral: '#F97316',
           },
           animation: {
-            'blob': 'blob 10s infinite',
-            'float': 'float 6s ease-in-out infinite',
+            'float-gentle': 'floatGentle 6s ease-in-out infinite',
+            'wave-slow': 'waveSlow 12s linear infinite',
           },
           keyframes: {
-            blob: {
-              '0%': { transform: 'translate(0px, 0px) scale(1)' },
-              '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
-              '66%': { transform: 'translate(-20px, 25px) scale(0.95)' },
-              '100%': { transform: 'translate(0px, 0px) scale(1)' },
-            },
-            float: {
+            floatGentle: {
               '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            waveSlow: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' },
             }
           }
         }
@@ -49,116 +50,178 @@
     };
   </script>
 
-  <!-- Khởi tạo theme sớm để tránh hiện tượng chớp màu khi tải trang -->
+  <!-- Khởi tạo giao diện Sáng/Tối sớm (Mặc định: Nền sáng sạch sẽ theo phong cách biển Phan Thiết) -->
   <script>
     (function () {
       try {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'light') {
-          document.documentElement.classList.remove('dark');
-        } else {
+        const saved = localStorage.getItem('clil_steam_theme');
+        if (saved === 'dark') {
           document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
         }
       } catch (e) {
-        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('dark');
       }
     })();
   </script>
 
   <style>
-    /* Hiệu ứng Scroll Reveal mượt mà */
+    /* Nền lưới tọa độ hình học kỹ thuật tinh tế */
+    .tech-grid {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+    }
+    .dark .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    }
+
+    /* Trình bày công thức toán học và phân số sắc nét */
+    .math-formula {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.28rem;
+      line-height: 1.45;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.14rem;
+      font-size: 0.9em;
+    }
+    .frac .num {
+      border-bottom: 1.6px solid currentColor;
+      padding: 0 0.35rem 0.1rem;
+      line-height: 1.15;
+    }
+    .frac .den {
+      padding: 0.12rem 0.35rem 0;
+      line-height: 1.15;
+    }
+
+    /* Tùy biến thanh trượt (Range Slider) chuẩn kỹ thuật */
+    input[type="range"].custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(2, 132, 199, 0.2);
+      outline: none;
+    }
+    input[type="range"].custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #0284C7;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Hiệu ứng xuất hiện mượt khi cuộn trang */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Hiệu ứng nền lưới tinh tế */
-    .bg-grid-pattern {
-      background-size: 40px 40px;
-      background-image: linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+    /* Hiệu ứng phát âm đang hoạt động */
+    @keyframes speakPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(2, 132, 199, 0); }
+    }
+    .speaking-active {
+      animation: speakPulse 1s infinite;
     }
 
-    /* Tùy chỉnh thanh cuộn */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.35);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(99, 102, 241, 0.6);
-    }
-
-    /* Hiệu ứng chuyển đổi cho bộ lọc dự án */
-    .project-card {
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, opacity 0.3s ease;
-    }
+    /* Thanh cuộn tinh gọn */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(2, 132, 199, 0.65); }
   </style>
 </head>
 
-<body class="font-sans antialiased bg-slate-50 text-slate-800 dark:bg-darkbg dark:text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-600 dark:selection:text-indigo-200 overflow-x-hidden transition-colors duration-300">
+<body class="font-sans antialiased bg-slate-50 text-slate-800 dark:bg-[#0F172A] dark:text-slate-100 selection:bg-sky-500/25 selection:text-sky-900 dark:selection:text-sky-200 overflow-x-hidden transition-colors duration-300">
 
-  <!-- HIỆU ỨNG ÁNH SÁNG NỀN (AMBIENT GLOW) -->
+  <!-- NỀN LƯỚI KỸ THUẬT & ÁNH SÁNG ĐẠI DƯƠNG -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute inset-0 bg-grid-pattern opacity-70 dark:opacity-100"></div>
-    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-indigo-500/20 dark:bg-indigo-600/20 blur-3xl animate-blob"></div>
-    <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-cyan-400/20 dark:bg-cyan-500/15 blur-3xl animate-blob" style="animation-delay: 3s;"></div>
-    <div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-purple-500/15 dark:bg-violet-600/15 blur-3xl animate-blob" style="animation-delay: 6s;"></div>
+    <div class="absolute inset-0 tech-grid"></div>
+    <div class="absolute -top-36 -left-24 w-[32rem] h-[32rem] rounded-full bg-sky-400/15 dark:bg-sky-500/15 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-teal-400/15 dark:bg-teal-500/15 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/4 w-[24rem] h-[24rem] rounded-full bg-orange-400/10 dark:bg-orange-500/10 blur-3xl"></div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 1. THANH ĐIỀU HƯỚNG (STICKY GLASS NAVBAR)                             -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/75 dark:bg-darkbg/75 border-b border-slate-200/70 dark:border-slate-800/70 transition-colors duration-300">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- THÔNG BÁO NHANH (TOAST MESSAGE - THAY THẾ ALERT) -->
+  <div id="toast-box" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] text-sm font-medium shadow-xl border border-slate-700/60 dark:border-slate-200 transition-all">
+    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- THANH ĐIỀU HƯỚNG DÍNH (STICKY GLASSMORPHISM NAVBAR)                     -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 dark:bg-[#0F172A]/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-        <!-- CHỈNH SỬA LOGO & TÊN THƯƠNG HIỆU TẠI ĐÂY -->
-        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center text-white font-bold shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+        <!-- Logo biểu tượng tam giác hàng hải -->
+        <a href="#trang-chu" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0D9488] flex items-center justify-center text-white shadow-md shadow-sky-600/25 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 3 3 19 21 19 12 3"></polygon>
+              <path d="M8.5 19a4 4 0 0 0 3.5-2.2" stroke="#F97316" stroke-width="2"></path>
             </svg>
           </div>
-          <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
-            minhkhoi<span class="text-indigo-500">.dev</span>
-          </span>
+          <div class="leading-tight">
+            <span class="block font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">
+              Law of <span class="text-[#0284C7] dark:text-sky-400">Cosines</span>
+            </span>
+            <span class="block text-[10px] font-mono uppercase tracking-wider text-teal-700 dark:text-teal-400 font-semibold">CLIL &amp; STEAM • Toán 10</span>
+          </div>
         </a>
 
         <!-- Menu Desktop -->
-        <nav class="hidden md:flex items-center gap-1" aria-label="Điều hướng chính">
-          <a href="#gioi-thieu" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-100/80 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 transition-all">Giới thiệu</a>
-          <a href="#du-an" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-100/80 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 transition-all">Dự án</a>
-          <a href="#ky-nang" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-100/80 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 transition-all">Kỹ năng</a>
-          <a href="#lien-he" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-100/80 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 transition-all">Liên hệ</a>
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
+          <a href="#trang-chu" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#0284C7] hover:bg-sky-50 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/70 transition-all">Trang chủ</a>
+          <a href="#mo-phong" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#0284C7] hover:bg-sky-50 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/70 transition-all">Mô phỏng GeoGebra</a>
+          <a href="#du-an-steam" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#0284C7] hover:bg-sky-50 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/70 transition-all">Dự án STEAM &amp; AI</a>
+          <a href="#cong-thuc-clil" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#0284C7] hover:bg-sky-50 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/70 transition-all">Công thức &amp; Glossary</a>
+          <a href="#danh-gia" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#0284C7] hover:bg-sky-50 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/70 transition-all">Đánh giá &amp; Quiz</a>
         </nav>
 
-        <!-- Nút chuyển Dark/Light Mode & Nút Mobile Menu -->
+        <!-- Công cụ phải: Chuyển Sáng/Tối & Mobile Menu -->
         <div class="flex items-center gap-2">
-          <button id="theme-toggle" type="button" aria-label="Chuyển đổi giao diện sáng tối"
-            class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-700 dark:text-amber-300 border border-slate-200/80 dark:border-slate-700/80 transition-all active:scale-95">
-            <!-- Icon Mặt trời (hiện khi đang ở Dark mode) -->
-            <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <button id="theme-toggle" type="button" aria-label="Chuyển đổi chế độ Sáng/Tối"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-sky-100/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200/80 dark:border-slate-700 transition-all active:scale-95">
+            <!-- Icon Mặt trời (hiện ở Dark Mode) -->
+            <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <!-- Icon Mặt trăng (hiện khi đang ở Light mode) -->
-            <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <!-- Icon Mặt trăng (hiện ở Light Mode) -->
+            <svg class="w-5 h-5 block dark:hidden text-[#0284C7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
 
-          <!-- Nút mở Mobile Drawer -->
-          <button id="mobile-menu-btn" type="button" aria-label="Mở menu di động" aria-expanded="false"
-            class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 transition-all">
+          <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 transition-all">
             <svg id="menu-open-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -170,624 +233,1119 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/70 dark:border-slate-800/70 bg-white/95 dark:bg-darkbg/95 backdrop-blur-xl">
-      <div class="px-4 py-4 space-y-1.5">
-        <a href="#gioi-thieu" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 dark:text-slate-200 dark:hover:bg-slate-800/70 transition-colors">Giới thiệu</a>
-        <a href="#du-an" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 dark:text-slate-200 dark:hover:bg-slate-800/70 transition-colors">Dự án</a>
-        <a href="#ky-nang" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 dark:text-slate-200 dark:hover:bg-slate-800/70 transition-colors">Kỹ năng</a>
-        <a href="#lien-he" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 dark:text-slate-200 dark:hover:bg-slate-800/70 transition-colors">Liên hệ</a>
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-xl">
+      <div class="px-4 py-3 space-y-1">
+        <a href="#trang-chu" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-[#0284C7] dark:text-slate-200 dark:hover:bg-slate-800">Trang chủ</a>
+        <a href="#mo-phong" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-[#0284C7] dark:text-slate-200 dark:hover:bg-slate-800">Minh chứng 1: Mô phỏng GeoGebra</a>
+        <a href="#du-an-steam" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-[#0284C7] dark:text-slate-200 dark:hover:bg-slate-800">Minh chứng 2: Dự án STEAM &amp; AI</a>
+        <a href="#cong-thuc-clil" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-[#0284C7] dark:text-slate-200 dark:hover:bg-slate-800">Công thức &amp; Glossary CLIL</a>
+        <a href="#danh-gia" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-[#0284C7] dark:text-slate-200 dark:hover:bg-slate-800">Minh chứng 3: Đánh giá &amp; Quick Quiz</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- ===================================================================== -->
-    <!-- 2. HERO SECTION                                                       -->
+    <!-- 1. HERO SECTION (TRANG CHỦ TRỰC QUAN)                                 -->
     <!-- ===================================================================== -->
-    <section class="pt-14 pb-20 md:pt-24 md:pb-28">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Cột trái: Nội dung chính -->
-        <div class="lg:col-span-7 space-y-7 reveal">
-          <!-- Badge trạng thái -->
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-medium">
-            <span class="relative flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-            </span>
-            Đang mở cho các dự án mới
+    <section id="trang-chu" class="pt-10 pb-16 md:pt-16 md:pb-24 scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Cột trái: Thông tin chuyên đề & CTA -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 dark:bg-sky-400/10 border border-sky-500/25 text-[#0284C7] dark:text-sky-300 text-xs font-mono font-bold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-[#F97316]"></span>
+            TOÁN 10 • CLIL &amp; STEAM PROJECT • NHÓM 2 – LỚP 10A7
           </div>
 
-          <!-- CHỈNH SỬA TIÊU ĐỀ & GIỚI THIỆU NGẮN TẠI ĐÂY -->
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-slate-900 dark:text-white">
-            Xây dựng trải nghiệm web
-            <span class="bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 bg-clip-text text-transparent">
-              hiện đại &amp; tinh tế.
-            </span>
-          </h1>
+          <div class="space-y-2.5">
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.3rem] font-extrabold tracking-tight leading-[1.13] text-[#0F172A] dark:text-white">
+              Các Hệ Thức Lượng
+              <span class="block bg-gradient-to-r from-[#0284C7] via-[#0D9488] to-[#F97316] bg-clip-text text-transparent">
+                Trong Tam Giác
+              </span>
+            </h1>
+            <p class="text-base sm:text-lg font-semibold text-[#0D9488] dark:text-teal-400 italic">
+              Applying the Law of Cosines to Real-Life Coastal Surveying
+            </p>
+          </div>
 
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-            Xin chào! Mình là <strong class="text-slate-900 dark:text-white font-semibold">Minh Khôi</strong> — lập trình viên Frontend &amp; nhà thiết kế giao diện. Mình tập trung tạo ra những sản phẩm số tốc độ cao, trực quan và tối ưu trải nghiệm người dùng trên mọi thiết bị.
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+            Hồ sơ sản phẩm học tập ứng dụng Toán học THPT, phần mềm hình học động <strong class="text-slate-900 dark:text-white">GeoGebra</strong>, <strong class="text-slate-900 dark:text-white">Trí tuệ nhân tạo (AI)</strong> và phương pháp dạy học tích hợp <strong class="text-slate-900 dark:text-white">CLIL (Toán bằng tiếng Anh)</strong> nhằm giải quyết trực quan các bài toán đo đạc khoảng cách thực địa tại vùng biển Phan Thiết.
           </p>
 
-          <!-- Nút hành động (CTA) -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#du-an" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all active:scale-95">
-              Khám phá dự án
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <!-- 2 Nút hành động chính -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#mo-phong" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-[#0284C7] to-[#0D9488] hover:from-sky-500 hover:to-teal-500 shadow-lg shadow-sky-600/25 transition-all active:scale-95">
+              Khám phá Mô phỏng GeoGebra
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </a>
-            <a href="#lien-he" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 backdrop-blur-md transition-all active:scale-95">
-              Liên hệ ngay
+            <a href="#du-an-steam" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800/80 hover:bg-orange-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-[#F97316]/60 shadow-sm transition-all active:scale-95">
+              <span class="w-2 h-2 rounded-full bg-[#F97316]"></span>
+              Xem Dự án STEAM
             </a>
           </div>
-        </div>
 
-        <!-- Cột phải: Widget Code & Bento Preview tương tác -->
-        <div class="lg:col-span-5 reveal" style="transition-delay: 120ms;">
-          <div class="relative rounded-3xl p-1 bg-gradient-to-br from-indigo-500/30 via-cyan-500/20 to-purple-500/30 shadow-2xl shadow-indigo-500/10 animate-float">
-            <div class="rounded-[22px] bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-              <!-- Thanh tiêu đề cửa sổ code -->
-              <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
-                  <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
-                  <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
-                </div>
-                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">profile.config.ts</span>
-                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">TS</span>
-              </div>
-
-              <!-- Nội dung Code Snippet -->
-              <div class="p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
-                <pre class="text-slate-700 dark:text-slate-300"><code><span class="text-indigo-500 dark:text-indigo-400">const</span> <span class="text-cyan-600 dark:text-cyan-300">developer</span> = {
-  name: <span class="text-emerald-600 dark:text-emerald-400">"Minh Khôi"</span>,
-  role: <span class="text-emerald-600 dark:text-emerald-400">"Frontend &amp; UI Engineer"</span>,
-  location: <span class="text-emerald-600 dark:text-emerald-400">"Việt Nam 🇻🇳"</span>,
-  focus: [
-    <span class="text-amber-600 dark:text-amber-300">"Web Performance"</span>,
-    <span class="text-amber-600 dark:text-amber-300">"Design Systems"</span>,
-    <span class="text-amber-600 dark:text-amber-300">"Open Source"</span>
-  ],
-  coffeeLevel: <span class="text-purple-600 dark:text-purple-400">100</span>,
-  readyToBuild: <span class="text-indigo-500 dark:text-indigo-400">true</span>
-};</code></pre>
-              </div>
-
-              <!-- Thanh trạng thái nhỏ phía dưới -->
-              <div class="px-5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex items-center justify-between text-xs">
-                <span class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                  Sẵn sàng deploy GitHub Pages
-                </span>
-                <span class="font-mono text-indigo-600 dark:text-indigo-400 font-medium">v2.0</span>
-              </div>
+          <!-- 3 Thẻ chỉ số nổi bật -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <div class="font-mono text-2xl font-extrabold text-[#0284C7] dark:text-sky-400">100%</div>
+              <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">Hoàn thành GeoGebra</div>
+              <div class="text-[11px] text-slate-400">6/6 nhóm đạt chuẩn</div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 3. BENTO GRID: GIỚI THIỆU, THỐNG KÊ & KỸ NĂNG                         -->
-    <!-- ===================================================================== -->
-    <section id="gioi-thieu" class="py-16 md:py-24 scroll-mt-20">
-      <div class="mb-10 reveal">
-        <span class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">01 / Tổng quan</span>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Về bản thân &amp; Năng lực</h2>
-      </div>
-
-      <!-- Bố cục Bento Grid bất đối xứng -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        <!-- Thẻ 1: Tiểu sử ngắn (chiếm 7 cột) -->
-        <div class="md:col-span-7 rounded-3xl p-7 bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:border-indigo-500/40 transition-all reveal">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <div class="font-mono text-2xl font-extrabold text-[#0D9488] dark:text-teal-400">95.2%</div>
+              <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">Nhận diện công thức</div>
+              <div class="text-[11px] text-slate-400">Quick Quiz CLIL</div>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Triết lý thiết kế &amp; lập trình</h3>
-          </div>
-          <!-- CHỈNH SỬA NỘI DUNG GIỚI THIỆU BẢN THÂN TẠI ĐÂY -->
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            Mình tin rằng một trang web xuất sắc là sự giao thoa giữa <strong>mã nguồn sạch</strong> và <strong>thẩm mỹ tối giản</strong>. Mỗi chi tiết nhỏ như độ mượt của hiệu ứng, khoảng cách chữ hay tốc độ phản hồi đều góp phần tạo nên ấn tượng chuyên nghiệp.
-          </p>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Hiện tại, mình thường xuyên đóng góp cho cộng đồng mã nguồn mở trên GitHub và xây dựng các ứng dụng web hiện đại giúp tối ưu hóa quy trình làm việc.
-          </p>
-        </div>
-
-        <!-- Thẻ 2: Chỉ số thống kê động (chiếm 5 cột) -->
-        <div class="md:col-span-5 rounded-3xl p-7 bg-gradient-to-br from-indigo-600/10 via-white/80 to-cyan-500/10 dark:from-indigo-500/15 dark:via-slate-900/80 dark:to-cyan-500/10 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between reveal" style="transition-delay: 80ms;">
-          <h3 class="text-sm font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-6">Con số nổi bật</h3>
-          <div class="grid grid-cols-3 gap-4 text-center">
-            <div class="p-3 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/50">
-              <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
-                <span class="stat-counter" data-target="28">0</span>+
-              </div>
-              <div class="mt-1 text-xs text-slate-600 dark:text-slate-400 font-medium">Dự án hoàn thành</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/50">
-              <div class="text-2xl sm:text-3xl font-extrabold text-cyan-600 dark:text-cyan-400">
-                <span class="stat-counter" data-target="4">0</span>+
-              </div>
-              <div class="mt-1 text-xs text-slate-600 dark:text-slate-400 font-medium">Năm kinh nghiệm</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/50">
-              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
-                <span class="stat-counter" data-target="99">0</span>%
-              </div>
-              <div class="mt-1 text-xs text-slate-600 dark:text-slate-400 font-medium">Khách hàng hài lòng</div>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <div class="font-mono text-2xl font-extrabold text-[#F97316]">2</div>
+              <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">Mô hình thực tế</div>
+              <div class="text-[11px] text-slate-400">Vùng biển Phan Thiết</div>
             </div>
           </div>
         </div>
 
-        <!-- Thẻ 3: Tech Stack & Kỹ năng (chiếm trọn 12 cột) -->
-        <div id="ky-nang" class="md:col-span-12 scroll-mt-24 rounded-3xl p-7 bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm reveal" style="transition-delay: 140ms;">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-            <div>
-              <h3 class="text-xl font-bold text-slate-900 dark:text-white">Công nghệ &amp; Công cụ sử dụng</h3>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Những kỹ năng cốt lõi giúp biến ý tưởng thành sản phẩm thực tế</p>
+        <!-- Cột phải: Minh họa SVG hệ trục tọa độ + tam giác lượng giác + công thức -->
+        <div class="lg:col-span-6 reveal" style="transition-delay: 120ms;">
+          <div class="relative rounded-3xl p-5 sm:p-7 bg-white/90 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 shadow-2xl shadow-sky-900/10">
+            <!-- Thanh tiêu đề khung hình học -->
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#0284C7]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#0D9488]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F97316]"></span>
+                <span class="ml-1.5 text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">Trigonometric Coordinate Model</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-[#0284C7] dark:text-sky-300 text-[11px] font-mono font-semibold">CLIL Visual</span>
             </div>
-            <span class="font-mono text-xs px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 self-start sm:self-auto">Tech Stack 2026</span>
-          </div>
 
-          <!-- CHỈNH SỬA DANH SÁCH KỸ NĂNG TẠI ĐÂY -->
-          <div class="flex flex-wrap gap-2.5">
-            <span class="skill-tag px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300 hover:-translate-y-0.5 transition-all cursor-default">HTML5 / Semantic Web</span>
-            <span class="skill-tag px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-300 hover:-translate-y-0.5 transition-all cursor-default">Tailwind CSS</span>
-            <span class="skill-tag px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-300 hover:-translate-y-0.5 transition-all cursor-default">JavaScript (ES6+)</span>
-            <span class="skill-tag px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-300 hover:-translate-y-0.5 transition-all cursor-default">TypeScript</span>
-            <span class="skill-tag px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-300 hover:-translate-y-0.5 transition-all cursor-default">React / Next.js</span>
-            <span class="skill-tag px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-300 hover:-translate-y-0.5 transition-all cursor-default">Node.js</span>
-            <span class="skill-tag px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-300 hover:-translate-y-0.5 transition-all cursor-default">UI/UX &amp; Figma</span>
-            <span class="skill-tag px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-rose-500 hover:text-rose-600 dark:hover:text-rose-300 hover:-translate-y-0.5 transition-all cursor-default">Git &amp; GitHub Actions</span>
-            <span class="skill-tag px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300 hover:-translate-y-0.5 transition-all cursor-default">REST API &amp; GraphQL</span>
-          </div>
-        </div>
-      </div>
-    </section>
+            <!-- SVG Minh họa tam giác lượng giác trên hệ trục tọa độ -->
+            <svg viewBox="0 0 460 320" class="w-full h-auto select-none" role="img" aria-label="Minh họa tam giác lượng giác ABC trên hệ trục tọa độ với Định lý Cosin">
+              <defs>
+                <linearGradient id="heroTriGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0284C7" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#0D9488" stop-opacity="0.16" />
+                </linearGradient>
+                <pattern id="smallGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" class="text-slate-200/80 dark:text-slate-800" stroke-width="1" />
+                </pattern>
+              </defs>
 
-    <!-- ===================================================================== -->
-    <!-- 4. DỰ ÁN NỔI BẬT (PROJECTS SHOWCASE + BỘ LỌC + MODAL CHI TIẾT)        -->
-    <!-- ===================================================================== -->
-    <section id="du-an" class="py-16 md:py-24 scroll-mt-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">02 / Sản phẩm</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Dự án tiêu biểu</h2>
-        </div>
+              <!-- Nền lưới tọa độ -->
+              <rect x="28" y="14" width="414" height="266" rx="14" fill="url(#smallGrid)" class="stroke-slate-200/80 dark:stroke-slate-800" stroke-width="1" />
 
-        <!-- Bộ lọc danh mục dự án -->
-        <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Lọc dự án theo danh mục">
-          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium transition-all bg-indigo-600 text-white shadow-md shadow-indigo-500/25">Tất cả</button>
-          <button data-filter="webapp" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/80">Web App</button>
-          <button data-filter="ui" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/80">Giao diện UI</button>
-          <button data-filter="tool" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/80">Công cụ</button>
-        </div>
-      </div>
+              <!-- Trục Ox, Oy -->
+              <line x1="48" y1="248" x2="426" y2="248" stroke="currentColor" class="text-slate-400 dark:text-slate-500" stroke-width="1.6" />
+              <line x1="80" y1="268" x2="80" y2="28" stroke="currentColor" class="text-slate-400 dark:text-slate-500" stroke-width="1.6" />
+              <!-- Mũi tên trục -->
+              <polygon points="428,248 418,243 418,253" class="fill-slate-400 dark:fill-slate-500" />
+              <polygon points="80,24 75,34 85,34" class="fill-slate-400 dark:fill-slate-500" />
+              <text x="415" y="266" class="fill-slate-400 text-[11px] font-mono">x (m)</text>
+              <text x="58" y="34" class="fill-slate-400 text-[11px] font-mono">y</text>
 
-      <!-- Lưới hiển thị các thẻ dự án (được render tự động từ JS bên dưới để dễ chỉnh sửa) -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Nội dung sẽ được JavaScript tự động tạo ra -->
-      </div>
-    </section>
+              <!-- Sóng biển cách điệu nhẹ ở đáy -->
+              <path d="M 48 258 Q 100 250 152 258 T 256 258 T 360 258 T 424 258" fill="none" stroke="#0284C7" stroke-opacity="0.25" stroke-width="2" />
 
-    <!-- ===================================================================== -->
-    <!-- 5. LIÊN HỆ (CONTACT SECTION)                                          -->
-    <!-- ===================================================================== -->
-    <section id="lien-he" class="py-16 md:py-24 scroll-mt-20">
-      <div class="mb-10 reveal">
-        <span class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">03 / Kết nối</span>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Cùng nhau tạo nên điều tuyệt vời</h2>
-      </div>
+              <!-- Tam giác ABC (tỷ lệ giống mô hình Coastal Observation) -->
+              <polygon points="80,248 185,66 372,248" fill="url(#heroTriGrad)" />
+              <!-- Cạnh b (CA) & cạnh c (CB) -->
+              <line x1="80" y1="248" x2="185" y2="66" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+              <line x1="80" y1="248" x2="372" y2="248" stroke="#0D9488" stroke-width="3" stroke-linecap="round" />
+              <!-- Cạnh đối a (AB) nét đứt cam san hô nổi bật -->
+              <line x1="185" y1="66" x2="372" y2="248" stroke="#F97316" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round" />
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Cột trái: Thông tin liên hệ nhanh -->
-        <div class="lg:col-span-5 space-y-4 reveal">
-          <!-- Thẻ Email có nút Copy -->
-          <div class="rounded-3xl p-6 bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-4 min-w-0">
-              <div class="w-12 h-12 shrink-0 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-mono text-slate-500 dark:text-slate-400">Email</div>
-                <!-- CHỈNH SỬA EMAIL CÁ NHÂN TẠI ĐÂY -->
-                <div id="email-text" class="font-semibold text-slate-900 dark:text-white truncate">hello@minhkhoi.dev</div>
-              </div>
-            </div>
-            <button id="copy-email-btn" type="button" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:hover:bg-indigo-600 text-slate-700 dark:text-slate-200 transition-all active:scale-95">
-              Sao chép
-            </button>
-          </div>
+              <!-- Cung góc xen giữa (Included angle) -->
+              <path d="M 122 248 A 42 42 0 0 0 101 212" fill="rgba(13,148,136,0.16)" stroke="#0D9488" stroke-width="2.4" />
+              <text x="128" y="228" class="fill-teal-700 dark:fill-teal-300 text-[13px] font-mono font-bold">∠A / 60°</text>
 
-          <!-- Thẻ GitHub -->
-          <!-- CHỈNH SỬA LINK GITHUB CỦA BẠN TẠI ĐÂY -->
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="group rounded-3xl p-6 bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-500/50 flex items-center justify-between transition-all">
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-slate-900/10 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-center">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                </svg>
-              </div>
-              <div>
-                <div class="text-xs font-mono text-slate-500 dark:text-slate-400">GitHub</div>
-                <div class="font-semibold text-slate-900 dark:text-white group-hover:text-indigo-500 transition-colors">github.com/minhkhoi-dev</div>
-              </div>
-            </div>
-            <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              <!-- Các đỉnh -->
+              <circle cx="80" cy="248" r="6" class="fill-[#0F172A] dark:fill-white stroke-white dark:stroke-[#0F172A]" stroke-width="2" />
+              <circle cx="185" cy="66" r="6" class="fill-[#0284C7] stroke-white dark:stroke-[#0F172A]" stroke-width="2" />
+              <circle cx="372" cy="248" r="6" class="fill-[#0D9488] stroke-white dark:stroke-[#0F172A]" stroke-width="2" />
+
+              <!-- Nhãn đỉnh & cạnh -->
+              <text x="58" y="266" class="fill-slate-800 dark:fill-slate-100 text-[13px] font-bold">C (0,0)</text>
+              <text x="178" y="52" class="fill-slate-800 dark:fill-slate-100 text-[13px] font-bold">Point A</text>
+              <text x="352" y="266" class="fill-slate-800 dark:fill-slate-100 text-[13px] font-bold">Point B</text>
+
+              <text x="108" y="148" transform="rotate(-60 108 148)" class="fill-[#0284C7] dark:fill-sky-300 text-[12px] font-mono font-bold">b (Adjacent)</text>
+              <text x="206" y="266" class="fill-[#0D9488] dark:fill-teal-300 text-[12px] font-mono font-bold">c (Adjacent)</text>
+              <text x="285" y="144" transform="rotate(44 285 144)" class="fill-[#F97316] text-[12.5px] font-mono font-bold">a (Opposite side)</text>
             </svg>
-          </a>
 
-          <!-- Thẻ Mạng xã hội -->
-          <div class="rounded-3xl p-6 bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80">
-            <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-3">Mạng xã hội</div>
-            <div class="flex flex-wrap gap-3">
-              <!-- CHỈNH SỬA LINK MẠNG XÃ HỘI TẠI ĐÂY -->
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 transition-colors">LinkedIn</a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 transition-colors">Facebook</a>
-              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 transition-colors">X / Twitter</a>
+            <!-- Hộp công thức Law of Cosines chuẩn toán học -->
+            <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-[#0F172A] to-sky-950 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+              <div>
+                <div class="text-[11px] font-mono uppercase tracking-widest text-sky-300">Law of Cosines • Định lý Cosin</div>
+                <div class="mt-1 text-lg sm:text-xl font-bold tracking-wide font-mono">
+                  a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> − 2bc · cos A
+                </div>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs font-mono font-semibold whitespace-nowrap">
+                cos A = (b²+c²−a²)/2bc
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. PHẦN 1 — MINH CHỨNG 1: MÔ PHỎNG GEOGEBRA & BỜ BIỂN PHAN THIẾT     -->
+    <!-- ===================================================================== -->
+    <section id="mo-phong" class="py-16 md:py-24 scroll-mt-20">
+      <div class="mb-8 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#0284C7] dark:text-sky-400 font-bold">
+          <span class="px-2 py-0.5 rounded-md bg-sky-500/15">Minh chứng 1</span>
+          <span>Hoạt động nhóm trên lớp • Tích hợp CNTT GeoGebra &amp; CLIL</span>
+        </div>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white">
+          Mô phỏng GeoGebra &amp; Bài toán Bờ biển Phan Thiết
+        </h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-3xl">
+          Trực tiếp tương tác với mô hình hình học động chuẩn giao diện GeoGebra: chọn 2 kịch bản thực tế từ hồ sơ sản phẩm hoặc tự kéo thanh trượt để quan sát hệ trục tọa độ, Algebra View và lời giải song ngữ cập nhật theo thời gian thực.
+        </p>
+      </div>
+
+      <!-- Thanh chọn 3 Presets -->
+      <div class="flex flex-wrap gap-2.5 mb-6 reveal" id="preset-tabs">
+        <button type="button" data-preset="coastal" class="preset-tab active px-4 py-3 rounded-2xl text-sm font-semibold bg-[#0284C7] text-white shadow-md shadow-sky-600/25 transition-all flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-orange-300"></span>
+          Minh chứng 1: Bờ biển Phan Thiết (Coastal Observation)
+        </button>
+        <button type="button" data-preset="bay" class="preset-tab px-4 py-3 rounded-2xl text-sm font-semibold bg-white dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>
+          Minh chứng 2: Vịnh Mũi Né – Hòn Rơm (Distance Across the Bay)
+        </button>
+        <button type="button" data-preset="custom" class="preset-tab px-4 py-3 rounded-2xl text-sm font-semibold bg-white dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#F97316]"></span>
+          Tự điều chỉnh (Custom Explorer)
+        </button>
+      </div>
+
+      <!-- Khu vực chính: Canvas GeoGebra + Bảng điều khiển Custom -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+        <!-- Cột trái (7 cột): Khung Canvas mô phỏng chuẩn GeoGebra -->
+        <div class="lg:col-span-7 rounded-3xl p-4 sm:p-6 bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-lg flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 id="canvas-title" class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-white">
+              GeoGebra Simulation – Coastal Observation Problem (Group 2 – 10A7)
+            </h3>
+            <span id="canvas-unit-badge" class="px-2.5 py-1 rounded-lg bg-teal-500/10 text-[#0D9488] dark:text-teal-300 font-mono text-xs font-semibold">
+              Đơn vị: mét (m)
+            </span>
+          </div>
+
+          <!-- Vùng chứa Canvas & Hộp nổi GeoGebra Algebra View -->
+          <div id="geogebra-container" class="relative w-full h-[340px] sm:h-[410px] rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <canvas id="geogebra-canvas" class="block w-full h-full"></canvas>
+
+            <!-- Hộp nổi GeoGebra Algebra View tự động cập nhật -->
+            <div class="absolute top-3 right-3 max-w-[210px] sm:max-w-[235px] p-3 rounded-xl bg-white/95 dark:bg-slate-900/92 backdrop-blur-md border border-slate-300/90 dark:border-slate-700 shadow-md text-[11px] sm:text-xs font-mono leading-relaxed pointer-events-none">
+              <div class="font-bold text-slate-800 dark:text-sky-300 pb-1 mb-1 border-b border-slate-200 dark:border-slate-700">
+                GeoGebra Algebra View:
+              </div>
+              <ul class="space-y-0.5 text-slate-700 dark:text-slate-200">
+                <li>• Segment <span id="alg-s1-name">AC</span> = <strong id="alg-s1-val">90</strong></li>
+                <li>• Segment <span id="alg-s2-name">BC</span> = <strong id="alg-s2-val">120</strong></li>
+                <li>• Angle α = <strong id="alg-ang-val" class="text-[#0D9488] dark:text-teal-400">60°</strong></li>
+                <li>• Segment <span id="alg-res-name">AB</span> = <strong id="alg-res-val" class="text-[#F97316]">108.17</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bộ thanh trượt điều chỉnh trực tiếp (luôn cho phép tinh chỉnh, nổi bật ở Custom Explorer) -->
+          <div id="custom-controls" class="mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider font-bold text-slate-600 dark:text-slate-300">
+                Bảng thông số tương tác (Kéo thanh trượt hoặc nhập số)
+              </span>
+              <div class="flex items-center gap-1.5 text-xs">
+                <span class="text-slate-500 dark:text-slate-400">Đơn vị:</span>
+                <button type="button" data-unit="m" class="unit-btn active px-2.5 py-1 rounded-lg font-mono font-semibold bg-[#0284C7] text-white">m</button>
+                <button type="button" data-unit="km" class="unit-btn px-2.5 py-1 rounded-lg font-mono font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">km</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <!-- Cạnh 1 -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <label for="input-side1" id="lbl-side1" class="text-[#0284C7] dark:text-sky-400">Cạnh AC</label>
+                  <input id="input-side1" type="number" step="any" min="1" max="500" value="90" class="w-20 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-mono text-right text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                </div>
+                <input id="slider-side1" type="range" min="1" max="200" step="1" value="90" class="custom-slider w-full" />
+              </div>
+
+              <!-- Cạnh 2 -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <label for="input-side2" id="lbl-side2" class="text-[#0D9488] dark:text-teal-400">Cạnh BC</label>
+                  <input id="input-side2" type="number" step="any" min="1" max="500" value="120" class="w-20 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-mono text-right text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                </div>
+                <input id="slider-side2" type="range" min="1" max="200" step="1" value="120" class="custom-slider w-full" />
+              </div>
+
+              <!-- Góc xen giữa -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <label for="input-angle" id="lbl-angle" class="text-[#F97316]">Góc ∠ACB (°)</label>
+                  <input id="input-angle" type="number" step="1" min="10" max="170" value="60" class="w-20 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-mono text-right text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                </div>
+                <input id="slider-angle" type="range" min="10" max="170" step="1" value="60" class="custom-slider w-full" />
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Cột phải: Form gửi tin nhắn -->
-        <div class="lg:col-span-7 reveal" style="transition-delay: 100ms;">
-          <form id="contact-form" novalidate class="rounded-3xl p-7 sm:p-8 bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Cột phải (5 cột): Phiếu bài làm song ngữ Group 2 Worksheet Product (CLIL) -->
+        <div class="lg:col-span-5 rounded-3xl p-6 bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-lg flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div>
-                <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Họ và tên</label>
-                <input id="name" name="name" type="text" required placeholder="Nguyễn Văn A"
-                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-500 transition-all" />
+                <span class="text-[11px] font-mono uppercase tracking-wider text-[#F97316] font-bold">Group 2 — Worksheet Product (CLIL)</span>
+                <h3 id="ws-title" class="text-lg font-extrabold text-[#0F172A] dark:text-white">
+                  Coastal Observation Problem
+                </h3>
               </div>
-              <div>
-                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email của bạn</label>
-                <input id="email" name="email" type="email" required placeholder="ban@example.com"
-                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-500 transition-all" />
+              <span class="px-2.5 py-1 rounded-xl bg-sky-500/10 text-[#0284C7] dark:text-sky-300 text-xs font-mono font-bold">A3 Product</span>
+            </div>
+
+            <!-- Bước 1: Given information -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1">
+              <div class="text-xs font-bold text-[#0284C7] dark:text-sky-400">1. Given information (Dữ kiện)</div>
+              <p id="ws-given-en" class="text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed"></p>
+              <p id="ws-given-vi" class="text-xs text-slate-500 dark:text-slate-400 italic"></p>
+            </div>
+
+            <!-- Bước 2: Mathematical Formula -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
+              <div class="text-xs font-bold text-[#0D9488] dark:text-teal-400">2. Mathematical Formula (Công thức áp dụng)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                Because we know two sides and the included angle, we apply <strong class="text-slate-900 dark:text-white">the Law of Cosines</strong>:
+              </p>
+              <div id="ws-formula" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-xs sm:text-sm font-bold text-[#0F172A] dark:text-sky-300">
+                AB² = AC² + BC² − 2 · AC · BC · cos C
               </div>
             </div>
 
-            <div>
-              <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nội dung tin nhắn</label>
-              <textarea id="message" name="message" rows="4" required placeholder="Hãy chia sẻ về dự án hoặc ý tưởng của bạn..."
-                class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-500 transition-all resize-none"></textarea>
+            <!-- Bước 3: Step-by-Step Calculation -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
+              <div class="text-xs font-bold text-[#F97316]">3. Step-by-Step Calculation (Tính toán chi tiết)</div>
+              <div id="ws-calc" class="font-mono text-xs sm:text-[13px] text-slate-800 dark:text-slate-200 space-y-1 leading-relaxed break-words"></div>
             </div>
 
-            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
-              Gửi tin nhắn
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            <!-- Bước 4: Verification & Conclusion -->
+            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
+              <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400">4. Verification &amp; Conclusion (Kiểm chứng GeoGebra &amp; Kết luận)</div>
+              <p id="ws-conclusion-en" class="text-xs sm:text-sm text-slate-800 dark:text-slate-100 font-medium leading-relaxed"></p>
+              <p id="ws-conclusion-vi" class="text-xs text-emerald-800/80 dark:text-emerald-300/80 italic"></p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
+            <span>Kết quả đồng bộ tự động</span>
+            <span class="font-mono font-bold text-[#0284C7] dark:text-sky-400">Chính xác đến 0.01</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. PHẦN 2 — MINH CHỨNG 2: DỰ ÁN STEAM & NHẬT KÝ ỨNG DỤNG AI           -->
+    <!-- ===================================================================== -->
+    <section id="du-an-steam" class="py-16 md:py-24 scroll-mt-20">
+      <div class="mb-10 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#0D9488] dark:text-teal-400 font-bold">
+          <span class="px-2 py-0.5 rounded-md bg-teal-500/15">Minh chứng 2</span>
+          <span>Dự án STEAM tại địa phương &amp; Ứng dụng AI có trách nhiệm</span>
+        </div>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white">
+          Dự án STEAM: Vịnh Mũi Né – Hòn Rơm &amp; AI Prompt Log
+        </h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-3xl">
+          Applying the Law of Cosines to Measure the Distance Across the Bay — Vận dụng liên môn 5 yếu tố STEAM để đo khoảng cách gián tiếp trên vịnh biển Phan Thiết và sử dụng AI làm trợ lý hiệu đính học thuật.
+        </p>
+      </div>
+
+      <!-- 5 Thẻ yếu tố STEAM tương tác -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10 reveal">
+        <div class="group p-5 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-[#0284C7] hover:-translate-y-1 transition-all shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-[#0284C7] dark:text-sky-400 font-extrabold text-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">S</div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Science</h3>
+          <div class="text-[11px] font-mono text-[#0284C7] dark:text-sky-400 mb-2">Địa lý / Hàng hải</div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Xác định tọa độ thực địa, góc phương vị và khoảng cách hàng hải trên vịnh biển Phan Thiết.</p>
+        </div>
+
+        <div class="group p-5 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-[#0D9488] hover:-translate-y-1 transition-all shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-teal-500/15 text-[#0D9488] dark:text-teal-400 font-extrabold text-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">T</div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Technology</h3>
+          <div class="text-[11px] font-mono text-[#0D9488] dark:text-teal-400 mb-2">Google Maps, GeoGebra &amp; AI</div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Đo tọa độ thực tế qua Google Maps, dựng hình trên GeoGebra và dùng AI hiệu đính ngữ pháp tiếng Anh.</p>
+        </div>
+
+        <div class="group p-5 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-[#F97316] hover:-translate-y-1 transition-all shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-orange-500/15 text-[#F97316] font-extrabold text-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">E</div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Engineering</h3>
+          <div class="text-[11px] font-mono text-[#F97316] mb-2">Kỹ thuật đo đạc gián tiếp</div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Mô hình hóa bài toán đo đạc gián tiếp vượt chướng ngại vật khi không thể kéo thước trên mặt biển.</p>
+        </div>
+
+        <div class="group p-5 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-purple-500 hover:-translate-y-1 transition-all shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 font-extrabold text-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">A</div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Arts</h3>
+          <div class="text-[11px] font-mono text-purple-600 dark:text-purple-400 mb-2">Thiết kế trình bày</div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Thiết kế poster và phiếu báo cáo song ngữ Anh – Việt khoa học, thẩm mỹ và giàu tính trực quan.</p>
+        </div>
+
+        <div class="group p-5 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500 hover:-translate-y-1 transition-all shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-extrabold text-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">M</div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">Mathematics</h3>
+          <div class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 mb-2">Định lý Cosin</div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Vận dụng chính xác Định lý Cosin để tính độ dài cạnh tam giác trong bài toán không gian thực tiễn.</p>
+        </div>
+      </div>
+
+      <!-- POSTER SONG NGỮ: REAL-LIFE STEAM PROJECT: DISTANCE ACROSS THE BAY -->
+      <div class="rounded-3xl overflow-hidden bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-xl mb-12 reveal">
+        <!-- Banner đầu Poster -->
+        <div class="px-6 sm:px-8 py-5 bg-gradient-to-r from-[#0F172A] via-[#0284C7] to-[#0D9488] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-sky-200">Bilingual Academic Poster • Nhóm 2 – Lớp 10A7</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">
+              REAL-LIFE STEAM PROJECT: DISTANCE ACROSS THE BAY
+            </h3>
+          </div>
+          <button id="load-bay-btn" type="button" class="self-start sm:self-center px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-xs font-semibold transition-all">
+            Mở trên GeoGebra Canvas ↑
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Bản đồ vịnh biển SVG cách điệu (5 cột) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-sky-200/80 dark:border-slate-700 bg-gradient-to-b from-sky-100/80 via-cyan-50/60 to-teal-50/70 dark:from-slate-950 dark:via-sky-950/50 dark:to-teal-950/40 p-4">
+              <svg viewBox="0 0 380 310" class="w-full h-auto select-none" role="img" aria-label="Bản đồ vịnh biển Phan Thiết: Cảng O, Rạn san hô A, Làng chài B">
+                <!-- Đường bờ biển cát vàng cách điệu -->
+                <path d="M 0 185 Q 52 170 72 220 Q 95 275 180 286 Q 275 294 340 250 L 380 240 L 380 310 L 0 310 Z" fill="#FDE68A" fill-opacity="0.55" class="dark:fill-amber-900/35" />
+                <path d="M 0 198 Q 48 188 66 232 Q 86 280 178 292 Q 270 300 342 260 L 380 252 L 380 310 L 0 310 Z" fill="#F59E0B" fill-opacity="0.22" />
+
+                <!-- Đảo/Rạn san hô quanh điểm A -->
+                <ellipse cx="164" cy="70" rx="34" ry="16" fill="#0D9488" fill-opacity="0.2" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="3 3" />
+
+                <!-- Sóng biển nhẹ -->
+                <path d="M 34 80 Q 48 73 62 80 T 90 80" fill="none" stroke="#0284C7" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M 255 68 Q 270 61 285 68 T 315 68" fill="none" stroke="#0284C7" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M 195 162 Q 210 155 225 162 T 255 162" fill="none" stroke="#0284C7" stroke-opacity="0.3" stroke-width="1.8" stroke-linecap="round" />
+
+                <!-- Tam giác OAB trên vịnh -->
+                <polygon points="78,228 164,70 326,228" fill="#0284C7" fill-opacity="0.12" />
+                <!-- Tuyến OA = 3.2 km -->
+                <line x1="78" y1="228" x2="164" y2="70" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+                <!-- Tuyến OB = 4.5 km -->
+                <line x1="78" y1="228" x2="326" y2="228" stroke="#0D9488" stroke-width="3" stroke-linecap="round" />
+                <!-- Khoảng cách trực tiếp AB ≈ 4.80 km -->
+                <line x1="164" y1="70" x2="326" y2="228" stroke="#F97316" stroke-width="3.2" stroke-dasharray="7 5" stroke-linecap="round" />
+
+                <!-- Cung góc AOB = 75° -->
+                <path d="M 118 228 A 40 40 0 0 0 98 193" fill="rgba(249,115,22,0.18)" stroke="#F97316" stroke-width="2.2" />
+                <text x="116" y="210" class="fill-[#F97316] text-[13px] font-mono font-extrabold">75°</text>
+
+                <!-- Biểu tượng & Đỉnh O, A, B -->
+                <circle cx="78" cy="228" r="6.5" fill="#0F172A" stroke="#ffffff" stroke-width="2" />
+                <circle cx="164" cy="70" r="6.5" fill="#0284C7" stroke="#ffffff" stroke-width="2" />
+                <circle cx="326" cy="228" r="6.5" fill="#0D9488" stroke="#ffffff" stroke-width="2" />
+
+                <!-- Nhãn địa điểm -->
+                <text x="20" y="254" class="fill-slate-900 dark:fill-white text-[12px] font-bold">O • Harbor (Cảng cá)</text>
+                <text x="108" y="42" class="fill-slate-900 dark:fill-white text-[12px] font-bold">A • Coral Reef (Rạn san hô)</text>
+                <text x="228" y="254" class="fill-slate-900 dark:fill-white text-[12px] font-bold">B • Fishing Village</text>
+                <text x="242" y="269" class="fill-slate-500 dark:fill-slate-400 text-[10.5px]">(Làng chài Hòn Rơm)</text>
+
+                <!-- Nhãn khoảng cách -->
+                <rect x="64" y="130" width="54" height="20" rx="6" class="fill-white/90 dark:fill-slate-900/90" />
+                <text x="91" y="144" text-anchor="middle" class="fill-[#0284C7] dark:fill-sky-300 text-[11px] font-mono font-bold">3.2 km</text>
+
+                <rect x="176" y="234" width="56" height="20" rx="6" class="fill-white/90 dark:fill-slate-900/90" />
+                <text x="204" y="248" text-anchor="middle" class="fill-[#0D9488] dark:fill-teal-300 text-[11px] font-mono font-bold">4.5 km</text>
+
+                <rect x="234" y="124" width="84" height="22" rx="7" fill="#F97316" />
+                <text x="276" y="139" text-anchor="middle" class="fill-white text-[11px] font-mono font-bold">AB ≈ 4.80 km</text>
               </svg>
+              <p class="mt-2 text-center text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                Mô hình hóa vịnh biển Phan Thiết (Mũi Né – Hòn Rơm)
+              </p>
+            </div>
+          </div>
+
+          <!-- Đề bài & Lời giải 5 bước song ngữ (7 cột) -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Problem Statement -->
+            <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/35 border border-sky-200/80 dark:border-sky-800/60 space-y-2">
+              <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#0284C7] dark:text-sky-400">Problem Statement (Đề bài thực tiễn)</div>
+              <p class="text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
+                A tour boat starts from a harbor at point <strong>O</strong>. It travels <strong>3.2 km</strong> to a coral reef at point <strong>A</strong>, and then travels <strong>4.5 km</strong> from O in another direction to reach a fishing village at point <strong>B</strong>. The angle between the two paths is <strong>∠AOB = 75°</strong>. How far is it directly from the coral reef (A) to the fishing village (B)?
+              </p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 italic border-t border-sky-200/60 dark:border-sky-800/50 pt-2">
+                Tóm tắt: Tàu du lịch từ cảng O đi 3.2 km đến rạn san hô A, hướng khác đi 4.5 km đến làng chài B với góc giữa hai tuyến đường là ∠AOB = 75°. Tính khoảng cách trực tiếp AB.
+              </p>
+            </div>
+
+            <!-- 5 Bước lời giải chuẩn xác -->
+            <div class="space-y-2.5">
+              <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#0D9488] dark:text-teal-400">Step-by-Step Solution (Lời giải 5 bước)</div>
+              <ol class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                <li class="flex gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                  <span class="w-6 h-6 rounded-lg bg-[#0284C7] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                  <span>We model the situation as triangle <strong>OAB</strong> with <span class="font-mono font-semibold">OA = 3.2 km</span>, <span class="font-mono font-semibold">OB = 4.5 km</span>, and <span class="font-mono font-semibold">∠O = 75°</span>.</span>
+                </li>
+                <li class="flex gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                  <span class="w-6 h-6 rounded-lg bg-[#0284C7] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                  <span>Applying the Law of Cosines: <span class="font-mono font-bold text-[#0284C7] dark:text-sky-300">AB² = OA² + OB² − 2 · OA · OB · cos 75°</span></span>
+                </li>
+                <li class="flex gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                  <span class="w-6 h-6 rounded-lg bg-[#0284C7] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                  <div class="font-mono text-xs sm:text-[13px] space-y-0.5">
+                    <div>AB² = 3.2² + 4.5² − 2 · 3.2 · 4.5 · 0.2588</div>
+                    <div>AB² = 10.24 + 20.25 − 7.4534 = <strong class="text-[#F97316]">23.0366</strong></div>
+                  </div>
+                </li>
+                <li class="flex gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                  <span class="w-6 h-6 rounded-lg bg-[#0D9488] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                  <span>Taking the square root: <span class="font-mono font-bold text-[#0D9488] dark:text-teal-300">AB = √23.0366 ≈ 4.80 km</span>.</span>
+                </li>
+                <li class="flex gap-3 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">5</span>
+                  <span><strong>Conclusion:</strong> The direct distance between the coral reef and the fishing village is approximately <strong>4.80 km</strong>.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NHẬT KÝ ỨNG DỤNG TRÍ TUỆ NHÂN TẠO (AI PROMPT LOG) -->
+      <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-lg reveal">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-[#F97316] font-bold">Responsible AI Integration</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-white mt-0.5">
+              Nhật ký ứng dụng Trí tuệ nhân tạo (AI Prompt Log)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Minh chứng quy trình học sinh tương tác với AI một cách chủ động, có kiểm chứng thực địa và đối chiếu Glossary của giáo viên.
+            </p>
+          </div>
+          <!-- 3 Tab bước AI Log -->
+          <div class="flex flex-wrap gap-2" id="ai-log-tabs">
+            <button type="button" data-ai-step="1" class="ai-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0F172A] dark:bg-[#0284C7] text-white shadow-sm transition-all">
+              Bước 1: Bối cảnh
             </button>
-          </form>
+            <button type="button" data-ai-step="2" class="ai-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+              Bước 2: Ngữ pháp &amp; Thuật ngữ
+            </button>
+            <button type="button" data-ai-step="3" class="ai-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+              Bước 3: Đối chiếu kết quả
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Bước 1 -->
+        <div id="ai-panel-1" class="ai-panel space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Khung hội thoại -->
+            <div class="lg:col-span-7 space-y-4">
+              <!-- Tin nhắn học sinh -->
+              <div class="flex justify-end">
+                <div class="max-w-[90%] rounded-2xl rounded-tr-sm px-4 py-3 bg-[#0284C7] text-white text-sm shadow-sm">
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200 mb-1">Prompt của nhóm học sinh</div>
+                  "Gợi ý cho tôi một tình huống thực tế vùng biển Phan Thiết có thể dùng định lý cosin để tính khoảng cách."
+                </div>
+              </div>
+              <!-- Phản hồi AI -->
+              <div class="flex justify-start">
+                <div class="max-w-[95%] rounded-2xl rounded-tl-sm px-4 py-3.5 bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-200 space-y-2">
+                  <div class="flex items-center gap-2 text-[11px] font-mono font-bold text-[#0D9488] dark:text-teal-400">
+                    <span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>
+                    Phản hồi gợi ý từ AI Assistant
+                  </div>
+                  <p class="leading-relaxed">
+                    <strong>Tình huống thực tế: Đo khoảng cách trên vịnh Phan Thiết.</strong> Một tàu du lịch xuất phát từ cảng cá (điểm O) di chuyển đến rạn san hô (điểm A) và theo hướng khác đến làng chài ven biển (điểm B). Biết khoảng cách OA, OB và góc phương vị ∠AOB, áp dụng Định lý Cosin tính khoảng cách trực tiếp AB.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Khung Tiếp thu & Chỉnh sửa của học sinh -->
+            <div class="lg:col-span-5 p-5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-800/60 flex flex-col justify-between space-y-3">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-teal-500/15 text-[#0D9488] dark:text-teal-300 text-xs font-mono font-bold mb-2">
+                  Tiếp thu &amp; Thực nghiệm của nhóm
+                </span>
+                <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  Nhóm không dùng nguyên mẫu số liệu có sẵn mà <strong>tự mở Google Maps</strong> khu vực biển Mũi Né – Hòn Rơm để đo đạc thực địa, lựa chọn bộ thông số thực tế:
+                </p>
+                <ul class="mt-3 space-y-1.5 font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-100">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#0284C7]"></span>OA = 3.2 km (Cảng O → Rạn san hô A)</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>OB = 4.5 km (Cảng O → Làng chài B)</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#F97316]"></span>∠AOB = 75° (Góc giữa hai tuyến tàu)</li>
+                </ul>
+              </div>
+              <div class="text-xs text-teal-800 dark:text-teal-300 font-medium pt-2 border-t border-teal-200/60 dark:border-teal-800/50">
+                → Học sinh tự thực hiện giải toán và dựng hình kiểm chứng.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Bước 2: So sánh Trước / Sau ngữ pháp & thuật ngữ -->
+        <div id="ai-panel-2" class="ai-panel hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-[#0284C7]/10 border border-[#0284C7]/25 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+            <span class="font-mono font-bold text-[#0284C7] dark:text-sky-400">Prompt:</span>
+            <span class="italic ml-1">"Check grammar for my math solution: 'We use Law of Cosine to find distance AB. Angle between two path is 75 degree'."</span>
+          </div>
+
+          <!-- Bảng so sánh Trước / Sau trực quan -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-900/60 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-mono font-bold uppercase text-rose-600 dark:text-rose-400">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                Bản nháp ban đầu (Before)
+              </div>
+              <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                "We use <span class="px-1.5 py-0.5 rounded bg-rose-200/80 dark:bg-rose-900/70 line-through text-rose-800 dark:text-rose-200">Law of Cosine</span> to <span class="px-1.5 py-0.5 rounded bg-rose-200/80 dark:bg-rose-900/70 line-through text-rose-800 dark:text-rose-200">find distance AB</span>. <span class="px-1.5 py-0.5 rounded bg-rose-200/80 dark:bg-rose-900/70 line-through text-rose-800 dark:text-rose-200">Angle between</span> <span class="px-1.5 py-0.5 rounded bg-rose-200/80 dark:bg-rose-900/70 line-through text-rose-800 dark:text-rose-200">two path</span> is <span class="px-1.5 py-0.5 rounded bg-rose-200/80 dark:bg-rose-900/70 line-through text-rose-800 dark:text-rose-200">75 degree</span>."
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900/60 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-mono font-bold uppercase text-emerald-700 dark:text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                Bản hiệu đính chuẩn CLIL (After)
+              </div>
+              <p class="text-sm text-slate-800 dark:text-slate-100 leading-relaxed font-medium">
+                "We use <span class="px-1.5 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200 font-bold">the Law of Cosines</span> to <span class="px-1.5 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200 font-bold">find the distance AB</span>. <span class="px-1.5 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200 font-bold">The angle between</span> <span class="px-1.5 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200 font-bold">the two paths</span> is <span class="px-1.5 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200 font-bold">75 degrees</span>."
+              </p>
+            </div>
+          </div>
+
+          <!-- Chi tiết 5 điểm hiệu đính -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <div class="font-mono text-rose-500 line-through">Law of Cosine</div>
+              <div class="font-mono font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">→ the Law of Cosines</div>
+              <div class="text-slate-500 dark:text-slate-400 mt-1">Thêm mạo từ "the" và dạng số nhiều "Cosines".</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <div class="font-mono text-rose-500 line-through">find distance AB</div>
+              <div class="font-mono font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">→ find the distance AB</div>
+              <div class="text-slate-500 dark:text-slate-400 mt-1">Bổ sung mạo từ xác định "the".</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <div class="font-mono text-rose-500 line-through">two path</div>
+              <div class="font-mono font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">→ the two paths</div>
+              <div class="text-slate-500 dark:text-slate-400 mt-1">Danh từ số nhiều sau số đếm "two".</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <div class="font-mono text-rose-500 line-through">75 degree</div>
+              <div class="font-mono font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">→ 75 degrees</div>
+              <div class="text-slate-500 dark:text-slate-400 mt-1">Đơn vị độ số nhiều; đối chiếu đúng Glossary của GV.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Bước 3: Đối chiếu kết quả tính toán -->
+        <div id="ai-panel-3" class="ai-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex justify-end">
+                <div class="max-w-[90%] rounded-2xl rounded-tr-sm px-4 py-3 bg-[#0284C7] text-white text-sm shadow-sm">
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200 mb-1">Prompt kiểm chứng phép tính</div>
+                  <span class="font-mono text-xs sm:text-sm">"Verify my calculation: 3.2^2 + 4.5^2 - 2 * 3.2 * 4.5 * cos(75°)."</span>
+                </div>
+              </div>
+              <div class="flex justify-start">
+                <div class="max-w-[95%] rounded-2xl rounded-tl-sm px-4 py-3.5 bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 space-y-1.5">
+                  <div class="text-[11px] font-bold text-[#0D9488] dark:text-teal-400">AI Verification Output:</div>
+                  <div>• 3.2² = 10.24 &nbsp;|&nbsp; 4.5² = 20.25</div>
+                  <div>• cos(75°) ≈ 0.258819</div>
+                  <div>• 2 × 3.2 × 4.5 × cos(75°) ≈ 7.4534</div>
+                  <div>• 10.24 + 20.25 − 7.4534 = <strong class="text-[#0284C7] dark:text-sky-300">23.0366 ≈ 23.04</strong></div>
+                  <div>• √23.0366 ≈ <strong class="text-[#F97316]">4.80 km</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/60 flex flex-col justify-center space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h4 class="font-bold text-slate-900 dark:text-white">Trùng khớp 100% với máy tính cầm tay</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                AI xác nhận kết quả trung gian <strong class="font-mono">23.0366</strong> và căn bậc hai <strong class="font-mono">≈ 4.80 km</strong> hoàn toàn khớp với phép bấm máy tính cầm tay và bản vẽ mô phỏng GeoGebra của nhóm.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. PHẦN 3 — HỆ THỐNG CÔNG THỨC & TỪ ĐIỂN THUẬT NGỮ CLIL               -->
+    <!-- ===================================================================== -->
+    <section id="cong-thuc-clil" class="py-16 md:py-24 scroll-mt-20">
+      <div class="mb-10 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#0284C7] dark:text-sky-400 font-bold">
+          <span class="px-2 py-0.5 rounded-md bg-sky-500/15">Kiến thức trọng tâm &amp; CLIL</span>
+          <span>Hệ thống công thức &amp; Luyện phát âm chuẩn tiếng Anh</span>
+        </div>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white">
+          Hệ thống Công thức &amp; Từ điển Thuật ngữ CLIL
+        </h2>
+      </div>
+
+      <!-- Bảng 4 nhóm công thức hệ thức lượng -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12 reveal">
+        <!-- 1. Law of Cosines -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-base sm:text-lg text-[#0F172A] dark:text-white">Định lý Cosin <span class="text-[#0284C7] dark:text-sky-400 font-semibold">(Law of Cosines)</span></h3>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-[#0284C7] dark:text-sky-300 text-xs font-mono font-bold">Tính cạnh</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 font-mono text-sm sm:text-base font-bold text-slate-900 dark:text-white space-y-2">
+            <div>a² = b² + c² − 2bc · cos A</div>
+            <div>b² = a² + c² − 2ac · cos B</div>
+            <div>c² = a² + b² − 2ab · cos C</div>
+          </div>
+        </div>
+
+        <!-- 2. Hệ quả tính góc -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-base sm:text-lg text-[#0F172A] dark:text-white">Hệ quả tính góc <span class="text-[#0D9488] dark:text-teal-400 font-semibold">(Corollary)</span></h3>
+            <span class="px-2.5 py-1 rounded-lg bg-teal-500/10 text-[#0D9488] dark:text-teal-300 text-xs font-mono font-bold">Tính góc</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 font-semibold text-sm sm:text-base text-slate-900 dark:text-white space-y-2.5">
+            <div class="math-formula">cos A = <span class="frac"><span class="num">b² + c² − a²</span><span class="den">2bc</span></span></div>
+            <div class="math-formula">cos B = <span class="frac"><span class="num">a² + c² − b²</span><span class="den">2ac</span></span></div>
+            <div class="math-formula">cos C = <span class="frac"><span class="num">a² + b² − c²</span><span class="den">2ab</span></span></div>
+          </div>
+        </div>
+
+        <!-- 3. Law of Sines -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-base sm:text-lg text-[#0F172A] dark:text-white">Định lý Sin <span class="text-[#F97316] font-semibold">(Law of Sines)</span></h3>
+            <span class="px-2.5 py-1 rounded-lg bg-orange-500/10 text-[#F97316] text-xs font-mono font-bold">Ngoại tiếp R</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 text-center font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+            <span class="math-formula justify-center">
+              <span class="frac"><span class="num">a</span><span class="den">sin A</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">b</span><span class="den">sin B</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">c</span><span class="den">sin C</span></span>
+              <span>= 2R</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Với R là bán kính đường tròn ngoại tiếp tam giác ABC (circumradius).</p>
+        </div>
+
+        <!-- 4. Area Formulas -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-base sm:text-lg text-[#0F172A] dark:text-white">Công thức Diện tích <span class="text-indigo-600 dark:text-indigo-400 font-semibold">(Area Formulas)</span></h3>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-bold">Diện tích S</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 font-semibold text-sm text-slate-900 dark:text-white grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="math-formula">S = <span class="frac"><span class="num">1</span><span class="den">2</span></span> bc · sin A</div>
+            <div class="math-formula">S = <span class="frac"><span class="num">abc</span><span class="den">4R</span></span></div>
+            <div class="math-formula">S = p · r &nbsp;<span class="text-xs font-normal text-slate-500">(p = (a+b+c)/2)</span></div>
+            <div class="math-formula">S = √<span class="border-t border-current px-0.5">p(p−a)(p−b)(p−c)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BỘ THẺ TỪ ĐIỂN THUẬT NGỮ CLIL CÓ PHÁT ÂM (WEB SPEECH API) -->
+      <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-lg reveal">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0D9488] dark:text-teal-400">
+              <span>CLIL MATH GLOSSARY • WEB SPEECH API</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-white mt-0.5">
+              Từ điển Thuật ngữ Toán Tiếng Anh (Bấm loa để nghe phát âm)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Hỗ trợ luyện phát âm chuẩn giọng Anh – Mỹ, đặc biệt khắc phục lỗi phát âm từ <strong class="text-[#F97316]">cosine (/ˈkəʊ.saɪn/)</strong> được ghi nhận trong tiết dạy minh họa.
+            </p>
+          </div>
+          <!-- Chọn giọng đọc Anh / Mỹ -->
+          <div class="flex items-center gap-1.5 self-start sm:self-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <button type="button" data-accent="en-US" class="accent-btn active px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#0284C7] text-white transition-all">US English</button>
+            <button type="button" data-accent="en-GB" class="accent-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all">UK English</button>
+          </div>
+        </div>
+
+        <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- JS tự động render 8 thẻ thuật ngữ CLIL có nút phát âm -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. PHẦN 4 — MINH CHỨNG 3: ĐÁNH GIÁ, RUBRIC NHÓM & QUICK QUIZ          -->
+    <!-- ===================================================================== -->
+    <section id="danh-gia" class="py-16 md:py-24 scroll-mt-20">
+      <div class="mb-10 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#F97316] font-bold">
+          <span class="px-2 py-0.5 rounded-md bg-orange-500/15">Minh chứng 3</span>
+          <span>Đánh giá tương tác số Quizizz/Kahoot &amp; Rubric sản phẩm nhóm</span>
+        </div>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white">
+          Kết quả Đánh giá, Rubric Nhóm &amp; Quick Quiz CLIL
+        </h2>
+      </div>
+
+      <!-- Dashboard Tổng hợp Kết quả Tiết dạy Minh họa (Lớp 10A7) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10 reveal">
+        <!-- Card 1: Chuyên cần -->
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">CLASS ATTENDANCE</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold">Đầy đủ</span>
+          </div>
+          <div class="text-3xl font-extrabold font-mono text-[#0F172A] dark:text-white">100%</div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full w-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400"></div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">45/45 học sinh lớp 10A7 tham gia tích cực và hoàn thành khảo sát đúng giờ.</p>
+        </div>
+
+        <!-- Card 2: Công thức Law of Cosines -->
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">FORMULA MASTERY</span>
+            <span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-[#0284C7] dark:text-sky-300 text-[11px] font-bold">Xuất sắc</span>
+          </div>
+          <div class="text-3xl font-extrabold font-mono text-[#0284C7] dark:text-sky-400">95.2%</div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-cyan-400" style="width: 95.2%;"></div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">Tỷ lệ trả lời đúng câu hỏi nhận diện công thức <strong>Law of Cosines</strong> trên Quizizz/Kahoot.</p>
+        </div>
+
+        <!-- Card 3: Thuật ngữ CLIL -->
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">CLIL VOCABULARY</span>
+            <span class="px-2 py-0.5 rounded-full bg-teal-500/15 text-[#0D9488] dark:text-teal-300 text-[11px] font-bold">Tốt</span>
+          </div>
+          <div class="text-3xl font-extrabold font-mono text-[#0D9488] dark:text-teal-400">88.1%</div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-[#0D9488] to-emerald-400" style="width: 88.1%;"></div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">Trả lời đúng thuật ngữ: <em>opposite side, adjacent side, included angle</em>.</p>
+        </div>
+
+        <!-- Card 4: Sản phẩm nhóm -->
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">GROUP RUBRIC</span>
+            <span class="px-2 py-0.5 rounded-full bg-orange-500/15 text-[#F97316] text-[11px] font-bold">6/6 Nhóm</span>
+          </div>
+          <div class="text-3xl font-extrabold font-mono text-[#F97316]">100%</div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full w-full rounded-full bg-gradient-to-r from-[#F97316] to-amber-400"></div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">6/6 nhóm dựng đúng GeoGebra (AB ≈ 108.17 m); 5/6 nhóm trình bày trôi chảy tiếng Anh.</p>
+        </div>
+      </div>
+
+      <!-- Bảng Rubric Đánh giá Sản phẩm Nhóm (Group 1 - Group 6) -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-lg overflow-hidden mb-12 reveal">
+        <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-white">
+              Bảng Rubric Đánh giá Sản phẩm Nhóm (Group Evaluation Scoreboard)
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Tiêu chí đánh giá: Mô hình hóa GeoGebra • Công thức Định lý Cosin • Độ chính xác (Target: AB ≈ 108.17 m)
+            </p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1 rounded-xl bg-sky-500/10 text-[#0284C7] dark:text-sky-300 font-mono text-xs font-bold">
+            Group 2 Highlighted ★
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/70 text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-700">
+                <th class="py-3.5 px-5">Group</th>
+                <th class="py-3.5 px-5">GeoGebra Modeling</th>
+                <th class="py-3.5 px-5">Mathematical Formula</th>
+                <th class="py-3.5 px-5">Calculation Accuracy</th>
+                <th class="py-3.5 px-5">Overall Evaluation</th>
+                <th class="py-3.5 px-5 text-right">Total Score</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900 dark:text-white">Group 1</td>
+                <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Complete / 100% Excellent</td>
+                <td class="py-3.5 px-5"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">Correct</span></td>
+                <td class="py-3.5 px-5 font-mono text-xs text-slate-700 dark:text-slate-200">108.17 m (Exact)</td>
+                <td class="py-3.5 px-5 text-slate-700 dark:text-slate-300">Exemplary</td>
+                <td class="py-3.5 px-5 text-right font-mono font-bold text-slate-900 dark:text-white">10 / 10</td>
+              </tr>
+
+              <!-- Dòng Group 2 nổi bật -->
+              <tr class="bg-sky-50/90 dark:bg-sky-950/45 border-l-4 border-l-[#F97316]">
+                <td class="py-4 px-5 font-extrabold text-[#0284C7] dark:text-sky-300 flex items-center gap-2">
+                  <span>Group 2</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#F97316] text-white text-[10px] font-mono uppercase">Nhóm thực hiện</span>
+                </td>
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">Complete / 100% Accurate</td>
+                <td class="py-4 px-5"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Correct</span></td>
+                <td class="py-4 px-5 font-mono text-xs font-bold text-[#0284C7] dark:text-sky-300">108.17 m (100% Accurate)</td>
+                <td class="py-4 px-5 font-bold text-teal-700 dark:text-teal-300">Excellent</td>
+                <td class="py-4 px-5 text-right font-mono font-extrabold text-[#F97316] text-base">10 / 10</td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900 dark:text-white">Group 3</td>
+                <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Complete / 100% Fully Scaled</td>
+                <td class="py-3.5 px-5"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">Correct</span></td>
+                <td class="py-3.5 px-5 font-mono text-xs text-slate-700 dark:text-slate-200">108.17 m (100% Accurate)</td>
+                <td class="py-3.5 px-5 text-slate-700 dark:text-slate-300">Outstanding</td>
+                <td class="py-3.5 px-5 text-right font-mono font-bold text-slate-900 dark:text-white">9.5 / 10</td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900 dark:text-white">Group 4</td>
+                <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Complete / 100%</td>
+                <td class="py-3.5 px-5"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">Correct</span></td>
+                <td class="py-3.5 px-5 font-mono text-xs text-slate-700 dark:text-slate-200">108.17 m (100% Accurate)</td>
+                <td class="py-3.5 px-5 text-slate-700 dark:text-slate-300">Proficient</td>
+                <td class="py-3.5 px-5 text-right font-mono font-bold text-slate-900 dark:text-white">10 / 10</td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900 dark:text-white">Group 5</td>
+                <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Complete / 100%</td>
+                <td class="py-3.5 px-5"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">Correct</span></td>
+                <td class="py-3.5 px-5 font-mono text-xs text-slate-700 dark:text-slate-200">108.17 m (100% Accurate)</td>
+                <td class="py-3.5 px-5 text-slate-700 dark:text-slate-300">Outstanding</td>
+                <td class="py-3.5 px-5 text-right font-mono font-bold text-slate-900 dark:text-white">9.5 / 10</td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900 dark:text-white">Group 6</td>
+                <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Complete / 100%</td>
+                <td class="py-3.5 px-5"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">Correct</span></td>
+                <td class="py-3.5 px-5 font-mono text-xs text-slate-700 dark:text-slate-200">108.17 m (100% Accurate)</td>
+                <td class="py-3.5 px-5 text-slate-700 dark:text-slate-300">Excellent</td>
+                <td class="py-3.5 px-5 text-right font-mono font-bold text-slate-900 dark:text-white">10 / 10</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRÒ CHƠI QUICK QUIZ CLIL (MÔ PHỎNG QUIZIZZ / KAHOOT) -->
+      <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-lg reveal">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0284C7] dark:text-sky-400">Activity 5 • Interactive Quick Quiz</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-white mt-0.5">
+              Quick Quiz CLIL (Mô phỏng Quizizz / Kahoot)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Kiểm tra nhanh 5 câu hỏi song ngữ về Định lý Cosin, thuật ngữ tiếng Anh và 2 bài toán thực tế vùng biển Phan Thiết.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="quiz-score-badge" class="px-4 py-2 rounded-xl bg-sky-500/10 border border-sky-500/20 text-[#0284C7] dark:text-sky-300 font-mono text-sm font-bold">
+              Điểm: 0 / 5
+            </div>
+            <button id="quiz-reset-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#0F172A] hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white transition-all active:scale-95">
+              Làm lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh tiến độ Quiz -->
+        <div class="mb-6">
+          <div class="flex justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-1.5">
+            <span id="quiz-progress-text">Đã trả lời: 0 / 5 câu</span>
+            <span id="quiz-percent-text">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0D9488] to-[#F97316] transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <!-- Danh sách 5 câu hỏi -->
+        <div id="quiz-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- JS tự động render -->
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- 6. FOOTER & NÚT CUỘN LÊN ĐẦU TRANG                                    -->
-  <!-- ===================================================================== -->
-  <footer class="mt-12 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/50 dark:bg-slate-950/40 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
-      <p>© <span id="current-year">2026</span> <strong class="text-slate-800 dark:text-slate-200">Minh Khôi</strong>. Thiết kế tối ưu cho GitHub Pages.</p>
-      <p class="font-mono text-xs">Made with ❤️ &amp; Clean Code</p>
+  <!-- ======================================================================= -->
+  <!-- 6. FOOTER — THÔNG TIN ĐƠN VỊ, GIÁO VIÊN HƯỚNG DẪN & LIÊN HỆ             -->
+  <!-- ======================================================================= -->
+  <footer id="lien-he" class="mt-16 border-t border-slate-200/90 dark:border-slate-800 bg-white/85 dark:bg-slate-950/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-200/80 dark:border-slate-800">
+
+        <!-- Cột 1: Thông tin Dự án -->
+        <div class="md:col-span-4 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0D9488] flex items-center justify-center text-white shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <polygon points="12 3 3 19 21 19 12 3"></polygon>
+              </svg>
+            </div>
+            <div>
+              <div class="font-extrabold text-sm sm:text-base text-[#0F172A] dark:text-white">Các Hệ Thức Lượng Trong Tam Giác</div>
+              <div class="text-[11px] font-mono text-[#0D9488] dark:text-teal-400">Định hướng CLIL &amp; STEAM</div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Hồ sơ sản phẩm học sinh minh chứng ứng dụng AI, CNTT (GeoGebra) và giáo dục STEAM trong dạy học môn Toán bằng tiếng Anh tại trường THPT.
+          </p>
+        </div>
+
+        <!-- Cột 2: Đơn vị thực hiện & Giáo viên hướng dẫn -->
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="text-xs font-mono uppercase tracking-wider font-bold text-[#0284C7] dark:text-sky-400">Đơn vị thực hiện</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F97316] mt-2 shrink-0"></span>
+              <span><strong>Nhóm thực hiện:</strong> Nhóm 2 – Lớp 10A7</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0284C7] mt-2 shrink-0"></span>
+              <span><strong>Trường:</strong> THPT Phan Chu Trinh – Phan Thiết</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0D9488] mt-2 shrink-0"></span>
+              <span><strong>Đơn vị quản lý:</strong> Sở GD&amp;ĐT Lâm Đồng</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0"></span>
+              <span><strong>Tổ chuyên môn:</strong> Toán &nbsp;|&nbsp; <strong>GVHD:</strong> Võ Minh Tuấn</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cột 3: Liên hệ & Mã nguồn GitHub -->
+        <!-- ================================================================= -->
+        <!-- HƯỚNG DẪN CHỈNH SỬA THÔNG TIN LIÊN HỆ & GITHUB CỦA NHÓM TẠI ĐÂY  -->
+        <!-- 1. Thay đổi địa chỉ Email nhóm ở thẻ <a> bên dưới                 -->
+        <!-- 2. Thay đổi đường dẫn Repository GitHub của nhóm bạn              -->
+        <!-- ================================================================= -->
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="text-xs font-mono uppercase tracking-wider font-bold text-[#0284C7] dark:text-sky-400">Liên hệ &amp; Mã nguồn</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-[#0284C7] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <!-- CHỈNH SỬA EMAIL NHÓM 2 TẠI ĐÂY -->
+              <a href="mailto:nhom2.10a7.pct@example.com" class="hover:text-[#0284C7] dark:hover:text-sky-400 transition-colors font-medium">
+                nhom2.10a7.pct@example.com
+              </a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-[#0D9488] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <!-- CHỈNH SỬA LINK GITHUB REPOSITORY CỦA NHÓM TẠI ĐÂY -->
+              <a href="https://github.com/nhom2-10a7/law-of-cosines-steam" target="_blank" rel="noopener noreferrer" class="hover:text-[#0284C7] dark:hover:text-sky-400 transition-colors font-medium">
+                github.com/nhom2-10a7/law-of-cosines-steam
+              </a>
+            </li>
+            <li class="pt-1">
+              <a href="#trang-chu" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#F97316] hover:underline">
+                ↑ Quay lại đầu trang
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <p>© <span id="footer-year">2026</span> Hồ sơ Sản phẩm Học sinh CLIL &amp; STEAM • Nhóm 2 – Lớp 10A7.</p>
+        <p class="font-mono">Triển khai tĩnh trên GitHub Pages</p>
+      </div>
     </div>
   </footer>
 
-  <!-- Nút Back-to-Top -->
-  <button id="back-to-top" type="button" aria-label="Cuộn lên đầu trang"
-    class="fixed bottom-6 right-6 z-40 p-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-xl shadow-indigo-600/30 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 active:scale-95">
-    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-    </svg>
-  </button>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL XEM CHI TIẾT DỰ ÁN                                              -->
-  <!-- ===================================================================== -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div id="modal-panel" class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-200">
-      <!-- Ảnh bìa SVG của dự án -->
-      <div id="modal-cover" class="h-48 sm:h-56 w-full relative flex items-center justify-center overflow-hidden"></div>
-
-      <!-- Nút đóng Modal -->
-      <button id="modal-close" type="button" aria-label="Đóng cửa sổ"
-        class="absolute top-4 right-4 p-2 rounded-xl bg-slate-900/60 hover:bg-slate-900/90 text-white backdrop-blur-md transition-colors">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-
-      <!-- Nội dung chi tiết -->
-      <div class="p-6 sm:p-8 space-y-5">
-        <div>
-          <span id="modal-category" class="font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold"></span>
-          <h3 id="modal-title" class="mt-1 text-2xl font-bold text-slate-900 dark:text-white"></h3>
-        </div>
-
-        <p id="modal-desc" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base"></p>
-
-        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
-
-        <div class="pt-3 flex flex-wrap gap-3 border-t border-slate-200 dark:border-slate-800">
-          <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
-            Xem bản Demo
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
-          <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-            Mã nguồn GitHub
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- THÔNG BÁO TOAST (KHÔNG DÙNG ALERT)                                    -->
-  <!-- ===================================================================== -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-2xl flex items-center gap-2.5 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
-    <span id="toast-icon" class="text-emerald-400 dark:text-emerald-600">✓</span>
-    <span id="toast-message">Thông báo</span>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT TƯƠNG TÁC                                                  -->
-  <!-- ===================================================================== -->
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT TƯƠNG TÁC TOÀN DIỆN                                          -->
+  <!-- ======================================================================= -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Cập nhật năm hiện tại ở Footer
-      document.getElementById('current-year').textContent = new Date().getFullYear();
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-      // ---------------------------------------------------------------------
-      // 1. DỮ LIỆU DỰ ÁN MẪU (CHỈNH SỬA DANH SÁCH DỰ ÁN CỦA BẠN TẠI ĐÂY)
-      // ---------------------------------------------------------------------
-      const projectsData = [
-        {
-          id: 1,
-          title: 'TaskFlow Pro',
-          category: 'webapp',
-          categoryLabel: 'Web App',
-          shortDesc: 'Ứng dụng quản lý công việc theo bảng Kanban với chế độ kéo-thả mượt mà và đồng bộ thời gian thực.',
-          fullDesc: 'TaskFlow Pro giúp các nhóm nhỏ tổ chức tiến độ dự án trực quan. Hỗ trợ phân loại nhãn màu, lọc nhanh công việc theo mức độ ưu tiên, lưu trữ cục bộ và giao diện tối ưu cho cả màn hình điện thoại.',
-          tags: ['React', 'Tailwind CSS', 'LocalStorage'],
-          gradient: 'from-indigo-600 via-blue-600 to-cyan-500',
-          iconSvg: `<svg class="w-16 h-16 text-white/90 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" /></svg>`,
-          demoUrl: 'https://github.com',
-          githubUrl: 'https://github.com'
-        },
-        {
-          id: 2,
-          title: 'Aurora Design System',
-          category: 'ui',
-          categoryLabel: 'Giao diện UI',
-          shortDesc: 'Bộ thư viện component giao diện hiện đại theo phong cách Glassmorphism hỗ trợ Dark/Light mode.',
-          fullDesc: 'Hệ thống thiết kế chuẩn hóa gồm hơn 40 thành phần giao diện (Button, Modal, Card, Navbar, Form) với tiêu chuẩn tương phản WCAG AA, giúp tăng tốc độ dựng trang web lên gấp 3 lần.',
-          tags: ['Tailwind CSS', 'Figma', 'Accessibility'],
-          gradient: 'from-fuchsia-600 via-purple-600 to-indigo-600',
-          iconSvg: `<svg class="w-16 h-16 text-white/90 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>`,
-          demoUrl: 'https://github.com',
-          githubUrl: 'https://github.com'
-        },
-        {
-          id: 3,
-          title: 'QuickSnap Image Tool',
-          category: 'tool',
-          categoryLabel: 'Công cụ',
-          shortDesc: 'Công cụ nén ảnh và chuyển đổi định dạng WebP trực tiếp trên trình duyệt, không cần tải lên máy chủ.',
-          fullDesc: 'Xử lý hoàn toàn phía client bằng Canvas API giúp bảo mật tuyệt đối hình ảnh của người dùng. Hỗ trợ kéo thả hàng loạt, tùy chỉnh chất lượng nén và xem trước dung lượng tiết kiệm được.',
-          tags: ['JavaScript', 'Canvas API', 'PWA'],
-          gradient: 'from-emerald-500 via-teal-500 to-cyan-600',
-          iconSvg: `<svg class="w-16 h-16 text-white/90 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`,
-          demoUrl: 'https://github.com',
-          githubUrl: 'https://github.com'
-        },
-        {
-          id: 4,
-          title: 'FinTrack Dashboard',
-          category: 'webapp',
-          categoryLabel: 'Web App',
-          shortDesc: 'Bảng điều khiển theo dõi thu chi cá nhân với biểu đồ trực quan và cảnh báo hạn mức thông minh.',
-          fullDesc: 'Ứng dụng giúp quản lý dòng tiền hàng tháng rõ ràng. Tích hợp biểu đồ phân bổ danh mục chi tiêu, xuất báo cáo CSV và giao diện tối dịu mắt cho người dùng thường xuyên làm việc ban đêm.',
-          tags: ['TypeScript', 'Chart.js', 'REST API'],
-          gradient: 'from-amber-500 via-orange-500 to-rose-500',
-          iconSvg: `<svg class="w-16 h-16 text-white/90 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></svg>`,
-          demoUrl: 'https://github.com',
-          githubUrl: 'https://github.com'
-        },
-        {
-          id: 5,
-          title: 'DevNote Markdown',
-          category: 'tool',
-          categoryLabel: 'Công cụ',
-          shortDesc: 'Trình soạn thảo ghi chú Markdown chia đôi màn hình, hỗ trợ tô sáng cú pháp code tức thì.',
-          fullDesc: 'Công cụ nhẹ nhàng dành cho lập trình viên viết tài liệu README.md hoặc ghi chú kỹ thuật. Có sẵn các phím tắt tiện lợi, tự động lưu bản nháp và xuất ra file HTML hoặc Markdown chỉ với 1 cú nhấp chuột.',
-          tags: ['Vanilla JS', 'Markdown', 'Clean UI'],
-          gradient: 'from-sky-500 via-indigo-500 to-violet-600',
-          iconSvg: `<svg class="w-16 h-16 text-white/90 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
-          demoUrl: 'https://github.com',
-          githubUrl: 'https://github.com'
-        },
-        {
-          id: 6,
-          title: 'Coffee House Landing',
-          category: 'ui',
-          categoryLabel: 'Giao diện UI',
-          shortDesc: 'Trang đích giới thiệu thương hiệu cà phê đặc sản với bố cục tạp chí và hiệu ứng cuộn mượt.',
-          fullDesc: 'Thiết kế tập trung vào nghệ thuật kể chuyện bằng hình ảnh và typography. Tối ưu hóa điểm số Lighthouse trên 95 điểm cho cả hiệu năng, SEO và khả năng tiếp cận trên thiết bị di động.',
-          tags: ['HTML5', 'CSS Animation', 'Responsive'],
-          gradient: 'from-rose-500 via-pink-600 to-purple-600',
-          iconSvg: `<svg class="w-16 h-16 text-white/90 drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>`,
-          demoUrl: 'https://github.com',
-          githubUrl: 'https://github.com'
-        }
-      ];
-
-      // ---------------------------------------------------------------------
-      // 2. RENDER DỰ ÁN & BỘ LỌC DANH MỤC
-      // ---------------------------------------------------------------------
-      const projectsGrid = document.getElementById('projects-grid');
-      const filterButtons = document.querySelectorAll('.filter-btn');
-
-      function renderProjects(filter = 'all') {
-        const filtered = filter === 'all'
-          ? projectsData
-          : projectsData.filter(p => p.category === filter);
-
-        projectsGrid.innerHTML = filtered.map(project => `
-          <article data-id="${project.id}" class="project-card group cursor-pointer rounded-3xl bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 overflow-hidden hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/40 flex flex-col">
-            <!-- Ảnh bìa SVG / Gradient không lo lỗi link -->
-            <div class="relative h-44 bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden">
-              <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_60%)]"></div>
-              <div class="transform group-hover:scale-110 transition-transform duration-500">
-                ${project.iconSvg}
-              </div>
-              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/35 text-white backdrop-blur-md">
-                ${project.categoryLabel}
-              </span>
-            </div>
-
-            <!-- Nội dung thẻ -->
-            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                  ${project.title}
-                </h3>
-                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  ${project.shortDesc}
-                </p>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-                <div class="flex flex-wrap gap-1.5">
-                  ${project.tags.map(tag => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${tag}</span>`).join('')}
-                </div>
-                <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">Chi tiết →</span>
-              </div>
-            </div>
-          </article>
-        `).join('');
-
-        // Gắn sự kiện mở Modal cho từng thẻ dự án
-        document.querySelectorAll('.project-card').forEach(card => {
-          card.addEventListener('click', () => {
-            const id = Number(card.getAttribute('data-id'));
-            const project = projectsData.find(p => p.id === id);
-            if (project) openModal(project);
-          });
-        });
+      // -----------------------------------------------------------------------
+      // TIỆN ÍCH THÔNG BÁO TOAST (KHÔNG DÙNG ALERT)
+      // -----------------------------------------------------------------------
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toast-box');
+        const txt = document.getElementById('toast-message');
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add('hidden');
+          box.classList.remove('flex');
+        }, 3000);
       }
 
-      filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterButtons.forEach(b => {
-            b.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-500/25');
-            b.classList.add('bg-white/80', 'dark:bg-slate-800/70', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200/80', 'dark:border-slate-700/80');
-          });
-          btn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-500/25');
-          btn.classList.remove('bg-white/80', 'dark:bg-slate-800/70', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200/80', 'dark:border-slate-700/80');
-          renderProjects(btn.getAttribute('data-filter'));
-        });
-      });
-
-      renderProjects('all');
-
-      // ---------------------------------------------------------------------
-      // 3. MODAL CHI TIẾT DỰ ÁN
-      // ---------------------------------------------------------------------
-      const modal = document.getElementById('project-modal');
-      const modalPanel = document.getElementById('modal-panel');
-      const modalClose = document.getElementById('modal-close');
-
-      function openModal(project) {
-        const cover = document.getElementById('modal-cover');
-        cover.className = `h-48 sm:h-56 w-full relative flex items-center justify-center overflow-hidden bg-gradient-to-br ${project.gradient}`;
-        cover.innerHTML = `<div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_60%)]"></div>${project.iconSvg}`;
-
-        document.getElementById('modal-category').textContent = project.categoryLabel;
-        document.getElementById('modal-title').textContent = project.title;
-        document.getElementById('modal-desc').textContent = project.fullDesc;
-        document.getElementById('modal-tags').innerHTML = project.tags
-          .map(t => `<span class="font-mono text-xs px-3 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">${t}</span>`)
-          .join('');
-        document.getElementById('modal-demo').href = project.demoUrl;
-        document.getElementById('modal-github').href = project.githubUrl;
-
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-
-        requestAnimationFrame(() => {
-          modalPanel.classList.remove('scale-95', 'opacity-0');
-          modalPanel.classList.add('scale-100', 'opacity-100');
-        });
-      }
-
-      function closeModal() {
-        modalPanel.classList.remove('scale-100', 'opacity-100');
-        modalPanel.classList.add('scale-95', 'opacity-0');
-        setTimeout(() => {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-          document.body.style.overflow = '';
-        }, 200);
-      }
-
-      modalClose.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
-      });
-
-      // ---------------------------------------------------------------------
-      // 4. DARK / LIGHT MODE TOGGLE (LƯU TRONG LOCALSTORAGE)
-      // ---------------------------------------------------------------------
+      // -----------------------------------------------------------------------
+      // 1. CHUYỂN ĐỔI SÁNG / TỐI & MENU MOBILE
+      // -----------------------------------------------------------------------
       const themeToggle = document.getElementById('theme-toggle');
       themeToggle.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
-        try {
-          localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        } catch (e) {}
-        showToast(isDark ? 'Đã chuyển sang chế độ Tối' : 'Đã chuyển sang chế độ Sáng');
+        try { localStorage.setItem('clil_steam_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        drawGeoGebraCanvas();
       });
 
-      // ---------------------------------------------------------------------
-      // 5. MOBILE NAVIGATION DRAWER
-      // ---------------------------------------------------------------------
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       const openIcon = document.getElementById('menu-open-icon');
       const closeIcon = document.getElementById('menu-close-icon');
 
-      function toggleMobileMenu() {
-        const isHidden = mobileMenu.classList.toggle('hidden');
-        openIcon.classList.toggle('hidden', !isHidden);
-        closeIcon.classList.toggle('hidden', isHidden);
-        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      function toggleMenu() {
+        const hidden = mobileMenu.classList.toggle('hidden');
+        openIcon.classList.toggle('hidden', !hidden);
+        closeIcon.classList.toggle('hidden', hidden);
+        mobileBtn.setAttribute('aria-expanded', String(!hidden));
       }
-
-      mobileBtn.addEventListener('click', toggleMobileMenu);
+      mobileBtn.addEventListener('click', toggleMenu);
       document.querySelectorAll('.mobile-nav-link').forEach(link => {
         link.addEventListener('click', () => {
-          if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+          if (!mobileMenu.classList.contains('hidden')) toggleMenu();
         });
       });
 
-      // ---------------------------------------------------------------------
-      // 6. HIỆU ỨNG SCROLL REVEAL & ĐẾM SỐ THỐNG KÊ (INTERSECTION OBSERVER)
-      // ---------------------------------------------------------------------
+      // -----------------------------------------------------------------------
+      // 2. SCROLL REVEAL ANIMATION
+      // -----------------------------------------------------------------------
       const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -795,103 +1353,748 @@
             revealObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
-
+      }, { threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-      // Hiệu ứng đếm số tăng dần
-      const counterObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            const target = Number(el.getAttribute('data-target'));
-            let current = 0;
-            const step = Math.max(1, Math.ceil(target / 35));
-            const timer = setInterval(() => {
-              current += step;
-              if (current >= target) {
-                el.textContent = target;
-                clearInterval(timer);
-              } else {
-                el.textContent = current;
-              }
-            }, 28);
-            counterObserver.unobserve(el);
-          }
+      // -----------------------------------------------------------------------
+      // 3. MÔ PHỎNG GEOGEBRA INTERACTIVE CANVAS & WORKSHEET SYNC
+      // -----------------------------------------------------------------------
+      const presets = {
+        coastal: {
+          title: 'GeoGebra Simulation – Coastal Observation Problem (Group 2 – 10A7)',
+          wsTitle: 'Coastal Observation Problem',
+          s1: 90, s2: 120, angle: 60, unit: 'm',
+          s1Name: 'AC', s2Name: 'BC', resName: 'AB', angleName: '∠ACB',
+          originLabel: 'C (Boat / Tàu)', pALabel: 'A (Point A)', pBLabel: 'B (Point B)',
+          sliderMax: 200, sliderStep: 1,
+          contextEn: 'between observation points A and B on the beach',
+          contextVi: 'giữa hai trạm quan sát A và B trên bờ biển Phan Thiết'
+        },
+        bay: {
+          title: 'GeoGebra Simulation – Distance Across the Bay (Mũi Né – Hòn Rơm)',
+          wsTitle: 'Distance Across the Bay (STEAM)',
+          s1: 3.2, s2: 4.5, angle: 75, unit: 'km',
+          s1Name: 'OA', s2Name: 'OB', resName: 'AB', angleName: '∠AOB',
+          originLabel: 'O (Harbor / Cảng)', pALabel: 'A (Coral Reef)', pBLabel: 'B (Fishing Village)',
+          sliderMax: 20, sliderStep: 0.1,
+          contextEn: 'directly from the coral reef (A) to the fishing village (B)',
+          contextVi: 'trực tiếp từ rạn san hô (A) đến làng chài (B) trên vịnh'
+        },
+        custom: {
+          title: 'GeoGebra Simulation – Custom Triangle Explorer (Interactive)',
+          wsTitle: 'Custom Explorer (Tự điều chỉnh)',
+          s1: 80, s2: 110, angle: 50, unit: 'm',
+          s1Name: 'AC', s2Name: 'BC', resName: 'AB', angleName: '∠ACB',
+          originLabel: 'C (Origin)', pALabel: 'A (Point A)', pBLabel: 'B (Point B)',
+          sliderMax: 200, sliderStep: 1,
+          contextEn: 'between points A and B in your custom model',
+          contextVi: 'giữa hai điểm A và B trong mô hình tùy chỉnh của bạn'
+        }
+      };
+
+      let state = { ...presets.coastal, activeKey: 'coastal' };
+
+      const canvas = document.getElementById('geogebra-canvas');
+      const container = document.getElementById('geogebra-container');
+      const inS1 = document.getElementById('input-side1');
+      const inS2 = document.getElementById('input-side2');
+      const inAng = document.getElementById('input-angle');
+      const slS1 = document.getElementById('slider-side1');
+      const slS2 = document.getElementById('slider-side2');
+      const slAng = document.getElementById('slider-angle');
+
+      const toRad = deg => (deg * Math.PI) / 180;
+      const fmtNum = (n, d = 2) => Number(n.toFixed(d)).toString();
+
+      function updateUnitUI(unit) {
+        state.unit = unit;
+        document.getElementById('canvas-unit-badge').textContent = unit === 'km' ? 'Đơn vị: ki-lô-mét (km)' : 'Đơn vị: mét (m)';
+        document.querySelectorAll('.unit-btn').forEach(btn => {
+          const active = btn.getAttribute('data-unit') === unit;
+          btn.classList.toggle('bg-[#0284C7]', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('bg-slate-200', !active);
+          btn.classList.toggle('dark:bg-slate-700', !active);
+          btn.classList.toggle('text-slate-700', !active);
+          btn.classList.toggle('dark:text-slate-200', !active);
         });
-      }, { threshold: 0.5 });
-
-      document.querySelectorAll('.stat-counter').forEach(el => counterObserver.observe(el));
-
-      // ---------------------------------------------------------------------
-      // 7. SAO CHÉP EMAIL & FORM LIÊN HỆ + TOAST THÔNG BÁO
-      // ---------------------------------------------------------------------
-      let toastTimer;
-      function showToast(message, isError = false) {
-        const toast = document.getElementById('toast');
-        const toastMsg = document.getElementById('toast-message');
-        const toastIcon = document.getElementById('toast-icon');
-
-        toastMsg.textContent = message;
-        toastIcon.textContent = isError ? '!' : '✓';
-        toastIcon.className = isError ? 'text-rose-400 font-bold' : 'text-emerald-400 dark:text-emerald-600 font-bold';
-
-        toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-        }, 3000);
       }
 
-      document.getElementById('copy-email-btn').addEventListener('click', () => {
-        const email = document.getElementById('email-text').textContent.trim();
-        const tempInput = document.createElement('input');
-        tempInput.value = email;
-        document.body.appendChild(tempInput);
-        tempInput.select();
+      function applyPreset(key) {
+        const p = presets[key];
+        state = { ...p, activeKey: key };
+
+        // Cập nhật trạng thái nút Tab
+        document.querySelectorAll('.preset-tab').forEach(tab => {
+          const isActive = tab.getAttribute('data-preset') === key;
+          if (isActive) {
+            tab.classList.add('active', 'bg-[#0284C7]', 'text-white', 'shadow-md', 'shadow-sky-600/25');
+            tab.classList.remove('bg-white', 'dark:bg-slate-800/80', 'text-slate-700', 'dark:text-slate-200', 'border', 'border-slate-200', 'dark:border-slate-700');
+          } else {
+            tab.classList.remove('active', 'bg-[#0284C7]', 'text-white', 'shadow-md', 'shadow-sky-600/25');
+            tab.classList.add('bg-white', 'dark:bg-slate-800/80', 'text-slate-700', 'dark:text-slate-200', 'border', 'border-slate-200', 'dark:border-slate-700');
+          }
+        });
+
+        // Cấu hình thanh trượt & nhãn
+        slS1.max = p.sliderMax; slS1.step = p.sliderStep;
+        slS2.max = p.sliderMax; slS2.step = p.sliderStep;
+        slS1.value = p.s1; inS1.value = p.s1;
+        slS2.value = p.s2; inS2.value = p.s2;
+        slAng.value = p.angle; inAng.value = p.angle;
+
+        document.getElementById('lbl-side1').textContent = `Cạnh ${p.s1Name}`;
+        document.getElementById('lbl-side2').textContent = `Cạnh ${p.s2Name}`;
+        document.getElementById('lbl-angle').textContent = `Góc ${p.angleName} (°)`;
+        document.getElementById('canvas-title').textContent = p.title;
+        document.getElementById('ws-title').textContent = p.wsTitle;
+
+        updateUnitUI(p.unit);
+        updateAllCalculations();
+      }
+
+      function updateAllCalculations() {
+        const s1 = Math.max(0.1, parseFloat(state.s1) || 1);
+        const s2 = Math.max(0.1, parseFloat(state.s2) || 1);
+        const ang = Math.min(170, Math.max(10, parseFloat(state.angle) || 60));
+        const cosVal = Math.cos(toRad(ang));
+        const resSq = s1 * s1 + s2 * s2 - 2 * s1 * s2 * cosVal;
+        const res = Math.sqrt(Math.max(0, resSq));
+        const u = state.unit;
+
+        // 1. Cập nhật GeoGebra Algebra View
+        document.getElementById('alg-s1-name').textContent = state.s1Name;
+        document.getElementById('alg-s2-name').textContent = state.s2Name;
+        document.getElementById('alg-res-name').textContent = state.resName;
+        document.getElementById('alg-s1-val').textContent = fmtNum(s1);
+        document.getElementById('alg-s2-val').textContent = fmtNum(s2);
+        document.getElementById('alg-ang-val').textContent = `${fmtNum(ang, 1)}°`;
+        document.getElementById('alg-res-val').textContent = res.toFixed(2);
+
+        // 2. Cập nhật Worksheet CLIL 4 bước
+        const triName = state.s1Name === 'OA' ? 'OAB' : 'ABC';
+        const vertexAng = state.s1Name === 'OA' ? 'O' : 'C';
+
+        document.getElementById('ws-given-en').innerHTML =
+          `In triangle <strong>${triName}</strong>, we know two sides: <span class="font-mono font-bold">${state.s1Name} = ${fmtNum(s1)} ${u}</span> and <span class="font-mono font-bold">${state.s2Name} = ${fmtNum(s2)} ${u}</span>. The included angle is <span class="font-mono font-bold">${state.angleName} = ${fmtNum(ang, 1)}°</span>. Find the opposite side <strong>${state.resName}</strong>.`;
+
+        document.getElementById('ws-given-vi').textContent =
+          `Trong tam giác ${triName}, biết 2 cạnh ${state.s1Name} = ${fmtNum(s1)} ${u}, ${state.s2Name} = ${fmtNum(s2)} ${u} và góc xen giữa ${state.angleName} = ${fmtNum(ang, 1)}°. Tính cạnh đối ${state.resName}.`;
+
+        document.getElementById('ws-formula').textContent =
+          `${state.resName}² = ${state.s1Name}² + ${state.s2Name}² − 2 · ${state.s1Name} · ${state.s2Name} · cos ${vertexAng}`;
+
+        const s1Sq = fmtNum(s1 * s1, 2);
+        const s2Sq = fmtNum(s2 * s2, 2);
+        const twoProd = fmtNum(2 * s1 * s2, 2);
+        const cosStr = cosVal.toFixed(4).replace(/\.?0+$/, '') || '0';
+        const resSqStr = fmtNum(resSq, 2);
+
+        document.getElementById('ws-calc').innerHTML = `
+          <div>${state.resName}² = ${fmtNum(s1)}² + ${fmtNum(s2)}² − 2·${fmtNum(s1)}·${fmtNum(s2)}·cos(${fmtNum(ang, 1)}°)</div>
+          <div>${state.resName}² = ${s1Sq} + ${s2Sq} − ${twoProd} · (${cosStr}) = <strong>${resSqStr}</strong></div>
+          <div class="text-[#0284C7] dark:text-sky-300 font-bold pt-0.5">${state.resName} = √${resSqStr} ≈ ${res.toFixed(2)} ${u}</div>
+        `;
+
+        document.getElementById('ws-conclusion-en').innerHTML =
+          `GeoGebra verification shows <strong>${state.resName} = ${res.toFixed(2)} ${u}</strong>, matching our calculation. Conclusion: The distance ${state.contextEn} is approximately <strong>${res.toFixed(2)} ${u}</strong>.`;
+
+        document.getElementById('ws-conclusion-vi').textContent =
+          `Kiểm chứng trên GeoGebra cho kết quả ${state.resName} = ${res.toFixed(2)} ${u}, trùng khớp hoàn toàn. Vậy khoảng cách ${state.contextVi} xấp xỉ ${res.toFixed(2)} ${u}.`;
+
+        drawGeoGebraCanvas();
+      }
+
+      // Hàm vẽ Canvas chuẩn giao diện GeoGebra (lưới tọa độ, trục, nét đứt đỏ-xanh AB)
+      function drawGeoGebraCanvas() {
+        const rect = container.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const W = rect.width;
+        const H = rect.height;
+        const isDark = document.documentElement.classList.contains('dark');
+
+        // Nền canvas
+        ctx.fillStyle = isDark ? '#0b1222' : '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        const s1 = Math.max(0.1, parseFloat(state.s1) || 1);
+        const s2 = Math.max(0.1, parseFloat(state.s2) || 1);
+        const ang = Math.min(170, Math.max(10, parseFloat(state.angle) || 60));
+        const rad = toRad(ang);
+
+        // Tọa độ toán học thực của 3 đỉnh: C(0,0), B(s2, 0), A(s1*cos(rad), s1*sin(rad))
+        const Cx = 0, Cy = 0;
+        const Bx = s2, By = 0;
+        const Ax = s1 * Math.cos(rad);
+        const Ay = s1 * Math.sin(rad);
+
+        const res = Math.sqrt(Math.max(0, s1 * s1 + s2 * s2 - 2 * s1 * s2 * Math.cos(rad)));
+
+        // Tính khung bao (bounding box) với lề hợp lý giống GeoGebra
+        const minXRaw = Math.min(Cx, Bx, Ax);
+        const maxXRaw = Math.max(Cx, Bx, Ax);
+        const maxYRaw = Math.max(Cy, By, Ay);
+
+        const spanX = Math.max(maxXRaw - minXRaw, 1);
+        const spanY = Math.max(maxYRaw, 1);
+
+        const padLeft = 58;
+        const padRight = 46;
+        const padTop = 44;
+        const padBottom = 50;
+
+        // Giữ tỷ lệ đều 1:1 giữa trục X và trục Y để góc không bị méo!
+        const usableW = Math.max(W - padLeft - padRight, 60);
+        const usableH = Math.max(H - padTop - padBottom, 60);
+        const scale = Math.min(usableW / (spanX * 1.22), usableH / (spanY * 1.28));
+
+        const worldCenterX = (minXRaw + maxXRaw) / 2;
+        const worldCenterY = maxYRaw / 2;
+
+        const toCanvasX = wx => padLeft + usableW / 2 + (wx - worldCenterX) * scale;
+        const toCanvasY = wy => padTop + usableH / 2 - (wy - worldCenterY) * scale;
+
+        // Chọn bước chia lưới thông minh (nice step)
+        const rawStep = Math.max(spanX, spanY) / 5;
+        const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+        const norm = rawStep / mag;
+        let step = mag;
+        if (norm > 5) step = 10 * mag;
+        else if (norm > 2) step = 5 * mag;
+        else if (norm > 1) step = 2 * mag;
+
+        const viewMinX = worldCenterX - (usableW / 2) / scale;
+        const viewMaxX = worldCenterX + (usableW / 2) / scale;
+        const viewMinY = worldCenterY - (usableH / 2) / scale;
+        const viewMaxY = worldCenterY + (usableH / 2) / scale;
+
+        // Vẽ khung hệ trục
+        ctx.strokeStyle = isDark ? '#334155' : '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(padLeft, padTop - 16, usableW + 16, usableH + 22);
+
+        // Vẽ lưới nét đứt
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padLeft, padTop - 16, usableW + 16, usableH + 22);
+        ctx.clip();
+
+        ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+
+        const startX = Math.floor(viewMinX / step) * step;
+        for (let gx = startX; gx <= viewMaxX + step; gx += step) {
+          const cx = toCanvasX(gx);
+          ctx.beginPath();
+          ctx.moveTo(cx, padTop - 16);
+          ctx.lineTo(cx, padTop + usableH + 6);
+          ctx.stroke();
+        }
+
+        const startY = Math.floor(viewMinY / step) * step;
+        for (let gy = startY; gy <= viewMaxY + step; gy += step) {
+          const cy = toCanvasY(gy);
+          ctx.beginPath();
+          ctx.moveTo(padLeft, cy);
+          ctx.lineTo(padLeft + usableW + 16, cy);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Trục tọa độ chính X=0, Y=0
+        const zeroX = toCanvasX(0);
+        const zeroY = toCanvasY(0);
+        ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.38)' : 'rgba(100, 116, 139, 0.45)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, zeroY);
+        ctx.lineTo(padLeft + usableW + 16, zeroY);
+        ctx.moveTo(zeroX, padTop - 16);
+        ctx.lineTo(zeroX, padTop + usableH + 6);
+        ctx.stroke();
+
+        // Tọa độ các đỉnh trên Canvas
+        const pC = { x: toCanvasX(Cx), y: toCanvasY(Cy) };
+        const pB = { x: toCanvasX(Bx), y: toCanvasY(By) };
+        const pA = { x: toCanvasX(Ax), y: toCanvasY(Ay) };
+
+        // Tô màu nền tam giác xanh nhạt giống GeoGebra
+        ctx.beginPath();
+        ctx.moveTo(pC.x, pC.y);
+        ctx.lineTo(pA.x, pA.y);
+        ctx.lineTo(pB.x, pB.y);
+        ctx.closePath();
+        ctx.fillStyle = isDark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(14, 165, 233, 0.13)';
+        ctx.fill();
+
+        // Vẽ cung góc tại đỉnh gốc C / O màu xanh lá giống ảnh GeoGebra gốc
+        const arcR = Math.min(36, Math.max(18, Math.min(s1, s2) * scale * 0.25));
+        ctx.beginPath();
+        ctx.arc(pC.x, pC.y, arcR, -rad, 0, false);
+        ctx.strokeStyle = '#16a34a';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Nhãn số đo góc
+        const midAng = rad / 2;
+        ctx.fillStyle = isDark ? '#4ade80' : '#15803d';
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${fmtNum(ang, 1)}°`, pC.x + Math.cos(midAng) * (arcR + 10), pC.y - Math.sin(midAng) * (arcR + 10) + 4);
+
+        // Vẽ cạnh s1 (AC/OA) và cạnh s2 (BC/OB) màu xanh đại dương
+        ctx.lineWidth = 2.8;
+        ctx.strokeStyle = isDark ? '#38bdf8' : '#0284C7';
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(pC.x, pC.y);
+        ctx.lineTo(pA.x, pA.y);
+        ctx.moveTo(pC.x, pC.y);
+        ctx.lineTo(pB.x, pB.y);
+        ctx.stroke();
+
+        // Vẽ cạnh đối AB kiểu nét đứt đỏ-xanh nổi bật giống hệt hình GeoGebra gốc!
+        ctx.beginPath();
+        ctx.moveTo(pA.x, pA.y);
+        ctx.lineTo(pB.x, pB.y);
+        ctx.strokeStyle = isDark ? '#38bdf8' : '#0284C7';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.setLineDash([9, 8]);
+        ctx.moveTo(pA.x, pA.y);
+        ctx.lineTo(pB.x, pB.y);
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Nhãn cạnh trên tam giác
+        const drawEdgeLabel = (x1, y1, x2, y2, text, color, offsetDist) => {
+          const mx = (x1 + x2) / 2;
+          const my = (y1 + y2) / 2;
+          let angle = Math.atan2(y2 - y1, x2 - x1);
+          if (angle > Math.PI / 2 || angle < -Math.PI / 2) angle += Math.PI;
+          const nx = -Math.sin(angle);
+          const ny = Math.cos(angle);
+
+          ctx.save();
+          ctx.translate(mx + nx * offsetDist, my + ny * offsetDist);
+          ctx.rotate(angle);
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.fillStyle = color;
+          ctx.textAlign = 'center';
+          ctx.fillText(text, 0, 0);
+          ctx.restore();
+        };
+
+        const blueText = isDark ? '#7dd3fc' : '#0369a1';
+        const redText = isDark ? '#fb923c' : '#dc2626';
+        drawEdgeLabel(pC.x, pC.y, pA.x, pA.y, `${state.s1Name} = ${fmtNum(s1)} ${state.unit}`, blueText, -14);
+        drawEdgeLabel(pC.x, pC.y, pB.x, pB.y, `${state.s2Name} = ${fmtNum(s2)} ${state.unit}`, blueText, 18);
+        drawEdgeLabel(pA.x, pA.y, pB.x, pB.y, `${state.resName} = ${res.toFixed(2)} ${state.unit}`, redText, -13);
+
+        // Vẽ 3 điểm đỉnh đen sắc nét
+        const drawPoint = (pt, label, dx, dy, align = 'center') => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? '#f8fafc' : '#0F172A';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = isDark ? '#0F172A' : '#ffffff';
+          ctx.stroke();
+
+          ctx.font = '700 12px "Be Vietnam Pro", sans-serif';
+          ctx.fillStyle = isDark ? '#f1f5f9' : '#0F172A';
+          ctx.textAlign = align;
+          ctx.fillText(label, pt.x + dx, pt.y + dy);
+        };
+
+        drawPoint(pC, state.originLabel, 0, 22, 'center');
+        drawPoint(pA, state.pALabel, 0, -14, 'center');
+        drawPoint(pB, state.pBLabel, -6, 22, 'center');
+
+        ctx.restore();
+
+        // Nhãn số trên trục X và trục Y (ngoài vùng clip)
+        ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+
+        ctx.textAlign = 'center';
+        for (let gx = startX; gx <= viewMaxX; gx += step) {
+          const cx = toCanvasX(gx);
+          if (cx >= padLeft + 6 && cx <= padLeft + usableW + 10) {
+            const lbl = Math.abs(gx) < 1e-6 ? '0' : fmtNum(gx, 1);
+            ctx.fillText(lbl, cx, padTop + usableH + 22);
+          }
+        }
+
+        ctx.textAlign = 'right';
+        for (let gy = startY; gy <= viewMaxY; gy += step) {
+          const cy = toCanvasY(gy);
+          if (cy >= padTop - 6 && cy <= padTop + usableH + 2) {
+            const lbl = Math.abs(gy) < 1e-6 ? '0' : fmtNum(gy, 1);
+            ctx.fillText(lbl, padLeft - 8, cy + 4);
+          }
+        }
+
+        // Tên trục tọa độ
+        ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
+        ctx.font = '600 11px "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`Distance (${state.unit})`, padLeft + usableW / 2, H - 8);
+
+        ctx.save();
+        ctx.translate(15, padTop + usableH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText(`Distance (${state.unit})`, 0, 0);
+        ctx.restore();
+      }
+
+      // Gắn sự kiện cho các nút Preset
+      document.querySelectorAll('.preset-tab').forEach(tab => {
+        tab.addEventListener('click', () => applyPreset(tab.getAttribute('data-preset')));
+      });
+
+      // Nút mở nhanh kịch bản Vịnh từ Poster STEAM
+      document.getElementById('load-bay-btn').addEventListener('click', () => {
+        applyPreset('bay');
+        document.getElementById('mo-phong').scrollIntoView({ behavior: 'smooth' });
+        showToast('Đã tải mô hình Vịnh Mũi Né – Hòn Rơm lên GeoGebra Canvas');
+      });
+
+      // Đồng bộ thanh trượt & ô nhập số
+      function bindSliderInput(slider, input, field) {
+        slider.addEventListener('input', () => {
+          input.value = slider.value;
+          state[field] = parseFloat(slider.value);
+          updateAllCalculations();
+        });
+        input.addEventListener('input', () => {
+          const val = parseFloat(input.value);
+          if (!isNaN(val) && val > 0) {
+            state[field] = val;
+            if (val <= parseFloat(slider.max) && val >= parseFloat(slider.min)) {
+              slider.value = val;
+            }
+            updateAllCalculations();
+          }
+        });
+      }
+      bindSliderInput(slS1, inS1, 's1');
+      bindSliderInput(slS2, inS2, 's2');
+      bindSliderInput(slAng, inAng, 'angle');
+
+      document.querySelectorAll('.unit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateUnitUI(btn.getAttribute('data-unit'));
+          updateAllCalculations();
+        });
+      });
+
+      window.addEventListener('resize', drawGeoGebraCanvas);
+      applyPreset('coastal');
+
+      // -----------------------------------------------------------------------
+      // 4. TABS NHẬT KÝ ỨNG DỤNG AI (AI PROMPT LOG)
+      // -----------------------------------------------------------------------
+      const aiTabs = document.querySelectorAll('.ai-tab');
+      const aiPanels = document.querySelectorAll('.ai-panel');
+
+      aiTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const step = tab.getAttribute('data-ai-step');
+          aiTabs.forEach(t => {
+            t.classList.remove('active', 'bg-[#0F172A]', 'dark:bg-[#0284C7]', 'text-white', 'shadow-sm');
+            t.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+          });
+          tab.classList.add('active', 'bg-[#0F172A]', 'dark:bg-[#0284C7]', 'text-white', 'shadow-sm');
+          tab.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+
+          aiPanels.forEach(p => {
+            p.classList.toggle('hidden', p.id !== `ai-panel-${step}`);
+          });
+        });
+      });
+
+      // -----------------------------------------------------------------------
+      // 5. TỪ ĐIỂN THUẬT NGỮ CLIL + PHÁT ÂM WEB SPEECH API
+      // -----------------------------------------------------------------------
+      const glossaryItems = [
+        {
+          term: 'Law of Cosines',
+          ipa: '/lɔː əv ˈkəʊ.saɪnz/',
+          vi: 'Định lý Côsin',
+          note: 'Lưu ý phát âm "cosine" (/ˈkəʊ.saɪn/) và có "s" ở cuối.',
+          highlight: true
+        },
+        {
+          term: 'Law of Sines',
+          ipa: '/lɔː əv saɪnz/',
+          vi: 'Định lý Sin',
+          note: 'Liên hệ cạnh, sin góc đối và đường kính 2R.'
+        },
+        {
+          term: 'Opposite side',
+          ipa: '/ˈɒp.ə.zɪt saɪd/',
+          vi: 'Cạnh đối diện',
+          note: 'Cạnh nằm đối diện trực tiếp với góc đang xét.'
+        },
+        {
+          term: 'Adjacent side',
+          ipa: '/əˈdʒeɪ.sənt saɪd/',
+          vi: 'Cạnh kề',
+          note: 'Hai cạnh tạo nên góc xen giữa trong tam giác.'
+        },
+        {
+          term: 'Included angle',
+          ipa: '/ɪnˈkluː.dɪd ˈæŋ.ɡəl/',
+          vi: 'Góc xen giữa',
+          note: 'Góc được tạo bởi hai cạnh đã biết độ dài.'
+        },
+        {
+          term: 'Square root',
+          ipa: '/skweər ruːt/',
+          vi: 'Căn bậc hai',
+          note: 'Phép tính √ ở bước cuối để tìm độ dài cạnh AB.'
+        },
+        {
+          term: 'Distance',
+          ipa: '/ˈdɪs.təns/',
+          vi: 'Khoảng cách',
+          note: 'Độ dài đoạn thẳng trực tiếp giữa hai điểm đo đạc.'
+        },
+        {
+          term: 'Triangle',
+          ipa: '/ˈtraɪ.æŋ.ɡəl/',
+          vi: 'Hình tam giác',
+          note: 'Mô hình hình học cơ bản trong phép đo tam giác đạc.'
+        }
+      ];
+
+      let selectedAccent = 'en-US';
+      const glossaryGrid = document.getElementById('glossary-grid');
+
+      function speakTerm(text, btnEl) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Trình duyệt hiện tại chưa hỗ trợ Web Speech API.');
+          return;
+        }
         try {
-          document.execCommand('copy');
-          showToast('Đã sao chép địa chỉ email!');
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = selectedAccent;
+          utter.rate = 0.92;
+
+          const voices = window.speechSynthesis.getVoices();
+          const matched = voices.find(v => v.lang.toLowerCase().startsWith(selectedAccent.toLowerCase()));
+          if (matched) utter.voice = matched;
+
+          btnEl.classList.add('speaking-active');
+          utter.onend = () => btnEl.classList.remove('speaking-active');
+          utter.onerror = () => btnEl.classList.remove('speaking-active');
+
+          window.speechSynthesis.speak(utter);
         } catch (err) {
-          showToast('Không thể sao chép tự động.', true);
+          showToast('Không thể phát âm lúc này. Vui lòng thử lại.');
         }
-        document.body.removeChild(tempInput);
+      }
+
+      glossaryGrid.innerHTML = glossaryItems.map((item, idx) => `
+        <div class="p-4 rounded-2xl ${item.highlight ? 'bg-orange-50/70 dark:bg-orange-950/25 border-orange-300 dark:border-orange-700/70' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/70'} border flex flex-col justify-between gap-3 transition-all hover:shadow-md">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-extrabold text-sm sm:text-base text-[#0F172A] dark:text-white">${item.term}</h4>
+                <div class="font-mono text-xs text-[#0284C7] dark:text-sky-400 mt-0.5">${item.ipa}</div>
+              </div>
+              <button type="button" data-term-idx="${idx}" aria-label="Nghe phát âm ${item.term}"
+                class="speak-btn w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[#0284C7] dark:text-sky-400 hover:bg-[#0284C7] hover:text-white flex items-center justify-center shrink-0 transition-all active:scale-95">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+              </button>
+            </div>
+            <div class="mt-2 inline-block px-2 py-0.5 rounded-md bg-teal-500/15 text-[#0D9488] dark:text-teal-300 text-xs font-bold">${item.vi}</div>
+          </div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">${item.note}</p>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.speak-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = glossaryItems[Number(btn.getAttribute('data-term-idx'))];
+          speakTerm(item.term, btn);
+        });
       });
 
-      document.getElementById('contact-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const message = document.getElementById('message').value.trim();
-
-        if (!name || !email || !message) {
-          showToast('Vui lòng điền đầy đủ thông tin trước khi gửi.', true);
-          return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          showToast('Địa chỉ email chưa đúng định dạng.', true);
-          return;
-        }
-
-        e.target.reset();
-        showToast('Cảm ơn bạn! Tin nhắn đã được gửi thành công.');
+      document.querySelectorAll('.accent-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedAccent = btn.getAttribute('data-accent');
+          document.querySelectorAll('.accent-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-[#0284C7]', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('text-slate-600', !active);
+            b.classList.toggle('dark:text-slate-300', !active);
+          });
+          showToast(`Đã chuyển giọng phát âm sang ${selectedAccent === 'en-US' ? 'Anh – Mỹ (US)' : 'Anh – Anh (UK)'}`);
+        });
       });
 
-      // ---------------------------------------------------------------------
-      // 8. NÚT CUỘN LÊN ĐẦU TRANG (BACK TO TOP)
-      // ---------------------------------------------------------------------
-      const backToTop = document.getElementById('back-to-top');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 360) {
-          backToTop.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-        } else {
-          backToTop.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      // -----------------------------------------------------------------------
+      // 6. QUICK QUIZ CLIL (5 CÂU HỎI TƯƠNG TÁC MÔ PHỎNG QUIZIZZ / KAHOOT)
+      // -----------------------------------------------------------------------
+      const quizQuestions = [
+        {
+          qEn: 'Q1. Which equation correctly represents the Law of Cosines in triangle ABC?',
+          qVi: 'Công thức nào sau đây biểu diễn đúng Định lý Côsin trong tam giác ABC?',
+          options: [
+            'a² = b² + c² + 2bc · cos A',
+            'a² = b² + c² − 2bc · cos A',
+            'a² = b² + c² − bc · cos A',
+            'a² = b² − c² − 2bc · cos A'
+          ],
+          correct: 1,
+          explain: 'Định lý Cosin (Law of Cosines): a² = b² + c² − 2bc·cos A (dấu trừ trước 2bc·cos A).'
+        },
+        {
+          qEn: 'Q2. In English Geometry terminology, what does "included angle" mean?',
+          qVi: 'Trong thuật ngữ hình học tiếng Anh, "included angle" có nghĩa là gì?',
+          options: [
+            'Góc đối diện (Opposite angle)',
+            'Góc vuông (Right angle)',
+            'Góc xen giữa hai cạnh đã biết',
+            'Góc ngoài của tam giác'
+          ],
+          correct: 2,
+          explain: '"Included angle" là góc xen giữa hai cạnh kề (adjacent sides) đã biết độ dài.'
+        },
+        {
+          qEn: 'Q3. In triangle ABC, side AB is called the _______ of angle C.',
+          qVi: 'Trong tam giác ABC, cạnh AB được gọi là gì đối với góc C?',
+          options: [
+            'Opposite side (Cạnh đối diện)',
+            'Adjacent side (Cạnh kề)',
+            'Square root (Căn bậc hai)',
+            'Circumradius (Bán kính ngoại tiếp)'
+          ],
+          correct: 0,
+          explain: 'Cạnh AB nằm đối diện góc C nên thuật ngữ tiếng Anh là "opposite side".'
+        },
+        {
+          qEn: 'Q4. Coastal Observation: Given AC = 90 m, BC = 120 m, and ∠ACB = 60°. Find AB.',
+          qVi: 'Bài toán bờ biển Phan Thiết: Biết AC = 90 m, BC = 120 m, ∠ACB = 60°. Tính AB:',
+          options: [
+            'AB ≈ 98.45 m',
+            'AB ≈ 108.17 m',
+            'AB ≈ 115.20 m',
+            'AB ≈ 150.00 m'
+          ],
+          correct: 1,
+          explain: 'AB² = 90² + 120² − 2·90·120·cos 60° = 8100 + 14400 − 10800 = 11700 ⇒ AB = √11700 ≈ 108.17 m.'
+        },
+        {
+          qEn: 'Q5. Distance Across the Bay: Given OA = 3.2 km, OB = 4.5 km, ∠AOB = 75°. Find AB.',
+          qVi: 'Dự án STEAM Vịnh Mũi Né – Hòn Rơm: OA = 3.2 km, OB = 4.5 km, ∠AOB = 75°. Tính AB:',
+          options: [
+            'AB ≈ 3.85 km',
+            'AB ≈ 4.15 km',
+            'AB ≈ 4.80 km',
+            'AB ≈ 5.52 km'
+          ],
+          correct: 2,
+          explain: 'AB² = 3.2² + 4.5² − 2·3.2·4.5·cos 75° ≈ 23.0366 ⇒ AB = √23.0366 ≈ 4.80 km.'
         }
+      ];
+
+      const quizContainer = document.getElementById('quiz-container');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const progressBar = document.getElementById('quiz-progress-bar');
+      const progressText = document.getElementById('quiz-progress-text');
+      const percentText = document.getElementById('quiz-percent-text');
+      let quizAnswers = {};
+
+      function renderQuiz() {
+        quizAnswers = {};
+        updateQuizStats();
+        const letters = ['A', 'B', 'C', 'D'];
+
+        quizContainer.innerHTML = quizQuestions.map((q, qIdx) => `
+          <div class="p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/55 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between space-y-4 ${qIdx === 4 ? 'lg:col-span-2' : ''}">
+            <div class="space-y-1">
+              <h4 class="font-bold text-sm sm:text-base text-[#0F172A] dark:text-white leading-snug">${q.qEn}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 italic">${q.qVi}</p>
+            </div>
+            <div class="grid grid-cols-1 ${qIdx === 4 ? 'sm:grid-cols-2' : ''} gap-2" id="quiz-opts-${qIdx}">
+              ${q.options.map((opt, oIdx) => `
+                <button type="button" data-q="${qIdx}" data-o="${oIdx}"
+                  class="quiz-choice w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900/85 hover:bg-sky-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 transition-all flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-xs font-bold text-[#0284C7] dark:text-sky-400 flex items-center justify-center shrink-0">${letters[oIdx]}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="quiz-exp-${qIdx}" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.quiz-choice').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qIdx = Number(btn.getAttribute('data-q'));
+            const oIdx = Number(btn.getAttribute('data-o'));
+            if (quizAnswers[qIdx] !== undefined) return;
+
+            const isCorrect = oIdx === quizQuestions[qIdx].correct;
+            quizAnswers[qIdx] = isCorrect;
+
+            const siblings = document.querySelectorAll(`#quiz-opts-${qIdx} .quiz-choice`);
+            siblings.forEach((el, idx) => {
+              el.disabled = true;
+              if (idx === quizQuestions[qIdx].correct) {
+                el.classList.add('!bg-emerald-500/15', '!border-emerald-500', '!text-emerald-800', 'dark:!text-emerald-200');
+              } else if (idx === oIdx && !isCorrect) {
+                el.classList.add('!bg-rose-500/15', '!border-rose-500', '!text-rose-800', 'dark:!text-rose-200');
+              }
+            });
+
+            const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+            expEl.innerHTML = `<strong>${isCorrect ? '✓ Chính xác!' : '✗ Chưa chính xác.'}</strong> ${quizQuestions[qIdx].explain}`;
+            expEl.className = isCorrect
+              ? 'p-3 rounded-xl text-xs leading-relaxed bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/25'
+              : 'p-3 rounded-xl text-xs leading-relaxed bg-rose-500/10 text-rose-800 dark:text-rose-300 border border-rose-500/25';
+
+            updateQuizStats();
+          });
+        });
+      }
+
+      function updateQuizStats() {
+        const answeredCount = Object.keys(quizAnswers).length;
+        const correctCount = Object.values(quizAnswers).filter(Boolean).length;
+        const pct = Math.round((answeredCount / quizQuestions.length) * 100);
+
+        scoreBadge.textContent = `Điểm: ${correctCount} / ${quizQuestions.length}`;
+        progressText.textContent = `Đã trả lời: ${answeredCount} / ${quizQuestions.length} câu`;
+        percentText.textContent = `${pct}%`;
+        progressBar.style.width = `${pct}%`;
+      }
+
+      document.getElementById('quiz-reset-btn').addEventListener('click', () => {
+        renderQuiz();
+        showToast('Đã đặt lại bài Quick Quiz CLIL');
       });
 
-      backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      renderQuiz();
     });
   </script>
 </body>
