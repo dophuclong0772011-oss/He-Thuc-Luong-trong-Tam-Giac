@@ -1422,6 +1422,144 @@
 .rm-summary{text-align:center;padding:18px 10px}
 .rm-adv-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
 
+
+/* ==================== COMPACT DICTIONARY BOX & MODAL (db-) ==================== */
+.db-section{padding:28px 0}
+.db-tile{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px 24px;border-radius:20px;border:2px solid var(--primary);background:linear-gradient(135deg,var(--primary-soft),var(--surface) 58%,var(--teal-soft));box-shadow:var(--shadow-md);text-align:left;cursor:pointer;transition:transform .18s ease,box-shadow .2s ease,border-color .2s ease}
+.db-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--teal)}
+.db-tile-left{display:flex;align-items:center;gap:16px;min-width:0;flex:1}
+.db-book-icon{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#0284C7,#0D9488);color:#fff;display:grid;place-items:center;font-size:1.75rem;flex-shrink:0;box-shadow:0 10px 22px -6px rgba(2,132,199,.45)}
+.db-tile-title{font-size:1.28rem;font-weight:800;color:var(--text);line-height:1.25}
+.db-tile-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.db-chip{font-family:var(--font-mono);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text-muted)}
+.db-open-pill{padding:11px 18px;border-radius:13px;background:linear-gradient(135deg,#0284C7,#0D9488);color:#fff;font-weight:800;font-size:.9rem;display:inline-flex;flex-direction:column;align-items:center;line-height:1.25;box-shadow:0 8px 18px -6px rgba(2,132,199,.45);flex-shrink:0}
+.db-open-pill .vi{color:rgba(255,255,255,.88)}
+
+/* Modal Backdrop & Sheet */
+.db-backdrop{position:fixed;inset:0;z-index:250;background:rgba(15,23,42,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+.db-backdrop.open{display:flex;animation:dbFade .18s ease}
+@keyframes dbFade{from{opacity:0}to{opacity:1}}
+.db-modal{width:100%;max-width:1040px;max-height:88vh;background:var(--surface);border:1px solid var(--border-strong);border-radius:22px;box-shadow:0 28px 64px -16px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+.db-mhead{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg-alt)}
+.db-mtitle{display:flex;align-items:center;gap:12px;min-width:0}
+.db-mtitle h3{font-size:1.22rem;font-weight:800;line-height:1.2}
+.db-close{width:38px;height:38px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:1.15rem;font-weight:800;display:grid;place-items:center;flex-shrink:0;transition:.15s}
+.db-close:hover{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.db-mbar{padding:14px 22px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--surface)}
+.db-tabs{display:inline-flex;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:4px;gap:4px}
+.db-tab{padding:8px 14px;border-radius:9px;font-weight:700;font-size:.86rem;color:var(--text-muted);line-height:1.2}
+.db-tab.on{background:var(--primary);color:#fff}
+.db-tab.on .vi{color:rgba(255,255,255,.88)}
+.db-search-wrap{flex:1;min-width:220px;display:flex;align-items:center;gap:10px}
+.db-mbody{padding:18px 22px 24px;overflow-y:auto;flex:1}
+.db-mbody .glossary-grid{grid-template-columns:repeat(3,1fr)}
+.db-pane[hidden]{display:none}
+@media(max-width:900px){.db-mbody .glossary-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .db-tile{padding:18px}
+  .db-open-pill{width:100%}
+  .db-backdrop{padding:8px}
+  .db-modal{max-height:92vh;border-radius:18px}
+  .db-mhead,.db-mbar,.db-mbody{padding-left:14px;padding-right:14px}
+  .db-mbody .glossary-grid{grid-template-columns:1fr}
+}
+
+
+/* ==================== COMPACT APP-HUB NAVIGATION (ah-) ==================== */
+.ah-hidden{display:none !important}
+.nav-links a.ah-active,.mobile-menu a.ah-active{background:var(--primary);color:#fff}
+.nav-links a.ah-active .vi,.mobile-menu a.ah-active .vi{color:rgba(255,255,255,.88)}
+
+.hero{padding:28px 0 24px}
+.hero-grid{gap:24px}
+.hero h1{font-size:clamp(1.75rem,3.6vw,2.75rem);margin-top:10px}
+.hero-desc{margin-top:10px;font-size:.96rem}
+.hero-actions{margin-top:18px}
+
+/* Sticky Back Bar when inside a module */
+.ah-bar{position:sticky;top:70px;z-index:90;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:10px 0}
+.ah-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ah-back-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:11px;font-weight:800;font-size:.88rem;background:var(--surface);border:1.5px solid var(--border-strong);color:var(--text);transition:.18s}
+.ah-back-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateX(-2px)}
+.ah-bar-title{font-weight:800;font-size:.96rem;color:var(--primary);display:flex;align-items:center;gap:8px}
+.ah-bar-tools{display:flex;gap:8px;flex-wrap:wrap}
+.ah-mini-btn{padding:7px 12px;border-radius:10px;font-weight:700;font-size:.8rem;background:var(--primary-soft);color:var(--primary);border:1px solid rgba(2,132,199,.25);transition:.15s}
+.ah-mini-btn:hover{background:var(--primary);color:#fff}
+.ah-mini-btn.accent{background:var(--accent-soft);color:var(--accent);border-color:rgba(249,115,22,.3)}
+.ah-mini-btn.accent:hover{background:var(--accent);color:#fff}
+
+/* Compact Home App Hub Grid */
+.ah-hub{padding:12px 0 48px}
+.ah-hub-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.ah-hub-head h2{font-size:1.3rem;font-weight:800}
+.ah-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ah-card{text-align:left;padding:18px;border-radius:18px;background:var(--surface);border:1.5px solid var(--border);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .2s ease;position:relative;overflow:hidden}
+.ah-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:var(--shadow-md)}
+.ah-card.feat{border-color:var(--primary);background:linear-gradient(145deg,var(--primary-soft),var(--surface) 62%)}
+.ah-card.dict-feat{border-color:var(--teal);background:linear-gradient(145deg,var(--teal-soft),var(--surface) 60%,var(--accent-soft))}
+.ah-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ah-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.45rem;background:var(--surface-soft);border:1px solid var(--border);flex-shrink:0}
+.ah-card.feat .ah-ico{background:linear-gradient(135deg,#0284C7,#0D9488);color:#fff;border-color:transparent}
+.ah-card.dict-feat .ah-ico{background:linear-gradient(135deg,#0D9488,#F97316);color:#fff;border-color:transparent}
+.ah-tag{font-family:var(--font-mono);font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface-soft);color:var(--text-soft);border:1px solid var(--border)}
+.ah-card.feat .ah-tag{background:var(--primary-soft);color:var(--primary);border-color:rgba(2,132,199,.25)}
+.ah-card.dict-feat .ah-tag{background:var(--accent-soft);color:var(--accent);border-color:rgba(249,115,22,.3)}
+.ah-card-title{font-size:1.05rem;font-weight:800;color:var(--text);line-height:1.25}
+.ah-card-desc{font-size:.82rem;color:var(--text-muted);line-height:1.45}
+.ah-card-go{margin-top:auto;font-size:.8rem;font-weight:800;color:var(--primary);display:inline-flex;align-items:center;gap:4px}
+.ah-card.dict-feat .ah-card-go{color:var(--teal)}
+
+@media(max-width:960px){.ah-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .ah-grid{grid-template-columns:1fr}
+  .ah-bar{top:0;position:sticky}
+}
+
+/* ==================== EXPANDED DICTIONARY & PRONUNCIATION CHECKER (pr-) ==================== */
+.db-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.db-cat{padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--border-strong);background:var(--surface-soft);color:var(--text-muted);transition:.15s}
+.db-cat:hover{border-color:var(--primary);color:var(--primary)}
+.db-cat.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.gloss-btns{display:flex;gap:6px;flex-shrink:0}
+.mic-mini{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:.95rem;transition:transform .15s,background .2s}
+.mic-mini:hover{background:var(--accent);color:#fff;transform:scale(1.06)}
+.gloss-card.mastered{border-color:rgba(22,163,74,.45)}
+.gloss-master-tag{display:inline-block;font-size:.68rem;font-weight:800;color:var(--success);background:var(--success-soft);padding:1px 7px;border-radius:999px;margin-left:6px}
+
+/* Pronunciation Checker Panel */
+.pr-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.pr-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.pr-pools{display:flex;flex-wrap:wrap;gap:6px}
+.pr-stat-pill{font-family:var(--font-mono);font-size:.78rem;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--teal-soft);color:var(--teal);border:1px solid rgba(13,148,136,.3)}
+.pr-card{padding:24px 20px;border-radius:20px;background:linear-gradient(180deg,var(--bg-alt),var(--surface));border:1.5px solid var(--border-strong);text-align:center}
+.pr-word{font-size:clamp(1.45rem,3.4vw,2.15rem);font-weight:800;color:var(--text);line-height:1.25}
+.pr-ipa{font-family:var(--font-mono);font-size:.96rem;font-weight:700;color:var(--primary);margin-top:6px}
+.pr-vi{font-size:.95rem;font-weight:700;color:var(--teal);margin-top:4px}
+.pr-tip{margin:10px auto 0;max-width:520px;font-size:.82rem;color:var(--text-muted);background:var(--surface-soft);border:1px dashed var(--border-strong);padding:7px 12px;border-radius:10px}
+.pr-listen-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pr-mic-area{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pr-mic-btn{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#0284C7,#0D9488);color:#fff;font-size:2rem;display:grid;place-items:center;box-shadow:0 12px 28px -6px rgba(2,132,199,.5);transition:transform .16s,box-shadow .2s}
+.pr-mic-btn:hover{transform:scale(1.05)}
+.pr-mic-btn.rec{background:linear-gradient(135deg,#EF4444,#F97316);animation:prPulse 1.1s infinite}
+@keyframes prPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 18px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.pr-status{font-size:.88rem;font-weight:700;color:var(--text-muted);min-height:22px}
+.pr-res{padding:14px 16px;border-radius:14px;text-align:left;border:1.5px solid var(--border);background:var(--surface-soft)}
+.pr-res.great{background:var(--success-soft);border-color:rgba(22,163,74,.4)}
+.pr-res.mid{background:var(--accent-soft);border-color:rgba(249,115,22,.4)}
+.pr-res.low{background:var(--danger-soft);border-color:rgba(220,38,38,.4)}
+.pr-score-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.pr-pct{font-family:var(--font-mono);font-size:1.35rem;font-weight:800}
+.pr-words-diff{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pr-w{padding:3px 9px;border-radius:8px;font-weight:700;font-size:.86rem}
+.pr-w.ok{background:var(--success-soft);color:var(--success);border:1px solid rgba(22,163,74,.35)}
+.pr-w.bad{background:var(--danger-soft);color:var(--danger);border:1px solid rgba(220,38,38,.35)}
+.pr-nav-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Listening Quiz Fallback / Companion inside Pronunciation Tab */
+.pr-ear-box{padding:16px;border-radius:16px;background:var(--surface-soft);border:1px solid var(--border)}
+.pr-ear-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+@media(max-width:560px){.pr-ear-opts{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
@@ -1442,7 +1580,7 @@
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="Điều hướng chính"><a href="#geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam">STEAM<small class="vi">Dự án</small></a><a href="#calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas">Formulas<small class="vi">Công thức</small></a><a href="#roadmap">Roadmap<small class="vi">Lộ trình học</small></a><a href="#practice">Practice<small class="vi">Luyện tập</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển</small></a><a href="#x-labs">Labs<small class="vi">Thực hành</small></a><a href="#quiz">Quiz<small class="vi">Trắc nghiệm</small></a></nav>
+      <nav class="nav-links" aria-label="Điều hướng chính"><a href="#home" data-view="home" class="ah-active">Home<small class="vi">Trang chủ</small></a><a href="#roadmap" data-view="roadmap">Roadmap<small class="vi">Lộ trình</small></a><a href="#calculator" data-view="calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas" data-view="formulas">Formulas<small class="vi">Công thức</small></a><a href="#geogebra" data-view="geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam" data-view="steam">STEAM<small class="vi">Dự án</small></a><a href="#practice" data-view="practice">Practice<small class="vi">Luyện tập</small></a><a href="#x-labs" data-view="x-labs">Labs<small class="vi">Thực hành</small></a><a href="#quiz" data-view="quiz">Quiz<small class="vi">Trắc nghiệm</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển 🎙️</small></a></nav>
 
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối">
@@ -1472,7 +1610,7 @@
       </div>
     </div>
 
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động"><a href="#geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam">STEAM<small class="vi">Dự án</small></a><a href="#calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas">Formulas<small class="vi">Công thức</small></a><a href="#roadmap">Roadmap<small class="vi">Lộ trình học</small></a><a href="#practice">Practice<small class="vi">Luyện tập</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển</small></a><a href="#x-labs">Labs<small class="vi">Thực hành</small></a><a href="#quiz">Quiz<small class="vi">Trắc nghiệm</small></a></nav>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động"><a href="#home" data-view="home" class="ah-active">Home<small class="vi">Trang chủ</small></a><a href="#roadmap" data-view="roadmap">Roadmap<small class="vi">Lộ trình</small></a><a href="#calculator" data-view="calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas" data-view="formulas">Formulas<small class="vi">Công thức</small></a><a href="#geogebra" data-view="geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam" data-view="steam">STEAM<small class="vi">Dự án</small></a><a href="#practice" data-view="practice">Practice<small class="vi">Luyện tập</small></a><a href="#x-labs" data-view="x-labs">Labs<small class="vi">Thực hành</small></a><a href="#quiz" data-view="quiz">Quiz<small class="vi">Trắc nghiệm</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển 🎙️</small></a></nav>
   </header>
 
   <main id="top">
@@ -1487,12 +1625,12 @@
           <p style="margin-top:16px;font-size:1.2rem;font-weight:800;color:var(--accent)">🌊 Can you measure across the sea without getting wet?<small class="vi">Đo khoảng cách qua biển mà không cần xuống nước?</small></p><p class="hero-desc">Learn with <strong>GeoGebra, STEAM and CLIL</strong> by solving real distance problems in Phan Thiet.<small class="vi">Sản phẩm học tập tích hợp Công nghệ số (GeoGebra), giáo dục <strong>STEAM</strong> và phương pháp <strong>CLIL</strong> (Toán bằng tiếng Anh) nhằm giải quyết trực quan các bài toán đo đạc khoảng cách thực địa tại vùng biển Phan Thiết.</small></p>
 
           <div class="hero-actions">
-            <a href="#geogebra" class="btn btn-primary">
-              Explore the simulation<small class="vi">Khám phá mô phỏng</small>
-            </a>
-            <a href="#steam" class="btn btn-secondary">
-              See the STEAM project<small class="vi">Xem dự án STEAM</small>
-            </a>
+            <button type="button" class="btn btn-primary" data-open-view="roadmap">
+              Start Learning Path →<small class="vi">Bắt đầu lộ trình học</small>
+            </button>
+            <button type="button" class="btn btn-secondary" data-open-dict="pron">
+              🎙️ Pronunciation Check<small class="vi">Kiểm tra phát âm</small>
+            </button>
           </div>
         </div>
 
@@ -1559,7 +1697,96 @@
       </div>
     </section>
 
-    <nav class="container shortcuts" aria-label="Study tools"><a class="btn btn-primary" href="#roadmap"><span>🗺️ Learning Path<small class="vi">Lộ trình học &amp; Nâng cao</small></span></a><a class="btn btn-secondary" href="#calculator"><span>1. 🧮 Sin Cos Tan Cot<small class="vi">Máy tính góc và tam giác</small></span></a><a class="btn btn-secondary" href="#formulas"><span>2. 📐 Formulas<small class="vi">Tổng hợp công thức</small></span></a><a class="btn btn-secondary" href="#practice"><span>3. ✏️ Practice<small class="vi">Luyện tập</small></span></a><a class="btn btn-secondary" href="#dictionary"><span>4. 📖 Dictionary<small class="vi">Từ điển toán</small></span></a><a class="btn btn-secondary" href="#speaking"><span>5. 🗣️ Speaking<small class="vi">Cách đọc, thuyết trình</small></span></a></nav>
+    
+    <!-- Sticky Module Back Bar (hidden on Home) -->
+    <div class="ah-bar ah-hidden" id="ahBackBar">
+      <div class="container ah-bar-inner">
+        <button type="button" class="ah-back-btn" id="ahBackHome">← Home Hub<small class="vi" style="display:inline;margin-left:4px">(Trang chủ)</small></button>
+        <div class="ah-bar-title" id="ahBarTitle">Module</div>
+        <div class="ah-bar-tools">
+          <button type="button" class="ah-mini-btn" id="ahQuickDict">📖 Từ điển</button>
+          <button type="button" class="ah-mini-btn accent" id="ahQuickPron">🎙️ Kiểm tra phát âm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Home App Hub (Default View) -->
+    <section class="ah-hub" id="homeHub">
+      <div class="container">
+        <div class="ah-hub-head">
+          <div>
+            <h2>Choose a section to explore<small class="vi">Chọn nhanh chuyên mục bạn cần dùng — giao diện gọn, bấm mục nào mở đúng mục đó</small></h2>
+          </div>
+          <span class="badge">9 Interactive Modules</span>
+        </div>
+
+        <div class="ah-grid">
+          <button type="button" class="ah-card feat" data-open-view="roadmap">
+            <div class="ah-card-top"><div class="ah-ico">🗺️</div><span class="ah-tag">6 Stages + Boss</span></div>
+            <div class="ah-card-title">Learning Path &amp; Advanced<small class="vi">Lộ trình học 6 chặng, ôn câu sai &amp; nâng cao</small></div>
+            <div class="ah-card-desc">Guided lessons, worked examples, 2-step hints &amp; endless advanced drills.</div>
+            <span class="ah-card-go">Open Roadmap →</span>
+          </button>
+
+          <button type="button" class="ah-card dict-feat" data-open-dict="vocab">
+            <div class="ah-card-top"><div class="ah-ico">📖</div><span class="ah-tag">76 Words + 🎙️ Mic</span></div>
+            <div class="ah-card-title">Cuốn từ điển &amp; Phát âm<small class="vi">Từ điển Toán song ngữ + Chế độ kiểm tra phát âm</small></div>
+            <div class="ah-card-desc">76 terms with IPA, 12 speaking phrases, live microphone pronunciation test &amp; ear quiz.</div>
+            <span class="ah-card-go">Open Dictionary &amp; Mic →</span>
+          </button>
+
+          <button type="button" class="ah-card" data-open-view="calculator">
+            <div class="ah-card-top"><div class="ah-ico">🧮</div><span class="ah-tag">0°–180° &amp; Solver</span></div>
+            <div class="ah-card-title">Angle &amp; Triangle Calculator<small class="vi">Máy tính Sin/Cos/Tan/Cot &amp; Giải tam giác</small></div>
+            <div class="ah-card-desc">Compute trig ratios, inverse angles, and solve any triangle from 3 inputs.</div>
+            <span class="ah-card-go">Open Calculator →</span>
+          </button>
+
+          <button type="button" class="ah-card" data-open-view="formulas">
+            <div class="ah-card-top"><div class="ah-ico">📐</div><span class="ah-tag">7 Formula Tabs</span></div>
+            <div class="ah-card-title">Formulas &amp; 6 Key Cards<small class="vi">Tổng hợp công thức, bảng góc &amp; 6 điều cần nhớ</small></div>
+            <div class="ah-card-desc">Law of Cosines, Sines, Area, Heron, Medians, Identities &amp; interactive flip cards.</div>
+            <span class="ah-card-go">Open Formulas →</span>
+          </button>
+
+          <button type="button" class="ah-card" data-open-view="geogebra">
+            <div class="ah-card-top"><div class="ah-ico">📊</div><span class="ah-tag">Evidence 1 • Live</span></div>
+            <div class="ah-card-title">GeoGebra Simulation<small class="vi">Mô phỏng bờ biển Phan Thiết &amp; phiếu giải CLIL</small></div>
+            <div class="ah-card-desc">Interactive coordinate canvas synced with the 4-step bilingual worksheet.</div>
+            <span class="ah-card-go">Open Simulation →</span>
+          </button>
+
+          <button type="button" class="ah-card" data-open-view="steam">
+            <div class="ah-card-top"><div class="ah-ico">🌊</div><span class="ah-tag">Evidence 2 • Bay</span></div>
+            <div class="ah-card-title">STEAM Project: Mũi Né<small class="vi">Dự án đo khoảng cách Mũi Né – Hòn Rơm</small></div>
+            <div class="ah-card-desc">5 STEAM pillars &amp; bilingual bay poster with 5-step indirect measurement.</div>
+            <span class="ah-card-go">Open STEAM Project →</span>
+          </button>
+
+          <button type="button" class="ah-card" data-open-view="practice">
+            <div class="ah-card-top"><div class="ah-ico">✏️</div><span class="ah-tag">Unlimited</span></div>
+            <div class="ah-card-title">Random Practice Drill<small class="vi">Luyện tập sinh đề ngẫu nhiên không giới hạn</small></div>
+            <div class="ah-card-desc">Practice sides, angles, and area problems with instant step-by-step solutions.</div>
+            <span class="ah-card-go">Open Practice →</span>
+          </button>
+
+          <button type="button" class="ah-card" data-open-view="x-labs">
+            <div class="ah-card-top"><div class="ah-ico">🧪</div><span class="ah-tag">5 Interactive Labs</span></div>
+            <div class="ah-card-title">Interactive Math Labs<small class="vi">Giác kế số, Đo đất, Góc sút, Hoa tiêu, Ghép thẻ</small></div>
+            <div class="ah-card-desc">Tilt-sensor clinometer, polygon Heron plotter, football angle, storm game &amp; cards.</div>
+            <span class="ah-card-go">Open Labs →</span>
+          </button>
+
+          <button type="button" class="ah-card" data-open-view="quiz">
+            <div class="ah-card-top"><div class="ah-ico">🏆</div><span class="ah-tag">31 Qs • 6 Modes</span></div>
+            <div class="ah-card-title">Quick Quiz Challenge<small class="vi">Trắc nghiệm nhanh 6 chế độ chơi có tính điểm</small></div>
+            <div class="ah-card-desc">3 lives, timer bonus, 50:50 lifeline, Trig Sprint, Spot the Mistake &amp; Missions.</div>
+            <span class="ah-card-go">Open Quick Quiz →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
 <section class="section" id="remember"><div class="container"><div class="section-header"><h2 class="section-title">6 things to remember<small class="vi">6 điều cần nhớ</small></h2><p class="section-desc">Guess first, then tap a card to check.<small class="vi">Đoán trước, rồi bấm vào thẻ để kiểm tra.</small></p></div><div class="flips"><details class="flip"><summary>2 sides + included angle: third side?<small class="vi">Biết 2 cạnh và góc xen giữa</small></summary><div class="eq">a² = b² + c² <b class="k">− 2bc·cos A</b></div><p>⭐ Remember the MINUS sign<small class="vi">Nhớ dấu trừ</small></p></details><details class="flip"><summary>3 sides: an angle?<small class="vi">Biết 3 cạnh, tìm góc</small></summary><div class="eq">cos A = (b² + c² <b class="k">− a²</b>) / 2bc</div><p>⭐ Subtract the OPPOSITE side<small class="vi">Trừ bình phương cạnh đối</small></p></details><details class="flip"><summary>A side and its opposite angle?<small class="vi">Biết cạnh và góc đối</small></summary><div class="eq">a/sin A = b/sin B = c/sin C = <b class="k">2R</b></div><p>⭐ Match side with opposite angle<small class="vi">Cạnh nào đi với góc đối đó</small></p></details><details class="flip"><summary>2 sides + angle: area?<small class="vi">Tính diện tích</small></summary><div class="eq">S = <b class="k">½</b>·bc·<b class="k">sin A</b></div><p>⭐ Area uses SIN, not cos<small class="vi">Diện tích dùng sin</small></p></details><details class="flip"><summary>cos A is negative. What angle?<small class="vi">cos A âm là góc gì?</small></summary><div class="eq">cos A &lt; 0 ⇒ <b class="k">obtuse (góc tù)</b></div><p>⭐ Positive means acute<small class="vi">Dương là góc nhọn</small></p></details><details class="flip"><summary>Supplementary angles: who keeps the sign?<small class="vi">Góc bù: giá trị nào giữ dấu?</small></summary><div class="eq"><b class="k">sin</b>(180°−α) = sin α</div><p>⭐ cos, tan, cot change sign<small class="vi">cos, tan, cot đổi dấu</small></p></details></div></div></section>
 <!-- ==================== SECTION 1: GEOGEBRA SIMULATION ==================== -->
     <section class="section" id="geogebra">
@@ -1970,21 +2197,60 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
 <input class="field" id="prAns" inputmode="decimal" placeholder="Your answer / Đáp số (2 decimals)" aria-label="Your answer">
 <div class="row" style="margin-top:12px"><button class="btn btn-primary" id="prCheck">Check<small class="vi">Kiểm tra</small></button><button class="btn btn-secondary" id="prShow">Solution<small class="vi">Lời giải</small></button><button class="btn btn-secondary" id="prNext">New question<small class="vi">Câu mới</small></button></div>
 <p id="prScore" style="margin-top:12px"></p></div><div class="card" id="prOut" aria-live="polite"></div></div></div></section>
-<section class="section" id="dictionary"><div class="container">
 
-        <div class="glossary-head">
-          <div>
-            <h3 style="font-size:1.35rem; font-weight:800;">Math dictionary with audio<small class="vi">Từ điển thuật ngữ có phát âm</small></h3>
-            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Tap the speaker to hear each term.<small class="vi">Bấm loa để nghe phát âm.</small></p>
+    <!-- Dictionary Book Modal (Vocabulary + Speaking + Pronunciation Checker) -->
+    <div class="db-backdrop" id="dictModal" role="dialog" aria-modal="true" aria-labelledby="dictModalTitle" hidden>
+      <div class="db-modal">
+        <div class="db-mhead">
+          <div class="db-mtitle">
+            <span style="font-size:1.5rem" aria-hidden="true">📖</span>
+            <div>
+              <h3 id="dictModalTitle">Cuốn từ điển — Math Dictionary &amp; Pronunciation<small class="vi">76 thuật ngữ Toán song ngữ • 12 mẫu câu CLIL • Kiểm tra phát âm bằng micro</small></h3>
+            </div>
           </div>
-          <span class="badge badge-accent">Pronunciation tip<small class="vi">Chú ý phát âm: Cosine /ˈkoʊ.saɪn/</small></span>
+          <button type="button" class="db-close" id="closeDictModal" aria-label="Đóng cuốn từ điển" title="Đóng (Esc)">✕</button>
         </div>
 
-        <input class="field" id="dictSearch" placeholder="Search a term / Tìm thuật ngữ" aria-label="Search" style="margin-bottom:14px">
-<div class="glossary-grid" id="glossaryGrid"></div>
-<h3 id="speaking" style="margin:36px 0 14px">How to say it in English<small class="vi">Cách đọc công thức và mẫu câu thuyết trình</small></h3><div class="glossary-grid" id="phraseGrid"></div>
+        <div class="db-mbar">
+          <div class="db-tabs" role="tablist">
+            <button type="button" class="db-tab on" id="dbTabVocab" data-dbtab="vocab">📖 Vocabulary (76)<small class="vi">Từ vựng</small></button>
+            <button type="button" class="db-tab" id="dbTabSpeak" data-dbtab="speak">🗣️ Speaking (12)<small class="vi">Đọc công thức</small></button>
+            <button type="button" class="db-tab" id="dbTabPron" data-dbtab="pron">🎙️ Pronunciation<small class="vi">Kiểm tra phát âm</small></button>
+          </div>
+          <div class="db-search-wrap" id="dbSearchWrap">
+            <input class="field" id="dictSearch" placeholder="Search English or Vietnamese / Tìm từ (VD: cosine, góc tù, chiều cao...)" aria-label="Search dictionary">
+          </div>
+        </div>
+
+        <div class="db-mbody">
+          <!-- Tab 1: Vocabulary -->
+          <div class="db-pane" id="dbPaneVocab">
+            <div class="db-cats" id="dbCats">
+              <button type="button" class="db-cat on" data-dcat="all">All (76)</button>
+              <button type="button" class="db-cat" data-dcat="trig">Angles &amp; Trig (Góc &amp; LG)</button>
+              <button type="button" class="db-cat" data-dcat="theorem">Laws &amp; Algebra (Định lý)</button>
+              <button type="button" class="db-cat" data-dcat="triangle">Triangles (Tam giác)</button>
+              <button type="button" class="db-cat" data-dcat="circle">Circles &amp; Area (Hình tròn &amp; S)</button>
+              <button type="button" class="db-cat" data-dcat="steam">STEAM &amp; Exam Verbs (Thực địa)</button>
+            </div>
+            <div class="glossary-grid" id="glossaryGrid"></div>
+            <p id="dictEmpty" hidden style="text-align:center;padding:24px;color:var(--text-soft)">No matching term found.<small class="vi">Không tìm thấy thuật ngữ phù hợp.</small></p>
+          </div>
+
+          <!-- Tab 2: Speaking Phrases -->
+          <div class="db-pane" id="dbPaneSpeak" hidden>
+            <h4 id="speaking" style="margin-bottom:12px;font-size:1.05rem;font-weight:800">How to read formulas &amp; present in English<small class="vi">Bấm 🔊 để nghe chuẩn, hoặc bấm 🎙️ để luyện đọc chấm điểm ngay</small></h4>
+            <div class="glossary-grid" id="phraseGrid"></div>
+          </div>
+
+          <!-- Tab 3: Pronunciation Checker & Listening Check -->
+          <div class="db-pane" id="dbPanePron" hidden>
+            <div class="pr-wrap" id="prContainer"></div>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
+
 
     <!-- ==================== SECTION 4: QUICK QUIZ CLIL ==================== -->
     <section class="section" id="x-labs"><div class="container"><div class="section-header"><h2 class="section-title">Interactive labs<small class="vi">Phòng thực hành tương tác</small></h2></div><div class="row x-tabs"><button type="button" class="btn btn-secondary x-tab" data-x="0">📐 Clinometer<small class="vi">Giác kế số</small></button><button type="button" class="btn btn-secondary x-tab" data-x="1">🗺️ Land area<small class="vi">Đo diện tích đất</small></button><button type="button" class="btn btn-secondary x-tab" data-x="2">⚽ Shooting angle<small class="vi">Góc sút</small></button><button type="button" class="btn btn-secondary x-tab" data-x="3">⛈️ Storm Navigator<small class="vi">Hoa tiêu vượt bão</small></button><button type="button" class="btn btn-secondary x-tab" data-x="4">🃏 Formula Match<small class="vi">Ghép thẻ</small></button></div><div class="x-pan split" id="x-p0"><div class="card x-col"><button type="button" class="btn btn-secondary" id="x-sensor">Enable tilt sensor<small class="vi">Bật cảm biến nghiêng</small></button><p>Hold the phone flat and point its top edge at the roof.<small class="vi">Giữ máy nằm ngang, chĩa cạnh trên vào đỉnh công trình.</small></p><label>Angle / slider<small class="vi">Góc ngắm (thanh mô phỏng)</small><input class="field" id="x-ang" type="range" min="0" max="89" step="0.5" value="30"></label><div id="x-live" class="x-big"></div><button type="button" class="btn btn-primary" id="x-l1">Lock angle 1 (far)<small class="vi">Chốt góc 1 (xa)</small></button><button type="button" class="btn btn-primary" id="x-l2">Lock angle 2 (near)<small class="vi">Chốt góc 2 (gần)</small></button><label>Distance d (m)<small class="vi">Khoảng cách 2 vị trí</small><input class="field" id="x-d" type="number" value="20" min="0"></label><label>Eye height (m)<small class="vi">Chiều cao tầm mắt</small><input class="field" id="x-eye" type="number" value="1.6" min="0" step="0.1"></label></div><div class="card x-view"><svg id="x-cs" class="x-svg" viewBox="0 0 320 200"></svg><div id="x-co" aria-live="polite"></div></div></div><div class="x-pan split" id="x-p1" hidden><div class="card x-col"><p>Tap the grid to place 3 to 5 corners in order. Drag to edit. 1 square = 1 m.<small class="vi">Chạm để đặt 3 đến 5 đỉnh theo thứ tự, kéo để sửa. 1 ô = 1 m.</small></p><button type="button" class="btn btn-secondary" id="x-undo">Undo<small class="vi">Xóa đỉnh cuối</small></button><button type="button" class="btn btn-secondary" id="x-reset">Clear<small class="vi">Xóa hết</small></button><svg id="x-gs" class="x-svg" viewBox="-1 -1 22 22"></svg></div><div class="card x-view"><div id="x-go" aria-live="polite"></div></div></div><div class="x-pan split" id="x-p2" hidden><div class="card x-col"><p>Drag the striker or use the sliders.<small class="vi">Kéo tiền đạo hoặc dùng thanh trượt.</small></p><label>Across (m)<small class="vi">Ngang sân</small><input class="field" id="x-px" type="range" min="0" max="68" step="0.5" value="34"></label><label>From goal line (m)<small class="vi">Cách đường biên ngang</small><input class="field" id="x-py" type="range" min="1" max="52" step="0.5" value="16"></label><div id="x-so" aria-live="polite"></div></div><div class="card x-view"><svg id="x-ss" class="x-svg" viewBox="0 -3 68 56"></svg></div></div><div class="x-pan split" id="x-p3" hidden><div class="card x-col"><button type="button" class="btn btn-primary" id="x-go60">Start 60s<small class="vi">Bắt đầu 60 giây</small></button><div id="x-hud" class="x-big"></div><div id="x-sq" aria-live="polite"></div></div><div class="card x-view"><svg id="x-sea" class="x-svg" viewBox="0 0 300 220"></svg></div></div><div class="x-pan split" id="x-p4" hidden><div class="card x-col"><button type="button" class="btn btn-primary" id="x-deal">New game<small class="vi">Chơi mới</small></button><div id="x-mt" class="x-big"></div><div id="x-ml" aria-live="polite"></div></div><div class="card x-view"><div id="x-board"></div></div></div></div></section>
@@ -2529,68 +2795,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         });
       });
 
-      /* ---------- 5. CLIL GLOSSARY + WEB SPEECH API ---------- */
-      const glossaryItems = [
-        { en: 'Cosine', ipa: '/ˈkoʊ.saɪn/', vi: 'Côsin (hàm số lượng giác)', ex: 'Use the cosine of angle C.', featured: true },
-        { en: 'Law of Cosines', ipa: '/lɔː əv ˈkoʊ.saɪnz/', vi: 'Định lý Cosin', ex: 'We apply the Law of Cosines to find AB.', featured: true },
-        { en: 'Included angle', ipa: '/ɪnˈkluː.dɪd ˈæŋ.ɡəl/', vi: 'Góc xen giữa hai cạnh', ex: 'The included angle is 60 degrees.' },
-        { en: 'Opposite side', ipa: '/ˈɒp.ə.zɪt saɪd/', vi: 'Cạnh đối diện góc', ex: 'AB is the opposite side of angle C.' },
-        { en: 'Adjacent side', ipa: '/əˈdʒeɪ.sənt saɪd/', vi: 'Cạnh kề', ex: 'AC and BC are adjacent sides to angle C.' },
-        { en: 'Law of Sines', ipa: '/lɔː əv saɪnz/', vi: 'Định lý Sin', ex: 'Use the Law of Sines with circumradius R.' },
-        { en: 'Square root', ipa: '/skweər ruːt/', vi: 'Căn bậc hai', ex: 'Taking the square root gives 108.17 m.' },
-        { en: 'Approximately', ipa: '/əˈprɒk.sɪ.mət.li/', vi: 'Xấp xỉ, gần bằng (≈)', ex: 'The distance is approximately 4.80 km.' }
-      ];
-
-      function speakTerm(text, btn) {
-        if (!('speechSynthesis' in window)) {
-          alert('Trình duyệt của bạn chưa hỗ trợ đọc phát âm tự động.');
-          return;
-        }
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'en-US';
-        utter.rate = 0.92;
-        btn.classList.add('speaking');
-        utter.onend = () => btn.classList.remove('speaking');
-        utter.onerror = () => btn.classList.remove('speaking');
-        window.speechSynthesis.speak(utter);
-      }
-
-      "Triangle,ˈtraɪ.æŋ.ɡəl,Tam giác;Vertex,ˈvɜː.teks,Đỉnh;Side,saɪd,Cạnh;Angle,ˈæŋ.ɡəl,Góc;Acute angle,əˈkjuːt ˈæŋ.ɡəl,Góc nhọn;Right angle,raɪt ˈæŋ.ɡəl,Góc vuông;Obtuse angle,əbˈtjuːs ˈæŋ.ɡəl,Góc tù;Right triangle,raɪt ˈtraɪ.æŋ.ɡəl,Tam giác vuông;Isosceles triangle,aɪˈsɒs.əl.iːz ˈtraɪ.æŋ.ɡəl,Tam giác cân;Equilateral triangle,ˌiː.kwɪˈlæt.ər.əl ˈtraɪ.æŋ.ɡəl,Tam giác đều;Sine,saɪn,Sin;Tangent,ˈtæn.dʒənt,Tang;Cotangent,ˌkəʊˈtæn.dʒənt,Côtang;Area,ˈeə.ri.ə,Diện tích;Perimeter,pəˈrɪm.ɪ.tər,Chu vi;Semi-perimeter,ˌsem.i.pəˈrɪm.ɪ.tər,Nửa chu vi;Median,ˈmiː.di.ən,Đường trung tuyến;Altitude,ˈæl.tɪ.tjuːd,Đường cao;Angle bisector,ˈæŋ.ɡəl baɪˈsek.tər,Đường phân giác;Circumcircle,ˈsɜː.kəm.sɜː.kəl,Đường tròn ngoại tiếp;Circumradius,ˌsɜː.kəmˈreɪ.di.əs,Bán kính ngoại tiếp;Incircle,ˈɪn.sɜː.kəl,Đường tròn nội tiếp;Inradius,ˈɪnˌreɪ.di.əs,Bán kính nội tiếp;Supplementary angles,ˌsʌp.lɪˈmen.tər.i ˈæŋ.ɡəlz,Hai góc bù nhau;Complementary angles,ˌkɒm.plɪˈmen.tər.i ˈæŋ.ɡəlz,Hai góc phụ nhau;Pythagorean theorem,paɪˌθæɡ.əˈriː.ən ˈθɪə.rəm,Định lý Pythagore;Distance,ˈdɪs.təns,Khoảng cách;Height,haɪt,Chiều cao".split(';').forEach((t) => { const [en, ipa, vi] = t.split(','); glossaryItems.push({ en, ipa: '/' + ipa + '/', vi }); });
-      const phrases = [
-        ['a² = b² + c² − 2bc·cos A', 'a squared equals b squared plus c squared minus two b c cosine A', 'a bình bằng b bình cộng c bình trừ 2bc cos A'],
-        ['a / sin A = 2R', 'a over sine A equals two R', 'a chia sin A bằng 2R'],
-        ['S = ½ab·sin C', 'The area equals one half a b sine C', 'Diện tích bằng một nửa ab sin C'],
-        ['Opening', 'Today our group will solve a real-life problem using the Law of Cosines.', 'Hôm nay nhóm em giải một bài toán thực tế bằng định lý Cosin.'],
-        ['Conclusion', 'Therefore, the distance AB is approximately 108.17 metres.', 'Vậy khoảng cách AB xấp xỉ 108,17 m.']
-      ].map(([ipa, say, vi]) => ({ en: say, say, ipa, vi }));
-      ['Dùng côsin của góc C.', 'Áp dụng định lý Cosin để tìm AB.', 'Góc xen giữa bằng 60 độ.', 'AB là cạnh đối của góc C.', 'AC và BC là hai cạnh kề góc C.', 'Dùng định lý Sin với bán kính R.', 'Lấy căn bậc hai được 108,17 m.', 'Khoảng cách xấp xỉ 4,80 km.'].forEach((v, i) => { glossaryItems[i].ex += '<small class="vi">' + v + '</small>'; });
-      const glossaryGrid = document.getElementById('glossaryGrid');
-      [...glossaryItems, ...phrases].forEach((item) => {
-        const card = document.createElement('div');
-        card.className = 'gloss-card' + (item.featured ? ' featured' : '');
-        card.innerHTML = `
-          <div class="gloss-top">
-            <div>
-              <div class="gloss-en">${item.en}</div>
-              <div class="gloss-ipa">${item.ipa}</div>
-            </div>
-            <button type="button" class="speak-btn" aria-label="Nghe phát âm ${item.en}" title="Nghe phát âm">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-              </svg>
-            </button>
-          </div>
-          <div class="gloss-vi">${item.vi}</div>
-          ${item.ex ? '<div class="gloss-ex">“' + item.ex + '”</div>' : ''}
-        `;
-        card.querySelector('.speak-btn').addEventListener('click', (e) => {
-          speakTerm(item.en, e.currentTarget);
-        });
-        (item.say ? document.getElementById('phraseGrid') : glossaryGrid).appendChild(card);
-      });
+      /* ---------- 5. CLIL GLOSSARY handled by upgraded v5 module ---------- */
 
       /* ---------- 6. INTERACTIVE QUICK QUIZ CLIL ---------- */
       const quizQuestions = [
@@ -2783,10 +2988,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       }
 
       /* ---------- DICTIONARY SEARCH, TRIG TABLE ---------- */
-      const plain = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-      document.getElementById('dictSearch').addEventListener('input', (e) => {
-        [...glossaryGrid.children].forEach((c) => { c.style.display = plain(c.textContent).includes(plain(e.target.value.trim())) ? '' : 'none'; });
-      });
+      // Dictionary search upgraded in v5 module
       document.getElementById('trigTable').innerHTML = ['α 0° 30° 45° 60° 90° 120° 135° 150° 180°',
         'sin 0 1/2 √2/2 √3/2 1 √3/2 √2/2 1/2 0', 'cos 1 √3/2 √2/2 1/2 0 −1/2 −√2/2 −√3/2 −1',
         'tan 0 √3/3 1 √3 ‖ −√3 −1 −√3/3 0', 'cot ‖ √3 1 √3/3 0 −√3/3 −1 −√3 ‖']
@@ -4381,6 +4583,725 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   });
 
   renderAll();
+})();
+</script>
+
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== A. COMPACT APP-HUB VIEW ROUTER ==================== */
+  const heroSec = document.querySelector('section.hero');
+  const homeHub = document.getElementById('homeHub');
+  const backBar = document.getElementById('ahBackBar');
+  const backBtn = document.getElementById('ahBackHome');
+  const barTitle = document.getElementById('ahBarTitle');
+
+  const VIEWS = {
+    home:       { title: 'Home Hub • Trang chủ', sections: [] },
+    roadmap:    { title: '🗺️ Learning Path & Advanced • Lộ trình học 6 chặng', sections: ['roadmap'] },
+    calculator: { title: '🧮 Angle & Triangle Calculator • Máy tính lượng giác', sections: ['calculator'] },
+    formulas:   { title: '📐 Formulas & 6 Key Cards • Công thức trọng tâm', sections: ['remember', 'formulas'] },
+    geogebra:   { title: '📊 GeoGebra Simulation • Mô phỏng bờ biển Phan Thiết', sections: ['geogebra'] },
+    steam:      { title: '🌊 STEAM Project • Mũi Né – Hòn Rơm', sections: ['steam'] },
+    practice:   { title: '✏️ Random Practice • Luyện tập ngẫu nhiên', sections: ['practice'] },
+    'x-labs':   { title: '🧪 Interactive Labs • 5 Phòng thực hành', sections: ['x-labs'] },
+    quiz:       { title: '🏆 Quick Quiz Challenge • 6 Chế độ chơi', sections: ['quiz'] }
+  };
+
+  const ALL_SECTION_IDS = ['remember', 'geogebra', 'steam', 'calculator', 'formulas', 'roadmap', 'practice', 'x-labs', 'quiz'];
+  let currentView = 'home';
+
+  function showView(viewId, scrollTop = true) {
+    if (!VIEWS[viewId]) viewId = 'home';
+    currentView = viewId;
+    const isHome = viewId === 'home';
+
+    // Toggle Hero & Home Hub vs Back Bar
+    if (heroSec) heroSec.classList.toggle('ah-hidden', !isHome);
+    if (homeHub) homeHub.classList.toggle('ah-hidden', !isHome);
+    if (backBar) backBar.classList.toggle('ah-hidden', isHome);
+    if (barTitle) barTitle.textContent = VIEWS[viewId].title;
+
+    // Show ONLY the selected view's sections
+    const activeIds = new Set(VIEWS[viewId].sections);
+    ALL_SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('ah-hidden', !activeIds.has(id));
+    });
+
+    // Update active state in navbar & mobile menu
+    document.querySelectorAll('.nav-links a[data-view], .mobile-menu a[data-view]').forEach((a) => {
+      a.classList.toggle('ah-active', a.dataset.view === viewId);
+    });
+
+    // Redraw GeoGebra canvas when revealed
+    if (viewId === 'geogebra') {
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    }
+
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Wire brand logo -> Home
+  const brandLink = document.querySelector('.brand');
+  if (brandLink) {
+    brandLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showView('home');
+    });
+  }
+
+  // Wire back button -> Home
+  if (backBtn) backBtn.addEventListener('click', () => showView('home'));
+
+  // Wire all Hub cards
+  document.querySelectorAll('[data-open-view]').forEach((btn) => {
+    btn.addEventListener('click', () => showView(btn.dataset.openView));
+  });
+
+  // Wire all internal section links (navbar, hero CTA buttons, etc.)
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const href = a.getAttribute('href').slice(1);
+    if (href === 'home' || href === 'top') {
+      a.addEventListener('click', (e) => { e.preventDefault(); showView('home'); });
+    } else if (VIEWS[href]) {
+      a.addEventListener('click', (e) => { e.preventDefault(); showView(href); });
+    }
+  });
+
+  // Hook "Open on canvas" inside STEAM project so it switches view to GeoGebra
+  const loadBayBtn = document.getElementById('loadBayToSim');
+  if (loadBayBtn) {
+    loadBayBtn.addEventListener('click', () => {
+      showView('geogebra');
+    });
+  }
+
+  /* ==================== B. EXPANDED DICTIONARY (76 TERMS + 12 SPEAKING PHRASES) ==================== */
+  const PRON_KEY = 'htl_pron_v1';
+  function loadMastered() {
+    try { return new Set(JSON.parse(localStorage.getItem(PRON_KEY) || '[]')); } catch (e) { return new Set(); }
+  }
+  const mastered = loadMastered();
+  const saveMastered = () => { try { localStorage.setItem(PRON_KEY, JSON.stringify([...mastered])); } catch (e) {} };
+
+  // Format: [en, ipa, vi, cat, exEn, exVn, hard?, tip?]
+  const VOCAB_DATA = [
+    // Angles & Trig (21)
+    ['Cosine', '/ˈkoʊ.saɪn/', 'Côsin (hàm lượng giác)', 'trig', 'Use the cosine of angle C.', 'Dùng côsin của góc C.', 1, 'Đọc là "KÔU-sai-n" (âm /oʊ/ rõ ở đầu, âm /aɪ/ ở sau, KHÔNG đọc là "cô-sin").'],
+    ['Sine', '/saɪn/', 'Sin (hàm lượng giác)', 'trig', 'Sine is always positive in a triangle.', 'Sin luôn dương trong tam giác.', 1, 'Đọc giống từ "sign" (/saɪn/), âm /aɪ/ kéo rõ.'],
+    ['Tangent', '/ˈtæn.dʒənt/', 'Tang (tan = sin/cos)', 'trig', 'Tangent of 45 degrees equals one.', 'Tang của 45 độ bằng 1.', 1, 'Trọng âm rơi vào âm đầu: "TĂN-giầnt".'],
+    ['Cotangent', '/ˌkoʊˈtæn.dʒənt/', 'Côtang (cot = cos/sin)', 'trig', 'Cotangent is the reciprocal of tangent.', 'Côtang là nghịch đảo của tang.', 1, 'Ghép "kôu" + "TĂN-giầnt".'],
+    ['Angle', '/ˈæŋ.ɡəl/', 'Góc', 'trig', 'Measure the angle in degrees.', 'Đo góc theo đơn vị độ.', 0],
+    ['Included angle', '/ɪnˈkluː.dɪd ˈæŋ.ɡəl/', 'Góc xen giữa hai cạnh', 'trig', 'The included angle is 60 degrees.', 'Góc xen giữa bằng 60 độ.', 1, 'Đọc rõ đuôi "-did" ở "in-CLU-did".'],
+    ['Acute angle', '/əˈkjuːt ˈæŋ.ɡəl/', 'Góc nhọn (< 90°)', 'trig', 'An acute angle has positive cosine.', 'Góc nhọn có cos dương.', 1, 'Đọc "ơ-KIUT" (nhấn âm 2).'],
+    ['Right angle', '/raɪt ˈæŋ.ɡəl/', 'Góc vuông (= 90°)', 'trig', 'At a right angle, cosine equals zero.', 'Tại góc vuông, cos bằng 0.', 0],
+    ['Obtuse angle', '/əbˈtuːs ˈæŋ.ɡəl/', 'Góc tù (90° < α < 180°)', 'trig', 'An obtuse angle has negative cosine.', 'Góc tù có cos âm.', 1, 'Đọc "ơb-TIU-s" (nhấn âm 2, bật âm /s/ cuối).'],
+    ['Straight angle', '/streɪt ˈæŋ.ɡəl/', 'Góc bẹt (= 180°)', 'trig', 'A straight angle measures 180 degrees.', 'Góc bẹt có số đo 180 độ.', 0],
+    ['Supplementary angles', '/ˌsʌp.lɪˈmen.tər.i ˈæŋ.ɡəlz/', 'Hai góc bù nhau (tổng 180°)', 'trig', 'Supplementary angles have equal sines.', 'Hai góc bù nhau có sin bằng nhau.', 1, 'Nhấn âm 3: "sắp-lơ-MEN-tơ-ri".'],
+    ['Complementary angles', '/ˌkɒm.plɪˈmen.tər.i ˈæŋ.ɡəlz/', 'Hai góc phụ nhau (tổng 90°)', 'trig', 'Sine of 30° equals cosine of 60°.', 'Sin 30° bằng cos 60°.', 1, 'Nhấn âm 3: "com-plơ-MEN-tơ-ri".'],
+    ['Exterior angle', '/ɪkˈstɪə.ri.ər ˈæŋ.ɡəl/', 'Góc ngoài tam giác', 'trig', 'An exterior angle equals the sum of two remote interior angles.', 'Góc ngoài bằng tổng hai góc trong không kề nó.', 1],
+    ['Interior angle', '/ɪnˈtɪə.ri.ər ˈæŋ.ɡəl/', 'Góc trong tam giác', 'trig', 'Interior angles of a triangle sum to 180 degrees.', 'Tổng 3 góc trong tam giác bằng 180 độ.', 0],
+    ['Degree', '/dɪˈɡriː/', 'Độ (°)', 'trig', 'Convert radians to degrees.', 'Đổi rađian sang độ.', 0],
+    ['Radian', '/ˈreɪ.di.ən/', 'Rađian (đơn vị đo góc)', 'trig', 'Make sure your calculator is not in radian mode.', 'Đảm bảo máy tính không để chế độ Radian.', 0],
+    ['Unit semicircle', '/ˈjuː.nɪt ˈsem.i.sɜː.kəl/', 'Nửa đường tròn đơn vị', 'trig', 'We define sine and cosine on the unit semicircle.', 'Ta định nghĩa sin và cos trên nửa đường tròn đơn vị.', 0],
+    ['Angle of elevation', '/ˈæŋ.ɡəl əv ˌel.ɪˈveɪ.ʃən/', 'Góc nâng (nhìn lên)', 'trig', 'Measure the angle of elevation to the roof.', 'Đo góc nâng lên đỉnh mái nhà.', 1, 'Nhấn âm 3 của elevation: "e-lơ-VÂY-shần".'],
+    ['Angle of depression', '/ˈæŋ.ɡəl əv dɪˈpreʃ.ən/', 'Góc hạ (nhìn xuống)', 'trig', 'From the lighthouse, find the angle of depression to the boat.', 'Từ hải đăng tìm góc hạ nhìn xuống tàu.', 0],
+    ['Trigonometry', '/ˌtrɪɡ.əˈnɒm.ə.tri/', 'Lượng giác học', 'trig', 'Trigonometry helps measure indirect distances.', 'Lượng giác giúp đo khoảng cách gián tiếp.', 1, 'Đọc "tri-gơ-NO-mơ-tri" (nhấn âm 3).'],
+    ['Trigonometric ratio', '/ˌtrɪɡ.ə.nəˈmet.rɪk ˈreɪ.ʃi.oʊ/', 'Tỉ số lượng giác', 'trig', 'Learn the four trigonometric ratios.', 'Học 4 tỉ số lượng giác.', 1],
+
+    // Laws & Algebra (15)
+    ['Law of Cosines', '/lɔː əv ˈkoʊ.saɪnz/', 'Định lý Cosin', 'theorem', 'We apply the Law of Cosines to find AB.', 'Ta áp dụng định lý Cosin để tìm AB.', 1, 'Nhớ âm /z/ số nhiều ở cuối "Cosines".'],
+    ['Law of Sines', '/lɔː əv saɪnz/', 'Định lý Sin', 'theorem', 'Use the Law of Sines with circumradius R.', 'Dùng định lý Sin với bán kính R.', 1, 'Đọc rõ số nhiều "Sines" (/saɪnz/).'],
+    ['Heron’s formula', '/ˈher.ənz ˈfɔːr.mjə.lə/', 'Công thức Hê-rông', 'theorem', 'Heron’s formula calculates area from three sides.', 'Công thức Hê-rông tính diện tích từ 3 cạnh.', 1],
+    ['Pythagorean theorem', '/paɪˌθæɡ.əˈriː.ən ˈθɪə.rəm/', 'Định lý Pythagore', 'theorem', 'The Pythagorean theorem only applies to right triangles.', 'Định lý Pythagore chỉ dùng cho tam giác vuông.', 1, 'Đọc "pai-thă-gơ-RI-ần THI-ơ-rầm".'],
+    ['Triangle inequality', '/ˈtraɪ.æŋ.ɡəl ˌɪn.ɪˈkwɒl.ə.ti/', 'Bất đẳng thức tam giác', 'theorem', 'The sum of any two sides must exceed the third side.', 'Tổng 2 cạnh bất kỳ phải lớn hơn cạnh thứ 3.', 1],
+    ['Corollary', '/kəˈrɒl.ər.i/', 'Hệ quả', 'theorem', 'Use the angle corollary to find cosine A.', 'Dùng hệ quả tính góc để tìm cos A.', 1],
+    ['Identity', '/aɪˈden.tə.ti/', 'Hằng đẳng thức / Hệ thức', 'theorem', 'Sine squared plus cosine squared equals one is a key identity.', 'sin² + cos² = 1 là hệ thức cơ bản.', 0],
+    ['Formula', '/ˈfɔːr.mjə.lə/', 'Công thức', 'theorem', 'Choose the right formula for the given data.', 'Chọn đúng công thức cho dữ kiện đã cho.', 0],
+    ['Equation', '/ɪˈkweɪ.ʒən/', 'Phương trình', 'theorem', 'Solve the equation for side c.', 'Giải phương trình tìm cạnh c.', 0],
+    ['Square root', '/skweər ruːt/', 'Căn bậc hai (√)', 'theorem', 'Taking the square root gives 108.17 meters.', 'Lấy căn bậc hai được 108,17 m.', 0],
+    ['Squared', '/skweərd/', 'Bình phương (x²)', 'theorem', 'a squared equals b squared plus c squared.', 'a bình bằng b bình cộng c bình.', 0],
+    ['Ratio', '/ˈreɪ.ʃi.oʊ/', 'Tỉ số / Tỉ lệ', 'theorem', 'The ratio of side a to sine A equals 2R.', 'Tỉ số cạnh a chia sin A bằng 2R.', 0],
+    ['Reciprocal', '/rɪˈsɪp.rə.kəl/', 'Số nghịch đảo', 'theorem', 'Cotangent is the reciprocal of tangent.', 'Cot là nghịch đảo của tan.', 1],
+    ['Undefined', '/ˌʌn.dɪˈfaɪnd/', 'Không xác định', 'theorem', 'Tangent of 90 degrees is undefined.', 'Tang 90 độ không xác định.', 0],
+    ['Metric relations', '/ˈmet.rɪk rɪˈleɪ.ʃənz/', 'Các hệ thức lượng', 'theorem', 'Metric relations connect sides and angles.', 'Hệ thức lượng liên kết cạnh và góc.', 0],
+
+    // Triangles & Special Lines (17)
+    ['Triangle', '/ˈtraɪ.æŋ.ɡəl/', 'Tam giác', 'triangle', 'Model the bay as triangle OAB.', 'Mô hình hóa vịnh biển thành tam giác OAB.', 0],
+    ['Vertex', '/ˈvɜːr.teks/', 'Đỉnh (số nhiều: vertices)', 'triangle', 'Vertex A is opposite to side a.', 'Đỉnh A đối diện cạnh a.', 0],
+    ['Side', '/saɪd/', 'Cạnh', 'triangle', 'We know two sides and the included angle.', 'Ta biết hai cạnh và góc xen giữa.', 0],
+    ['Opposite side', '/ˈɒp.ə.zɪt saɪd/', 'Cạnh đối diện góc', 'triangle', 'AB is the opposite side of angle C.', 'AB là cạnh đối của góc C.', 0],
+    ['Adjacent side', '/əˈdʒeɪ.sənt saɪd/', 'Cạnh kề', 'triangle', 'AC and BC are adjacent sides to angle C.', 'AC và BC là hai cạnh kề góc C.', 1, 'Đọc "ơ-JÂY-sầnt" (nhấn âm 2).'],
+    ['Hypotenuse', '/haɪˈpɒt.ən.juːz/', 'Cạnh huyền (tam giác vuông)', 'triangle', 'The hypotenuse is the longest side of a right triangle.', 'Cạnh huyền là cạnh dài nhất trong tam giác vuông.', 1, 'Đọc "hai-PO-tơ-niu-z" (nhấn âm 2).'],
+    ['Right triangle', '/raɪt ˈtraɪ.æŋ.ɡəl/', 'Tam giác vuông', 'triangle', 'A 3-4-5 triangle is a right triangle.', 'Tam giác 3-4-5 là tam giác vuông.', 0],
+    ['Isosceles triangle', '/aɪˈsɒs.əl.iːz ˈtraɪ.æŋ.ɡəl/', 'Tam giác cân', 'triangle', 'An isosceles triangle has two equal sides.', 'Tam giác cân có hai cạnh bằng nhau.', 1, 'Đọc "ai-SO-sơ-li-z" (nhấn âm 2, kết thúc bằng âm /iːz/).'],
+    ['Equilateral triangle', '/ˌiː.kwɪˈlæt.ər.əl ˈtraɪ.æŋ.ɡəl/', 'Tam giác đều', 'triangle', 'Each angle of an equilateral triangle is 60 degrees.', 'Mỗi góc của tam giác đều bằng 60 độ.', 1, 'Đọc "i-qui-LĂ-tơ-rồ".'],
+    ['Scalene triangle', '/ˈskeɪ.liːn ˈtraɪ.æŋ.ɡəl/', 'Tam giác thường (3 cạnh khác nhau)', 'triangle', 'A scalene triangle has three unequal sides.', 'Tam giác thường có 3 cạnh không bằng nhau.', 1],
+    ['Acute triangle', '/əˈkjuːt ˈtraɪ.æŋ.ɡəl/', 'Tam giác nhọn', 'triangle', 'All three angles are less than 90 degrees.', 'Cả 3 góc đều nhỏ hơn 90 độ.', 0],
+    ['Obtuse triangle', '/əbˈtuːs ˈtraɪ.æŋ.ɡəl/', 'Tam giác tù', 'triangle', 'A 5-8-11 triangle is an obtuse triangle.', 'Tam giác 5-8-11 là tam giác tù.', 0],
+    ['Median', '/ˈmiː.di.ən/', 'Đường trung tuyến', 'triangle', 'A median joins a vertex to the midpoint of the opposite side.', 'Trung tuyến nối đỉnh với trung điểm cạnh đối.', 0],
+    ['Altitude', '/ˈæl.tɪ.tjuːd/', 'Đường cao', 'triangle', 'Area equals one half base times altitude.', 'Diện tích bằng nửa cạnh đáy nhân đường cao.', 1],
+    ['Angle bisector', '/ˈæŋ.ɡəl baɪˈsek.tər/', 'Đường phân giác', 'triangle', 'The angle bisector splits an angle into two equal parts.', 'Phân giác chia góc thành hai phần bằng nhau.', 1],
+    ['Perpendicular', '/ˌpɜːr.pənˈdɪk.jə.lər/', 'Vuông góc', 'triangle', 'The altitude is perpendicular to the base.', 'Đường cao vuông góc với cạnh đáy.', 1, 'Đọc "pơ-pần-ĐÍCH-kiu-lơ" (nhấn âm 3).'],
+    ['Midpoint', '/ˈmɪd.pɔɪnt/', 'Trung điểm', 'triangle', 'M is the midpoint of segment BC.', 'M là trung điểm đoạn BC.', 0],
+
+    // Circles & Area (10)
+    ['Area', '/ˈeə.ri.ə/', 'Diện tích (S)', 'circle', 'Find the area of the triangular park.', 'Tìm diện tích công viên hình tam giác.', 0],
+    ['Perimeter', '/pəˈrɪm.ɪ.tər/', 'Chu vi (2p)', 'circle', 'Add all three sides to get the perimeter.', 'Cộng cả 3 cạnh để được chu vi.', 1, 'Nhấn âm 2: "pơ-RI-mơ-tơ".'],
+    ['Semi-perimeter', '/ˌsem.i.pəˈrɪm.ɪ.tər/', 'Nửa chu vi (p)', 'circle', 'Semi-perimeter p equals half the perimeter.', 'Nửa chu vi p bằng một nửa chu vi.', 1],
+    ['Circumcircle', '/ˈsɜːr.kəm.sɜːr.kəl/', 'Đường tròn ngoại tiếp', 'circle', 'The circumcircle passes through all three vertices.', 'Đường tròn ngoại tiếp đi qua cả 3 đỉnh.', 1],
+    ['Circumradius', '/ˌsɜːr.kəmˈreɪ.di.əs/', 'Bán kính ngoại tiếp (R)', 'circle', 'Compute the circumradius using R = abc / 4S.', 'Tính bán kính ngoại tiếp bằng R = abc / 4S.', 1, 'Đọc "sơ-cầm-RÂY-đi-ớt".'],
+    ['Circumcenter', '/ˈsɜːr.kəm.sen.tər/', 'Tâm đường tròn ngoại tiếp', 'circle', 'Place the 5G tower at the circumcenter.', 'Đặt trạm 5G tại tâm đường tròn ngoại tiếp.', 0],
+    ['Incircle', '/ˈɪn.sɜːr.kəl/', 'Đường tròn nội tiếp', 'circle', 'The incircle touches all three sides internally.', 'Đường tròn nội tiếp tiếp xúc cả 3 cạnh.', 0],
+    ['Inradius', '/ˈɪn.reɪ.di.əs/', 'Bán kính nội tiếp (r)', 'circle', 'Divide area by semi-perimeter to get the inradius.', 'Lấy diện tích chia nửa chu vi ra bán kính nội tiếp.', 1],
+    ['Diameter', '/daɪˈæm.ɪ.tər/', 'Đường kính (2R)', 'circle', '2R is the diameter of the circumcircle.', '2R là đường kính đường tròn ngoại tiếp.', 1, 'Nhấn âm 2: "đai-Ă-mơ-tơ".'],
+    ['Polygon', '/ˈpɒl.i.ɡɒn/', 'Đa giác', 'circle', 'Split the polygon into non-overlapping triangles.', 'Chia đa giác thành các tam giác không chồng chéo.', 0],
+
+    // STEAM, Surveying & Presentation Verbs (13)
+    ['Approximately', '/əˈprɒk.sɪ.mət.li/', 'Xấp xỉ, gần bằng (≈)', 'steam', 'The distance is approximately 4.80 kilometers.', 'Khoảng cách xấp xỉ 4,80 km.', 1, 'Đọc "ơ-PROK-sơ-mợt-li" (nhấn âm 2).'],
+    ['Distance', '/ˈdɪs.təns/', 'Khoảng cách', 'steam', 'Calculate the direct distance across the bay.', 'Tính khoảng cách trực tiếp qua vịnh.', 0],
+    ['Height', '/haɪt/', 'Chiều cao', 'steam', 'Measure the height of the flagpole.', 'Đo chiều cao cột cờ.', 1, 'Đọc là "hai-t" (/haɪt/), KHÔNG đọc là "hây".'],
+    ['Triangulation', '/traɪˌæŋ.ɡjəˈleɪ.ʃən/', 'Phép đo tam giác', 'steam', 'Surveyors use triangulation across rivers.', 'Kỹ sư dùng phép đo tam giác qua sông.', 1, 'Nhấn âm 4: "trai-ăng-giu-LÂY-shần".'],
+    ['Clinometer', '/klaɪˈnɒm.ɪ.tər/', 'Giác kế (dụng cụ đo góc nâng)', 'steam', 'Use a clinometer to lock the elevation angle.', 'Dùng giác kế để chốt góc nâng.', 1, 'Đọc "clai-NO-mơ-tơ" (nhấn âm 2).'],
+    ['Baseline', '/ˈbeɪs.laɪn/', 'Đoạn chuẩn đo đạc', 'steam', 'Walk a 50-meter baseline along the riverbank.', 'Đo đoạn chuẩn 50 m dọc bờ sông.', 0],
+    ['Coordinate', '/koʊˈɔːr.dɪ.nət/', 'Tọa độ', 'steam', 'Plot the vertices on the coordinate grid.', 'Đặt các đỉnh lên lưới tọa độ.', 1],
+    ['Bearing', '/ˈbeə.rɪŋ/', 'Góc phương vị (hàng hải)', 'steam', 'Determine the bearing between the two ship paths.', 'Xác định góc phương vị giữa hai hướng tàu.', 0],
+    ['Observation point', '/ˌɒb.zəˈveɪ.ʃən pɔɪnt/', 'Điểm / Trạm quan sát', 'steam', 'Find the distance between two observation points.', 'Tìm khoảng cách giữa hai trạm quan sát.', 0],
+    ['Substitute', '/ˈsʌb.stɪ.tjuːt/', 'Thay số vào công thức', 'steam', 'Substitute the given values into the formula.', 'Thay các giá trị đã cho vào công thức.', 1],
+    ['Calculate', '/ˈkæl.kjə.leɪt/', 'Tính toán', 'steam', 'Calculate side AB to two decimal places.', 'Tính cạnh AB làm tròn 2 chữ số thập phân.', 0],
+    ['Verify', '/ˈver.ɪ.faɪ/', 'Kiểm chứng / Xác minh', 'steam', 'Verify the result using GeoGebra.', 'Kiểm chứng kết quả bằng GeoGebra.', 0],
+    ['Conclusion', '/kənˈkluː.ʒən/', 'Kết luận', 'steam', 'In conclusion, the distance is 108.17 meters.', 'Kết luận: khoảng cách là 108,17 m.', 0]
+  ];
+
+  // 12 Speaking / Formula Reading Sentences
+  const SPEAKING_DATA = [
+    { label: 'a² = b² + c² − 2bc·cos A', en: 'a squared equals b squared plus c squared minus two b c cosine A', ipa: 'Law of Cosines', vi: 'a bình bằng b bình cộng c bình trừ 2bc cos A' },
+    { label: 'cos A = (b² + c² − a²) / 2bc', en: 'cosine A equals b squared plus c squared minus a squared over two b c', ipa: 'Angle Corollary', vi: 'cos A bằng b bình cộng c bình trừ a bình chia 2bc' },
+    { label: 'a / sin A = 2R', en: 'a over sine A equals two R', ipa: 'Law of Sines', vi: 'a chia sin A bằng 2R' },
+    { label: 'S = ½ab·sin C', en: 'The area equals one half a b sine C', ipa: 'Triangle Area (SAS)', vi: 'Diện tích bằng một nửa ab sin C' },
+    { label: 'S = p·r', en: 'The area equals semi-perimeter times inradius', ipa: 'Area with Inradius', vi: 'Diện tích bằng nửa chu vi nhân bán kính nội tiếp' },
+    { label: 'sin(180° − α) = sin α', en: 'sine of one hundred eighty degrees minus alpha equals sine alpha', ipa: 'Supplementary Rule', vi: 'Sin của 180 độ trừ alpha bằng sin alpha' },
+    { label: 'cos(180° − α) = −cos α', en: 'cosine of one hundred eighty degrees minus alpha equals negative cosine alpha', ipa: 'Supplementary Cosine', vi: 'Cos của 180 độ trừ alpha bằng trừ cos alpha' },
+    { label: 'Opening • Mở đầu', en: 'Today our group will solve a real-life problem using the Law of Cosines.', ipa: 'Presentation Intro', vi: 'Hôm nay nhóm em sẽ giải một bài toán thực tế bằng định lý Cosin.' },
+    { label: 'Given • Dữ kiện', en: 'In triangle A B C, we know two sides and the included angle.', ipa: 'Stating Data', vi: 'Trong tam giác ABC, ta biết hai cạnh và góc xen giữa.' },
+    { label: 'Formula • Công thức', en: 'Because this is not a right triangle, we apply the Law of Cosines.', ipa: 'Explaining Method', vi: 'Vì đây không phải tam giác vuông, ta áp dụng định lý Cosin.' },
+    { label: 'Verification • Kiểm chứng', en: 'We used GeoGebra to verify that segment A B matches our calculation.', ipa: 'ICT Check', vi: 'Chúng em dùng GeoGebra để kiểm chứng đoạn AB trùng khớp phép tính.' },
+    { label: 'Conclusion • Kết luận', en: 'Therefore, the distance A B is approximately one hundred eight point one seven meters.', ipa: 'Final Answer', vi: 'Vậy khoảng cách AB xấp xỉ 108,17 mét.' }
+  ];
+
+  /* ---------- Speech Synthesis Helper ---------- */
+  function speakText(text, rate = 0.9, btnEl = null) {
+    if (!('speechSynthesis' in window)) {
+      alert('Trình duyệt của bạn chưa hỗ trợ đọc phát âm tự động.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = rate;
+    if (btnEl) {
+      btnEl.classList.add('speaking');
+      u.onend = () => btnEl.classList.remove('speaking');
+      u.onerror = () => btnEl.classList.remove('speaking');
+    }
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ---------- Render Expanded Dictionary & Speaking Cards ---------- */
+  const modal = document.getElementById('dictModal');
+  const closeBtn = document.getElementById('closeDictModal');
+  const tabVocab = document.getElementById('dbTabVocab');
+  const tabSpeak = document.getElementById('dbTabSpeak');
+  const tabPron = document.getElementById('dbTabPron');
+  const paneVocab = document.getElementById('dbPaneVocab');
+  const paneSpeak = document.getElementById('dbPaneSpeak');
+  const panePron = document.getElementById('dbPanePron');
+  const searchWrap = document.getElementById('dbSearchWrap');
+  const searchIn = document.getElementById('dictSearch');
+  const vocabGrid = document.getElementById('glossaryGrid');
+  const phraseGrid = document.getElementById('phraseGrid');
+  const emptyMsg = document.getElementById('dictEmpty');
+  const catsWrap = document.getElementById('dbCats');
+
+  const plainStr = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  let activeCat = 'all';
+
+  function renderVocabCards() {
+    const q = plainStr((searchIn ? searchIn.value : '').trim());
+    vocabGrid.innerHTML = '';
+    let shown = 0;
+
+    VOCAB_DATA.forEach((row) => {
+      const [en, ipa, vi, cat, exEn, exVn, hard] = row;
+      if (activeCat !== 'all' && cat !== activeCat) return;
+      if (q && !plainStr(`${en} ${vi} ${exEn} ${exVn}`).includes(q)) return;
+
+      shown++;
+      const isMastered = mastered.has(en);
+      const card = document.createElement('div');
+      card.className = 'gloss-card' + (hard ? ' featured' : '') + (isMastered ? ' mastered' : '');
+      card.innerHTML = `
+        <div class="gloss-top">
+          <div>
+            <div class="gloss-en">${en}${isMastered ? '<span class="gloss-master-tag">✓ Đã chuẩn</span>' : ''}</div>
+            <div class="gloss-ipa">${ipa}</div>
+          </div>
+          <div class="gloss-btns">
+            <button type="button" class="speak-btn" aria-label="Nghe phát âm ${en}" title="Nghe mẫu">🔊</button>
+            <button type="button" class="mic-mini" aria-label="Kiểm tra phát âm ${en}" title="Kiểm tra phát âm từ này">🎙️</button>
+          </div>
+        </div>
+        <div class="gloss-vi">${vi}</div>
+        <div class="gloss-ex">“${exEn}<small class="vi">${exVn}</small>”</div>
+      `;
+      card.querySelector('.speak-btn').addEventListener('click', (e) => speakText(en, 0.9, e.currentTarget));
+      card.querySelector('.mic-mini').addEventListener('click', () => openPronForItem({
+        en, ipa, vi, tip: row[7] || ''
+      }));
+      vocabGrid.appendChild(card);
+    });
+
+    if (emptyMsg) emptyMsg.hidden = shown > 0;
+  }
+
+  function renderSpeakingCards() {
+    phraseGrid.innerHTML = '';
+    SPEAKING_DATA.forEach((item) => {
+      const isMastered = mastered.has(item.en);
+      const card = document.createElement('div');
+      card.className = 'gloss-card' + (isMastered ? ' mastered' : '');
+      card.innerHTML = `
+        <div class="gloss-top">
+          <div>
+            <div class="gloss-ipa" style="margin-bottom:4px">${item.label}</div>
+            <div class="gloss-en" style="font-size:.93rem">${item.en}${isMastered ? '<span class="gloss-master-tag">✓</span>' : ''}</div>
+          </div>
+          <div class="gloss-btns">
+            <button type="button" class="speak-btn" aria-label="Nghe mẫu" title="Nghe mẫu">🔊</button>
+            <button type="button" class="mic-mini" aria-label="Luyện đọc câu này" title="Kiểm tra phát âm câu này">🎙️</button>
+          </div>
+        </div>
+        <div class="gloss-vi">${item.vi}</div>
+      `;
+      card.querySelector('.speak-btn').addEventListener('click', (e) => speakText(item.en, 0.88, e.currentTarget));
+      card.querySelector('.mic-mini').addEventListener('click', () => openPronForItem({
+        en: item.en, ipa: item.label, vi: item.vi, tip: 'Đọc chậm, ngắt nhịp rõ giữa các cụm từ.'
+      }));
+      phraseGrid.appendChild(card);
+    });
+  }
+
+  if (catsWrap) {
+    catsWrap.querySelectorAll('.db-cat').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        catsWrap.querySelectorAll('.db-cat').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        activeCat = btn.dataset.dcat;
+        renderVocabCards();
+      });
+    });
+  }
+  if (searchIn) searchIn.addEventListener('input', renderVocabCards);
+
+  /* ==================== C. PRONUNCIATION CHECKER & LISTENING QUIZ ==================== */
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  let recog = null;
+  let isRecording = false;
+  let pronPool = 'hard'; // 'hard' | 'all' | 'speak' | 'ear'
+  let pronIdx = 0;
+  let customPronItem = null;
+  let pronStreak = 0;
+  let lastResultHTML = '';
+  let earState = null;
+
+  function getPoolList() {
+    if (pronPool === 'hard') return VOCAB_DATA.filter((r) => r[6]).map((r) => ({ en: r[0], ipa: r[1], vi: r[2], tip: r[7] || '' }));
+    if (pronPool === 'speak') return SPEAKING_DATA.map((s) => ({ en: s.en, ipa: s.label, vi: s.vi, tip: 'Đọc đều giọng và rõ âm cuối.' }));
+    return VOCAB_DATA.map((r) => ({ en: r[0], ipa: r[1], vi: r[2], tip: r[7] || '' }));
+  }
+
+  function currentPronItem() {
+    if (customPronItem) return customPronItem;
+    const list = getPoolList();
+    return list[pronIdx % list.length];
+  }
+
+  // Normalize spoken text with math-specific homophone tolerance
+  function normSpeech(s) {
+    return s.toLowerCase()
+      .replace(/[’'`]/g, "'")
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\bco\s*sign\b/g, 'cosine')
+      .replace(/\bcosign\b/g, 'cosine')
+      .replace(/\bco\s*signs\b/g, 'cosines')
+      .replace(/\bcosigns\b/g, 'cosines')
+      .replace(/\bsign\b/g, 'sine')
+      .replace(/\bsigns\b/g, 'sines')
+      .replace(/\b2r\b/g, 'two r')
+      .replace(/\bto r\b/g, 'two r')
+      .replace(/\b180\b/g, 'one hundred eighty')
+      .replace(/\b108\b/g, 'one hundred eight')
+      .replace(/\bmetres\b/g, 'meters')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function levenshtein(a, b) {
+    const m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        dp[i][j] = a[i - 1] === b[j - 1]
+          ? dp[i - 1][j - 1]
+          : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+      }
+    }
+    return dp[m][n];
+  }
+
+  function evaluateSpeech(targetText, alternatives) {
+    const tNorm = normSpeech(targetText);
+    const tWords = tNorm.split(' ').filter(Boolean);
+    let bestPct = -1;
+    let bestRaw = alternatives[0] || '';
+    let bestWordMatches = [];
+
+    alternatives.forEach((raw) => {
+      const sNorm = normSpeech(raw);
+      const sWords = sNorm.split(' ').filter(Boolean);
+
+      // Character similarity
+      const dist = levenshtein(tNorm, sNorm);
+      const charSim = Math.max(0, 1 - dist / Math.max(tNorm.length, sNorm.length, 1));
+
+      // Word-by-word match
+      const wordFlags = tWords.map((tw) => {
+        return sWords.some((sw) => sw === tw || (tw.length >= 4 && levenshtein(tw, sw) <= 1));
+      });
+      const wordSim = tWords.length ? wordFlags.filter(Boolean).length / tWords.length : charSim;
+
+      const combined = Math.round((charSim * 0.45 + wordSim * 0.55) * 100);
+      if (combined > bestPct) {
+        bestPct = combined;
+        bestRaw = raw;
+        bestWordMatches = tWords.map((w, idx) => ({ w, ok: wordFlags[idx] }));
+      }
+    });
+
+    return { pct: Math.min(100, Math.max(0, bestPct)), heard: bestRaw, words: bestWordMatches };
+  }
+
+  function stopMic() {
+    if (recog && isRecording) {
+      try { recog.stop(); } catch (e) {}
+    }
+    isRecording = false;
+  }
+
+  function startMic(item) {
+    if (!SpeechRec) return;
+    if (isRecording) { stopMic(); renderPronPane(); return; }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+    recog = new SpeechRec();
+    recog.lang = 'en-US';
+    recog.interimResults = true;
+    recog.maxAlternatives = 5;
+    recog.continuous = false;
+
+    isRecording = true;
+    const micBtn = document.getElementById('prMicBtn');
+    const stEl = document.getElementById('prStatus');
+    if (micBtn) micBtn.classList.add('rec');
+    if (stEl) stEl.textContent = '🔴 Đang nghe... Hãy đọc rõ cụm từ tiếng Anh trên màn hình!';
+
+    let gotResult = false;
+    recog.onresult = (e) => {
+      const res = e.results[e.results.length - 1];
+      if (!res.isFinal) {
+        if (stEl) stEl.textContent = '🎙️ Đang nhận giọng: "' + res[0].transcript + '"...';
+        return;
+      }
+      gotResult = true;
+      isRecording = false;
+      const alts = [...res].map((a) => a.transcript);
+      const evalRes = evaluateSpeech(item.en, alts);
+
+      let cls = 'low', verdict = '🔄 Thử lại nhé! Hãy bấm nghe chậm 🐢 rồi đọc lại.';
+      if (evalRes.pct >= 85) {
+        cls = 'great';
+        verdict = '🎉 Tuyệt vời! Phát âm rất chuẩn!';
+        pronStreak++;
+        mastered.add(item.en);
+        saveMastered();
+        renderVocabCards();
+        renderSpeakingCards();
+      } else if (evalRes.pct >= 65) {
+        cls = 'mid';
+        verdict = '👍 Khá tốt! Chỉnh thêm những từ màu đỏ để đạt trên 85%.';
+      } else {
+        pronStreak = 0;
+      }
+
+      const diffHTML = evalRes.words.map((x) => `<span class="pr-w ${x.ok ? 'ok' : 'bad'}">${x.ok ? '✓' : '✗'} ${x.w}</span>`).join('');
+      lastResultHTML = `
+        <div class="pr-res ${cls}">
+          <div class="pr-score-row">
+            <strong>${verdict}</strong>
+            <span class="pr-pct">${evalRes.pct}%</span>
+          </div>
+          <div style="font-size:.86rem;color:var(--text-muted)">Máy nghe được: <strong>“${evalRes.heard}”</strong></div>
+          <div class="pr-words-diff">${diffHTML}</div>
+        </div>
+      `;
+      renderPronPane();
+    };
+
+    recog.onerror = (e) => {
+      isRecording = false;
+      const msgMap = {
+        'not-allowed': 'Trình duyệt chưa được cấp quyền Micro. Hãy bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép Micro.',
+        'no-speech': 'Chưa nghe thấy giọng nói. Hãy bấm lại nút Micro và đọc to, rõ hơn.',
+        'network': 'Nhận diện giọng nói cần có kết nối Internet. Bạn có thể chuyển sang chế độ 🎧 Nghe đoán từ (chạy Offline) ngay bên trên!'
+      };
+      lastResultHTML = `<div class="pr-res mid"><strong>⚠️ Thông báo Micro:</strong> ${msgMap[e.error] || ('Lỗi nhận diện (' + e.error + '). Hãy thử lại hoặc dùng chế độ Nghe đoán từ.')}</div>`;
+      renderPronPane();
+    };
+
+    recog.onend = () => {
+      if (isRecording && !gotResult) {
+        isRecording = false;
+        renderPronPane();
+      }
+    };
+
+    try { recog.start(); } catch (err) { isRecording = false; renderPronPane(); }
+  }
+
+  /* Companion Offline Mode: Ear / Listening Check */
+  function nextEarQuestion() {
+    const pool = [...VOCAB_DATA].sort(() => Math.random() - 0.5).slice(0, 4);
+    const target = pool[0];
+    const opts = [...pool].sort(() => Math.random() - 0.5);
+    earState = { target, opts, answered: false, chosen: -1 };
+    renderPronPane();
+    setTimeout(() => speakText(target[0], 0.88), 150);
+  }
+
+  function renderPronPane() {
+    const box = document.getElementById('prContainer');
+    if (!box) return;
+
+    const poolTabs = `
+      <div class="pr-top">
+        <div class="pr-pools">
+          <button type="button" class="db-cat ${pronPool === 'hard' && !customPronItem ? 'on' : ''}" data-ppool="hard">🔥 Từ khó đọc</button>
+          <button type="button" class="db-cat ${pronPool === 'all' && !customPronItem ? 'on' : ''}" data-ppool="all">📖 Tất cả (76)</button>
+          <button type="button" class="db-cat ${pronPool === 'speak' && !customPronItem ? 'on' : ''}" data-ppool="speak">🗣️ Mẫu câu (12)</button>
+          <button type="button" class="db-cat ${pronPool === 'ear' ? 'on' : ''}" data-ppool="ear">🎧 Nghe đoán từ (Offline)</button>
+        </div>
+        <span class="pr-stat-pill">✓ Đã chuẩn: ${mastered.size} • 🔥 ${pronStreak}</span>
+      </div>
+    `;
+
+    // Mode: Offline Listening Quiz
+    if (pronPool === 'ear') {
+      if (!earState) { nextEarQuestion(); return; }
+      const { target, opts, answered, chosen } = earState;
+      box.innerHTML = poolTabs + `
+        <div class="pr-ear-box">
+          <div style="text-align:center">
+            <h4 style="font-size:1.08rem;font-weight:800">🎧 Listening Check — Nghe và chọn đúng thuật ngữ</h4>
+            <p style="font-size:.84rem;color:var(--text-muted);margin-top:4px">Hoạt động 100% không cần Micro — luyện phản xạ nghe chuẩn thuật ngữ Toán tiếng Anh.</p>
+            <div class="pr-listen-row">
+              <button type="button" class="btn btn-primary" id="earPlay">🔊 Nghe từ mẫu<small class="vi">Play Audio</small></button>
+              <button type="button" class="btn btn-secondary" id="earSlow">🐢 Nghe chậm<small class="vi">Slow 0.6x</small></button>
+            </div>
+          </div>
+          <div class="pr-ear-opts">
+            ${opts.map((o, i) => {
+              const ok = o[0] === target[0];
+              const cls = answered ? (ok ? 'ok' : i === chosen ? 'bad' : '') : '';
+              return `<button type="button" class="rm-opt ${cls}" data-eidx="${i}" ${answered ? 'disabled' : ''}>
+                <span class="opt-key">${'ABCD'[i]}</span>
+                <span><b>${o[0]}</b><small class="vi">${o[2]}</small></span>
+              </button>`;
+            }).join('')}
+          </div>
+          ${answered ? `<div class="pr-res ${opts[chosen][0] === target[0] ? 'great' : 'low'}" style="margin-top:12px">
+            <strong>${opts[chosen][0] === target[0] ? '✅ Chính xác!' : '❌ Đáp án đúng là: ' + target[0]}</strong>
+            <div style="font-size:.86rem;margin-top:4px">${target[1]} — ${target[2]}</div>
+          </div>
+          <div class="row" style="justify-content:flex-end;margin-top:12px">
+            <button type="button" class="btn btn-primary" id="earNext">Câu tiếp theo →<small class="vi">Next Word</small></button>
+          </div>` : ''}
+        </div>
+      `;
+      wirePoolButtons(box);
+      document.getElementById('earPlay').addEventListener('click', (e) => speakText(target[0], 0.9, e.currentTarget));
+      document.getElementById('earSlow').addEventListener('click', (e) => speakText(target[0], 0.6, e.currentTarget));
+      box.querySelectorAll('[data-eidx]').forEach((b) => b.addEventListener('click', () => {
+        earState.answered = true;
+        earState.chosen = Number(b.dataset.eidx);
+        if (opts[earState.chosen][0] === target[0]) pronStreak++; else pronStreak = 0;
+        renderPronPane();
+      }));
+      if (document.getElementById('earNext')) document.getElementById('earNext').addEventListener('click', nextEarQuestion);
+      return;
+    }
+
+    // Mode: Live Microphone Pronunciation Check
+    const list = getPoolList();
+    const item = currentPronItem();
+    const isMast = mastered.has(item.en);
+
+    box.innerHTML = poolTabs + `
+      <div class="pr-card">
+        <div style="font-size:.76rem;font-family:var(--font-mono);color:var(--text-soft);margin-bottom:6px">
+          ${customPronItem ? 'Selected Term • Từ đang chọn' : `Card ${(pronIdx % list.length) + 1} / ${list.length}`} ${isMast ? '• <span style="color:var(--success);font-weight:800">✓ Đã đọc chuẩn</span>' : ''}
+        </div>
+        <div class="pr-word">${item.en}</div>
+        <div class="pr-ipa">${item.ipa}</div>
+        <div class="pr-vi">${item.vi}</div>
+        ${item.tip ? `<div class="pr-tip">💡 <b>Mẹo phát âm:</b> ${item.tip}</div>` : ''}
+
+        <div class="pr-listen-row">
+          <button type="button" class="rm-btn" id="prListenNorm">🔊 Nghe chuẩn<small class="vi">Normal</small></button>
+          <button type="button" class="rm-btn" id="prListenSlow">🐢 Nghe chậm<small class="vi">Slow 0.6x</small></button>
+        </div>
+
+        <div class="pr-mic-area">
+          ${SpeechRec ? `
+            <button type="button" class="pr-mic-btn ${isRecording ? 'rec' : ''}" id="prMicBtn" aria-label="Bấm để nói tiếng Anh">🎙️</button>
+            <div class="pr-status" id="prStatus">${isRecording ? '🔴 Đang nghe... Hãy đọc to!' : 'Bấm biểu tượng Micro rồi đọc to từ trên bằng tiếng Anh'}</div>
+          ` : `
+            <div class="pr-res mid" style="width:100%">
+              <strong>ℹ️ Trình duyệt này chưa hỗ trợ nhận diện giọng nói trực tiếp.</strong>
+              <div style="font-size:.84rem;margin-top:4px">Mở trang web bằng <b>Chrome / Edge / Safari (trên GitHub Pages HTTPS)</b> để chấm điểm phát âm bằng Micro, hoặc dùng chế độ <b>🎧 Nghe đoán từ</b> ngay phía trên!</div>
+            </div>
+          `}
+        </div>
+      </div>
+
+      ${lastResultHTML}
+
+      <div class="pr-nav-row">
+        <button type="button" class="rm-btn" id="prPrev">← Từ trước<small class="vi">Previous</small></button>
+        <button type="button" class="rm-btn" id="prRand">🎲 Ngẫu nhiên<small class="vi">Random</small></button>
+        <button type="button" class="rm-btn active" id="prNext">Từ tiếp theo →<small class="vi">Next</small></button>
+      </div>
+    `;
+
+    wirePoolButtons(box);
+    document.getElementById('prListenNorm').addEventListener('click', (e) => speakText(item.en, 0.9, e.currentTarget));
+    document.getElementById('prListenSlow').addEventListener('click', (e) => speakText(item.en, 0.62, e.currentTarget));
+    if (document.getElementById('prMicBtn')) {
+      document.getElementById('prMicBtn').addEventListener('click', () => startMic(item));
+    }
+    document.getElementById('prPrev').addEventListener('click', () => {
+      stopMic(); customPronItem = null; lastResultHTML = '';
+      pronIdx = (pronIdx - 1 + list.length) % list.length;
+      renderPronPane();
+    });
+    document.getElementById('prNext').addEventListener('click', () => {
+      stopMic(); customPronItem = null; lastResultHTML = '';
+      pronIdx = (pronIdx + 1) % list.length;
+      renderPronPane();
+    });
+    document.getElementById('prRand').addEventListener('click', () => {
+      stopMic(); customPronItem = null; lastResultHTML = '';
+      pronIdx = Math.floor(Math.random() * list.length);
+      renderPronPane();
+    });
+  }
+
+  function wirePoolButtons(container) {
+    container.querySelectorAll('[data-ppool]').forEach((b) => {
+      b.addEventListener('click', () => {
+        stopMic();
+        customPronItem = null;
+        lastResultHTML = '';
+        pronPool = b.dataset.ppool;
+        pronIdx = 0;
+        if (pronPool === 'ear') earState = null;
+        renderPronPane();
+      });
+    });
+  }
+
+  /* ---------- Modal Tab & Open/Close Wiring ---------- */
+  function setDictTab(tab) {
+    stopMic();
+    tabVocab.classList.toggle('on', tab === 'vocab');
+    tabSpeak.classList.toggle('on', tab === 'speak');
+    tabPron.classList.toggle('on', tab === 'pron');
+    paneVocab.hidden = tab !== 'vocab';
+    paneSpeak.hidden = tab !== 'speak';
+    panePron.hidden = tab !== 'pron';
+    if (searchWrap) searchWrap.style.display = tab === 'vocab' ? 'flex' : 'none';
+    if (tab === 'pron') renderPronPane();
+  }
+
+  function openDict(tab = 'vocab') {
+    setDictTab(tab);
+    modal.hidden = false;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (tab === 'vocab' && searchIn) setTimeout(() => searchIn.focus(), 60);
+  }
+
+  function openPronForItem(item) {
+    customPronItem = item;
+    lastResultHTML = '';
+    if (pronPool === 'ear') pronPool = 'all';
+    openDict('pron');
+  }
+
+  function closeDict() {
+    stopMic();
+    modal.classList.remove('open');
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  closeBtn.addEventListener('click', closeDict);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeDict(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeDict(); });
+
+  tabVocab.addEventListener('click', () => setDictTab('vocab'));
+  tabSpeak.addEventListener('click', () => setDictTab('speak'));
+  tabPron.addEventListener('click', () => setDictTab('pron'));
+
+  document.querySelectorAll('[data-open-dict]').forEach((btn) => {
+    btn.addEventListener('click', () => openDict(btn.dataset.openDict));
+  });
+  document.querySelectorAll('a[href="#dictionary"], a[href="#speaking"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      openDict(a.getAttribute('href') === '#speaking' ? 'speak' : 'vocab');
+    });
+  });
+
+  if (document.getElementById('ahQuickDict')) {
+    document.getElementById('ahQuickDict').addEventListener('click', () => openDict('vocab'));
+  }
+  if (document.getElementById('ahQuickPron')) {
+    document.getElementById('ahQuickPron').addEventListener('click', () => {
+      customPronItem = null; lastResultHTML = ''; openDict('pron');
+    });
+  }
+
+  /* ---------- Initialize Dictionary & Default Home View ---------- */
+  renderVocabCards();
+  renderSpeakingCards();
+  showView('home', false);
 })();
 </script>
 
