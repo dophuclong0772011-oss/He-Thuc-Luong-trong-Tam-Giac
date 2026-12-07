@@ -4432,110 +4432,392 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     }
   }
 
-  /* ==================== ADVANCED ENDLESS PROCEDURAL MODE ==================== */
+  /* ==================== ADVANCED ENDLESS PROCEDURAL MODE (ĐỀ THI VÀO 10 & VẬN DỤNG CAO) ==================== */
   function generateAdvancedProblem(cat) {
-    const pick = cat === 'all' ? ['radii', 'median', 'survey', 'reverse'][rnd(0, 3)] : cat;
+    const allCats = ['viet', 'radical', 'parabola', 'word_exam', 'extrema', 'real_geom', 'htl_adv', 'reverse'];
+    const pick = cat === 'all' ? allCats[rnd(0, allCats.length - 1)] : cat;
 
-    if (pick === 'radii') {
-      // Pick clean valid triangle with integer sides
-      const triples = [[5, 6, 7], [7, 8, 9], [10, 11, 13], [13, 14, 15], [6, 9, 11], [8, 10, 12], [9, 10, 11]];
-      const [a, b, c] = triples[rnd(0, triples.length - 1)];
-      const p = (a + b + c) / 2;
-      const S = Math.sqrt(p * (p - a) * (p - b) * (p - c));
-      const askR = rnd(0, 1) === 0;
-      const ans = askR ? (a * b * c) / (4 * S) : S / p;
-      return {
-        tag: 'Multi-Step Radii • Vận dụng cao',
-        qEn: `Triangle ABC has sides a = ${a}, b = ${b}, c = ${c}. Find its ${askR ? 'circumradius R' : 'inradius r'} (round to 2 decimals).`,
-        qVn: `Tam giác ABC có ba cạnh a = ${a}, b = ${b}, c = ${c}. Tính ${askR ? 'bán kính đường tròn ngoại tiếp R' : 'bán kính đường tròn nội tiếp r'} (2 chữ số thập phân).`,
-        ans, tol: 0.05,
-        hint1: `Step 1: Find area S using Heron’s formula (p = ${fmt(p)}). Step 2: Use ${askR ? 'R = abc / (4S)' : 'r = S / p'}.`,
-        hint2: `S = √[${fmt(p)}·${fmt(p - a)}·${fmt(p - b)}·${fmt(p - c)}] ≈ ${fmt(S)}. Now compute ${askR ? `${a * b * c} / (4 · ${fmt(S)})` : `${fmt(S)} / ${fmt(p)}`}.`,
-        steps: [
-          `p = (${a} + ${b} + ${c}) / 2 = ${fmt(p)}`,
-          `S = √[${fmt(p)}(${fmt(p - a)})(${fmt(p - b)})(${fmt(p - c)})] ≈ ${fmt(S)}`,
-          askR ? `R = (${a}·${b}·${c}) / (4·${fmt(S)}) ≈ ${fmt(ans)}` : `r = ${fmt(S)} / ${fmt(p)} ≈ ${fmt(ans)}`
-        ]
-      };
-    }
-
-    if (pick === 'median') {
-      const b = rnd(5, 11), c = rnd(5, 11), A = [60, 120][rnd(0, 1)];
-      const aSq = b * b + c * c - 2 * b * c * Math.cos(A * D);
-      const a = Math.sqrt(aSq);
-      const askR = rnd(0, 1) === 0;
-      if (askR) {
-        const R = a / (2 * Math.sin(A * D));
+    /* 1. ĐỀ THI VÀO 10: VI-ÉT & THAM SỐ m */
+    if (pick === 'viet') {
+      const sub = rnd(0, 2);
+      if (sub === 0) {
+        // x^2 - 2mx + m^2 - k^2 = 0 -> x1 = m-k, x2 = m+k; x1^2 + x2^2 = 2m^2 + 2k^2 = T (pick m > 0)
+        const k = rnd(1, 3), mAns = rnd(2, 6);
+        const T = 2 * mAns * mAns + 2 * k * k;
         return {
-          tag: 'Cosines → Sines Chain • Vận dụng cao',
-          qEn: `In ΔABC, b = ${b}, c = ${c}, and ∠A = ${A}°. Find the circumradius R (round to 2 decimals).`,
-          qVn: `Trong ΔABC có b = ${b}, c = ${c}, góc A = ${A}°. Tính bán kính đường tròn ngoại tiếp R (2 chữ số).`,
-          ans: R, tol: 0.05,
-          hint1: 'Step 1: Find side a via Law of Cosines. Step 2: Use R = a / (2·sin A).',
-          hint2: `a² = ${b}² + ${c}² − 2·${b}·${c}·cos(${A}°) = ${fmt(aSq)} ⇒ a ≈ ${fmt(a)}. Then R = a / √3.`,
+          tag: 'Đề thi vào 10 • Vi-ét tham số m',
+          qEn: `Find positive parameter m > 0 such that x² − 2mx + m² − ${k * k} = 0 has two roots x₁, x₂ satisfying x₁² + x₂² = ${T}.`,
+          qVn: `Tìm tham số dương m > 0 để phương trình x² − 2mx + m² − ${k * k} = 0 có 2 nghiệm x₁, x₂ thỏa mãn x₁² + x₂² = ${T}.`,
+          ans: mAns, tol: 0.05,
+          hint1: 'Kiểm tra Δ\' > 0, sau đó dùng Vi-ét: x₁ + x₂ = 2m, x₁·x₂ = m² − ' + (k * k) + ' và biến đổi x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.',
+          hint2: `(2m)² − 2(m² − ${k * k}) = ${T} ⇒ 2m² + ${2 * k * k} = ${T} ⇒ m² = ${mAns * mAns}.`,
           steps: [
-            `a² = ${b}² + ${c}² − 2·${b}·${c}·(${A === 60 ? '0.5' : '−0.5'}) = ${fmt(aSq)} ⇒ a ≈ ${fmt(a)}`,
-            `R = a / (2·sin ${A}°) = ${fmt(a)} / √3 ≈ ${fmt(R)}`
+            `Δ' = m² − (m² − ${k * k}) = ${k * k} > 0 ⇒ PT luôn có 2 nghiệm phân biệt với mọi m.`,
+            `Theo Vi-ét: S = x₁ + x₂ = 2m; P = x₁x₂ = m² − ${k * k}.`,
+            `x₁² + x₂² = S² − 2P = 4m² − 2(m² − ${k * k}) = 2m² + ${2 * k * k} = ${T}.`,
+            `⇒ 2m² = ${2 * mAns * mAns} ⇒ m² = ${mAns * mAns}. Vì m > 0 nên m = ${mAns}.`
+          ]
+        };
+      } else if (sub === 1) {
+        // Hạ bậc không đối xứng: x^2 - s*x + p = 0 (s^2 - 4p > 0), tính A = x1^2 + s*x2 - 2p = s^2 - 3p
+        const s = rnd(5, 9), p = rnd(1, Math.floor((s * s - 5) / 4));
+        const ans = s * s - 3 * p;
+        return {
+          tag: 'Đề thi vào 10 • Vi-ét hạ bậc (Không giải PT)',
+          qEn: `Without solving x² − ${s}x + ${p} = 0, compute A = x₁² + ${s}x₂ − ${2 * p} (where x₁, x₂ are its two roots).`,
+          qVn: `Không giải phương trình x² − ${s}x + ${p} = 0, hãy tính giá trị biểu thức A = x₁² + ${s}x₂ − ${2 * p}.`,
+          ans, tol: 0.05,
+          hint1: `Vì x₁ là nghiệm nên x₁² − ${s}x₁ + ${p} = 0 ⇒ thay x₁² = ${s}x₁ − ${p} vào biểu thức A để đưa về dạng đối xứng!`,
+          hint2: `A = (${s}x₁ − ${p}) + ${s}x₂ − ${2 * p} = ${s}(x₁ + x₂) − ${3 * p}. Thay x₁ + x₂ = ${s}.`,
+          steps: [
+            `Δ = ${s}² − 4·${p} = ${s * s - 4 * p} > 0 ⇒ PT có 2 nghiệm phân biệt x₁, x₂.`,
+            `Theo Vi-ét: x₁ + x₂ = ${s}; x₁x₂ = ${p}.`,
+            `Do x₁ là nghiệm nên x₁² = ${s}x₁ − ${p}.`,
+            `A = (${s}x₁ − ${p}) + ${s}x₂ − ${2 * p} = ${s}(x₁ + x₂) − ${3 * p} = ${s}·${s} − ${3 * p} = ${ans}.`
           ]
         };
       } else {
-        const maSq = (b * b + c * c) / 2 - aSq / 4;
-        const ma = Math.sqrt(maSq);
+        // x^2 - 2(m+1)x + m^2 + 2m = 0 -> roots m and m+2; find m > 0 so 1/x1 + 1/x2 = K? Better: x^2 - 2mx + m - 2 = 0?
+        // Cleanest: x^2 - (2m+1)x + m^2 + m = 0 -> roots m and m+1 -> x1^2 + x2^2 = 2m^2 + 2m + 1
+        // Or: x^2 - 4x + m = 0, find m so |x1 - x2| = d (even d in {2, 4, 6})
+        const bHalf = rnd(3, 6), d = [2, 4, 6][rnd(0, 2)];
+        const s = 2 * bHalf;
+        const mAns = (s * s - d * d) / 4;
         return {
-          tag: 'Cosines → Median Chain • Vận dụng cao',
-          qEn: `In ΔABC, b = ${b}, c = ${c}, and ∠A = ${A}°. Find the length of median mₐ from A to BC (2 decimals).`,
-          qVn: `Trong ΔABC có b = ${b}, c = ${c}, góc A = ${A}°. Tính độ dài đường trung tuyến mₐ kẻ từ A (2 chữ số).`,
-          ans: ma, tol: 0.05,
-          hint1: 'Step 1: Find a² via Law of Cosines. Step 2: Plug into mₐ² = (b² + c²)/2 − a²/4.',
-          hint2: `a² = ${fmt(aSq)}, so mₐ² = (${b * b + c * c})/2 − ${fmt(aSq)}/4 = ${fmt(maSq)}.`,
+          tag: 'Đề thi vào 10 • Vi-ét hiệu hai nghiệm',
+          qEn: `Find m so that x² − ${s}x + m = 0 has two distinct roots satisfying |x₁ − x₂| = ${d}.`,
+          qVn: `Tìm m để phương trình x² − ${s}x + m = 0 có hai nghiệm phân biệt thỏa mãn |x₁ − x₂| = ${d}.`,
+          ans: mAns, tol: 0.05,
+          hint1: 'Bình phương hai vế: (x₁ − x₂)² = (x₁ + x₂)² − 4x₁x₂ = ' + (d * d) + '.',
+          hint2: `Thay x₁ + x₂ = ${s} và x₁x₂ = m ⇒ ${s * s} − 4m = ${d * d}.`,
           steps: [
-            `a² = ${b}² + ${c}² − 2·${b}·${c}·cos(${A}°) = ${fmt(aSq)}`,
-            `mₐ² = (${b}² + ${c}²)/2 − ${fmt(aSq)}/4 = ${fmt(maSq)} ⇒ mₐ ≈ ${fmt(ma)}`
+            `ĐK có 2 nghiệm phân biệt: Δ' = ${bHalf}² − m > 0 ⇔ m < ${bHalf * bHalf}.`,
+            `Theo Vi-ét: x₁ + x₂ = ${s}; x₁x₂ = m.`,
+            `|x₁ − x₂| = ${d} ⇔ (x₁ + x₂)² − 4x₁x₂ = ${d * d} ⇔ ${s * s} − 4m = ${d * d}.`,
+            `⇒ 4m = ${s * s - d * d} ⇒ m = ${mAns} (thỏa mãn m < ${bHalf * bHalf}).`
           ]
         };
       }
     }
 
-    if (pick === 'survey') {
-      const d = rnd(20, 60);
-      const pairs = [[25, 45], [30, 50], [30, 60], [35, 55], [20, 40]];
-      const [a1, a2] = pairs[rnd(0, pairs.length - 1)];
-      const eye = 1.6;
-      const m2t = d * Math.sin(a1 * D) / Math.sin((a2 - a1) * D);
-      const H = m2t * Math.sin(a2 * D) + eye;
-      return {
-        tag: '2-Point Surveying • Vận dụng cao',
-        qEn: `An observer (eye height 1.6 m) measures angles of elevation ${a1}° and ${a2}° to a building top from two points ${d} m apart on level ground. Find total height H (m, 2 decimals).`,
-        qVn: `Người quan sát (tầm mắt cao 1,6 m) đo góc nâng ${a1}° và ${a2}° lên đỉnh tòa nhà tại 2 điểm cách nhau ${d} m. Tính tổng chiều cao H của tòa nhà (m).`,
-        ans: H, tol: 0.1,
-        hint1: `Apex angle = ${a2}° − ${a1}° = ${a2 - a1}°. Use Law of Sines to find M₂T.`,
-        hint2: `M₂T = ${d}·sin ${a1}° / sin ${a2 - a1}° ≈ ${fmt(m2t)} m ⇒ H = M₂T·sin ${a2}° + 1.6.`,
-        steps: [
-          `∠M₁TM₂ = ${a2}° − ${a1}° = ${a2 - a1}°`,
-          `M₂T = ${d}·sin ${a1}° / sin ${a2 - a1}° ≈ ${fmt(m2t)} m`,
-          `H = ${fmt(m2t)}·sin ${a2}° + 1.6 ≈ ${fmt(H)} m`
-        ]
-      };
+    /* 2. ĐỀ THI VÀO 10: BIỂU THỨC CHỨA CĂN (TÌM x NGUYÊN / CỰC TRỊ) */
+    if (pick === 'radical') {
+      const sub = rnd(0, 1);
+      if (sub === 0) {
+        // P = (a*sqrt(x) + a*c + k) / (sqrt(x) + c) = a + k/(sqrt(x) + c). Find largest integer x >= 0 so P is integer -> sqrt(x) + c = k -> x = (k - c)^2
+        const a = rnd(2, 4), c = rnd(1, 3), k = c + rnd(2, 5);
+        const b = a * c + k;
+        const xMax = (k - c) * (k - c);
+        return {
+          tag: 'Đề thi vào 10 • Biểu thức căn (Giá trị nguyên)',
+          qEn: `Given P = (${a}√x + ${b}) / (√x + ${c}) for x ≥ 0. Find the LARGEST integer x such that P is an integer.`,
+          qVn: `Cho biểu thức P = (${a}√x + ${b}) / (√x + ${c}) với x ≥ 0. Tìm số nguyên x LỚN NHẤT để P nhận giá trị nguyên.`,
+          ans: xMax, tol: 0.05,
+          hint1: `Tách phần nguyên: P = ${a} + ${k} / (√x + ${c}). Để P nguyên thì (√x + ${c}) phải là ước dương của ${k}.`,
+          hint2: `Để x lớn nhất thì √x + ${c} phải bằng ước lớn nhất của ${k}, tức √x + ${c} = ${k}.`,
+          steps: [
+            `Tách phần nguyên: P = [${a}(√x + ${c}) + ${k}] / (√x + ${c}) = ${a} + ${k}/(√x + ${c}).`,
+            `Vì x ≥ 0 nên √x + ${c} ≥ ${c}. Để P ∈ ℤ với x lớn nhất thì √x + ${c} đạt ước dương lớn nhất của ${k}.`,
+            `⇒ √x + ${c} = ${k} ⇒ √x = ${k - c} ⇒ x = (${k - c})² = ${xMax}.`
+          ]
+        };
+      } else {
+        // Max of P = k / (x - 2a*sqrt(x) + a^2 + b) = k / ((sqrt(x)-a)^2 + b) -> max = k/b at x = a^2
+        const a = rnd(1, 4), b = [2, 4, 5][rnd(0, 2)], mult = rnd(2, 5), k = b * mult;
+        const c = a * a + b;
+        return {
+          tag: 'Đề thi vào 10 • Cực trị biểu thức chứa căn',
+          qEn: `Find the MAXIMUM value of P = ${k} / (x − ${2 * a}√x + ${c}) for x ≥ 0.`,
+          qVn: `Tìm GIÁ TRỊ LỚN NHẤT của biểu thức P = ${k} / (x − ${2 * a}√x + ${c}) với x ≥ 0.`,
+          ans: mult, tol: 0.05,
+          hint1: `Đưa mẫu số về dạng bình phương cộng hằng số: x − ${2 * a}√x + ${c} = (√x − ${a})² + ${b}.`,
+          hint2: `Vì (√x − ${a})² ≥ 0 nên mẫu số ≥ ${b} ⇒ P ≤ ${k} / ${b}.`,
+          steps: [
+            `Biến đổi mẫu: x − ${2 * a}√x + ${c} = (√x − ${a})² + ${b} ≥ ${b} với mọi x ≥ 0.`,
+            `Vì tử số ${k} > 0 nên P đạt GTLN khi mẫu đạt GTNN bằng ${b}.`,
+            `⇒ Max P = ${k} / ${b} = ${mult} (đạt được khi √x = ${a} ⇔ x = ${a * a}).`
+          ]
+        };
+      }
     }
 
-    // Reverse Area + Obtuse Angle
-    const b = rnd(4, 10), c = rnd(5, 11);
-    const obtuse = rnd(0, 1) === 1;
-    const A = obtuse ? 120 : 60;
-    const S = 0.5 * b * c * Math.sin(A * D); // = (bc/4)*sqrt(3)
-    const aSq = b * b + c * c - 2 * b * c * Math.cos(A * D);
-    const a = Math.sqrt(aSq);
+    /* 3. ĐỀ THI VÀO 10: TƯƠNG GIAO PARABOL (P) VÀ ĐƯỜNG THẲNG (d) */
+    if (pick === 'parabola') {
+      const sub = rnd(0, 1);
+      if (sub === 0) {
+        // (P): y = x^2, (d): y = (b-a)x + ab -> intersections x1=-a, x2=b, area OAB = 0.5 * (ab) * (a+b)
+        const a = rnd(1, 3), b = rnd(2, 4);
+        const k = b - a, m = a * b;
+        const area = 0.5 * m * (a + b);
+        const kStr = k === 0 ? '' : k === 1 ? 'x + ' : k === -1 ? '−x + ' : `${k}x + `;
+        return {
+          tag: 'Đề thi vào 10 • Tương giao (P) & (d) — Diện tích ΔOAB',
+          qEn: `Parabola (P): y = x² and line (d): y = ${kStr}${m} intersect at A and B. Find the area of triangle OAB.`,
+          qVn: `Parabol (P): y = x² và đường thẳng (d): y = ${kStr}${m} cắt nhau tại A, B. Tính diện tích tam giác OAB (O là gốc tọa độ).`,
+          ans: area, tol: 0.05,
+          hint1: `Giải PT hoành độ giao điểm x² = ${kStr}${m} để tìm x_A, x_B. Đường thẳng (d) cắt trục Oy tại C(0; ${m}).`,
+          hint2: `Diện tích ΔOAB = S(ΔOAC) + S(ΔOBC) = ½ · OC · |x_B − x_A| = ½ · ${m} · (${b} − (−${a})).`,
+          steps: [
+            `PT hoành độ giao điểm: x² − (${k})x − ${m} = 0 ⇒ x_A = −${a}, x_B = ${b}.`,
+            `Đường thẳng (d) cắt trục tung Oy tại điểm C(0; ${m}) ⇒ OC = ${m}.`,
+            `S(ΔOAB) = ½ · OC · |x_B − x_A| = ½ · ${m} · |${b} − (−${a})| = ½ · ${m} · ${a + b} = ${fmt(area)}.`
+          ]
+        };
+      } else {
+        // (P): y = x^2, (d): y = kx + m. Find m so y1 + y2 = T -> x1^2 + x2^2 = k^2 + 2m = T -> m = (T - k^2)/2
+        const k = rnd(2, 4), mAns = rnd(2, 6);
+        const T = k * k + 2 * mAns;
+        return {
+          tag: 'Đề thi vào 10 • Tương giao (P) & (d) — Tham số m',
+          qEn: `Find m so that (d): y = ${k}x + m intersects (P): y = x² at two distinct points A(x₁; y₁), B(x₂; y₂) with y₁ + y₂ = ${T}.`,
+          qVn: `Tìm m để (d): y = ${k}x + m cắt (P): y = x² tại 2 điểm phân biệt A(x₁; y₁), B(x₂; y₂) thỏa mãn y₁ + y₂ = ${T}.`,
+          ans: mAns, tol: 0.05,
+          hint1: `Vì A, B ∈ (P) nên y₁ + y₂ = x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.`,
+          hint2: `Từ PT x² − ${k}x − m = 0 có x₁ + x₂ = ${k}, x₁x₂ = −m ⇒ ${k * k} + 2m = ${T}.`,
+          steps: [
+            `PT hoành độ giao điểm: x² − ${k}x − m = 0 (Δ = ${k * k} + 4m > 0 ⇔ m > −${fmt(k * k / 4)}).`,
+            `Theo Vi-ét: x₁ + x₂ = ${k}; x₁x₂ = −m.`,
+            `y₁ + y₂ = x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = ${k * k} + 2m = ${T}.`,
+            `⇒ 2m = ${2 * mAns} ⇒ m = ${mAns} (thỏa mãn Δ > 0).`
+          ]
+        };
+      }
+    }
+
+    /* 4. ĐỀ THI VÀO 10: LẬP PHƯƠNG TRÌNH / HỆ PHƯƠNG TRÌNH THỰC TẾ */
+    if (pick === 'word_exam') {
+      const sub = rnd(0, 2);
+      if (sub === 0) {
+        // Làm chung - Làm riêng (2 đội công nhân / 2 vòi nước)
+        const pairs = [[6, 12, 4], [10, 15, 6], [12, 24, 8], [20, 30, 12], [15, 30, 10]];
+        const [x, y, T] = pairs[rnd(0, pairs.length - 1)];
+        const diff = y - x;
+        return {
+          tag: 'Đề thi vào 10 • Lập PT năng suất (Làm chung – riêng)',
+          qEn: `Two pipes together fill a tank in ${T} hours. Working alone, Pipe 1 is ${diff} hours faster than Pipe 2. How many hours does Pipe 1 take alone?`,
+          qVn: `Hai vòi nước cùng chảy vào bể cạn sau ${T} giờ thì đầy. Nếu chảy riêng, vòi 1 chảy đầy bể nhanh hơn vòi 2 là ${diff} giờ. Hỏi vòi 1 chảy riêng trong bao lâu thì đầy bể?`,
+          ans: x, tol: 0.05,
+          hint1: `Gọi thời gian vòi 1 chảy riêng là x (giờ, x > ${T}) ⇒ vòi 2 là x + ${diff}. Lập PT: 1/x + 1/(x + ${diff}) = 1/${T}.`,
+          hint2: `Quy đồng đưa về PT bậc hai: x² − ${2 * T - diff}x − ${T * diff} = 0.`,
+          steps: [
+            `Gọi thời gian vòi 1 chảy riêng là x (giờ, x > ${T}) ⇒ vòi 2 là x + ${diff} (giờ).`,
+            `Trong 1 giờ cả hai vòi chảy được: 1/x + 1/(x + ${diff}) = 1/${T}.`,
+            `Quy đồng: ${T}(2x + ${diff}) = x(x + ${diff}) ⇔ x² − ${2 * T - diff}x − ${T * diff} = 0.`,
+            `Giải PT được x = ${x} (nhận) hoặc x = ${-(y - 2 * T) < 0 ? -(T * diff / x) : -1} (loại). Vậy vòi 1 chảy riêng trong ${x} giờ.`
+          ]
+        };
+      } else if (sub === 1) {
+        // Ca nô xuôi dòng - ngược dòng
+        const cases = [[20, 4, 48, 32, 4], [25, 5, 60, 40, 4], [18, 2, 40, 32, 4], [30, 6, 72, 48, 4], [15, 3, 36, 24, 4]];
+        const [v, vn, s1, s2, T] = cases[rnd(0, cases.length - 1)];
+        return {
+          tag: 'Đề thi vào 10 • Lập PT chuyển động dòng nước',
+          qEn: `A motorboat travels ${s1} km downstream and ${s2} km upstream in a total of ${T} hours. Given river current speed ${vn} km/h, find the boat's still-water speed (km/h).`,
+          qVn: `Một ca nô xuôi dòng ${s1} km rồi ngược dòng ${s2} km hết tổng thời gian ${T} giờ. Biết vận tốc dòng nước là ${vn} km/h, tính vận tốc thực của ca nô (km/h).`,
+          ans: v, tol: 0.05,
+          hint1: `Gọi vận tốc thực là v (km/h, v > ${vn}). Xuôi dòng: v + ${vn}; Ngược dòng: v − ${vn}.`,
+          hint2: `Lập phương trình thời gian: ${s1}/(v + ${vn}) + ${s2}/(v − ${vn}) = ${T}.`,
+          steps: [
+            `Gọi vận tốc thực của ca nô là v (km/h, v > ${vn}).`,
+            `PT tổng thời gian: ${s1}/(v + ${vn}) + ${s2}/(v − ${vn}) = ${T}.`,
+            `Quy đồng rút gọn về PT bậc hai theo v ⇒ nghiệm dương v = ${v} km/h (thỏa mãn v > ${vn}).`
+          ]
+        };
+      } else {
+        // Giảm giá kép (chuẩn đề thi vào 10 TP.HCM)
+        const price = [400, 500, 600, 800, 1000][rnd(0, 4)];
+        const p1 = [10, 15, 20, 25][rnd(0, 3)], p2 = [5, 10][rnd(0, 1)];
+        const paid = price * (1 - p1 / 100) * (1 - p2 / 100);
+        return {
+          tag: 'Đề thi vào 10 • Bài toán thực tế (Giảm giá kép)',
+          qEn: `A store discounts a jacket by ${p1}%, and VIP members get an extra ${p2}% off the discounted price. A VIP paid ${fmt(paid)}k VND. Find the original list price (k VND).`,
+          qVn: `Một cửa hàng giảm giá ${p1}% cho một chiếc áo, khách VIP được giảm thêm ${p2}% trên giá đã giảm. Khách VIP trả ${fmt(paid)} nghìn đồng. Hỏi giá niêm yết ban đầu là bao nhiêu nghìn đồng?`,
+          ans: price, tol: 0.1,
+          hint1: `Giá sau 2 lần giảm liên tiếp = Giá ban đầu × (1 − ${p1}%) × (1 − ${p2}%). (Không cộng dồn ${p1 + p2}%!).`,
+          hint2: `x · ${(1 - p1 / 100).toFixed(2)} · ${(1 - p2 / 100).toFixed(2)} = ${fmt(paid)}.`,
+          steps: [
+            `Gọi giá niêm yết ban đầu là x (nghìn đồng, x > 0).`,
+            `Sau giảm lần 1 (${p1}%): còn ${(1 - p1 / 100).toFixed(2)}x.`,
+            `Sau giảm lần 2 (${p2}% trên giá mới): ${(1 - p1 / 100).toFixed(2)} · ${(1 - p2 / 100).toFixed(2)} · x = ${fmt(paid)}.`,
+            `⇒ x = ${fmt(paid)} / ${((1 - p1 / 100) * (1 - p2 / 100)).toFixed(4)} = ${price} (nghìn đồng).`
+          ]
+        };
+      }
+    }
+
+    /* 5. ĐỀ THI VÀO 10: CỰC TRỊ & BĐT CÔ-SI (AM-GM / CAUCHY-SCHWARZ) */
+    if (pick === 'extrema') {
+      const sub = rnd(0, 1);
+      if (sub === 0) {
+        // Min of A = x + k^2 / (x - a) for x > a -> min = 2k + a at x = a + k
+        const a = rnd(1, 5), k = rnd(2, 6);
+        const ans = 2 * k + a;
+        return {
+          tag: 'Đề thi vào 10 • Cực trị BĐT Cô-si (Điểm rơi)',
+          qEn: `For x > ${a}, find the MINIMUM value of A = x + ${k * k}/(x − ${a}).`,
+          qVn: `Với x > ${a}, tìm GIÁ TRỊ NHỎ NHẤT của biểu thức A = x + ${k * k}/(x − ${a}).`,
+          ans, tol: 0.05,
+          hint1: `Tách x = (x − ${a}) + ${a} để triệt tiêu mẫu khi áp dụng bất đẳng thức Cô-si cho 2 số dương.`,
+          hint2: `A = (x − ${a}) + ${k * k}/(x − ${a}) + ${a} ≥ 2√(${k * k}) + ${a}.`,
+          steps: [
+            `Vì x > ${a} nên x − ${a} > 0. Tách A = (x − ${a}) + ${k * k}/(x − ${a}) + ${a}.`,
+            `Áp dụng BĐT Cô-si cho 2 số dương: (x − ${a}) + ${k * k}/(x − ${a}) ≥ 2√[${k * k}] = ${2 * k}.`,
+            `⇒ A ≥ ${2 * k} + ${a} = ${ans}. Dấu "=" xảy ra khi (x − ${a})² = ${k * k} ⇔ x = ${a + k}.`
+          ]
+        };
+      } else {
+        // Min of P = a^2/x + b^2/y with x + y = S (x,y > 0) -> (a+b)^2 / S
+        const a = rnd(1, 4), b = rnd(2, 5);
+        const S = [1, 2, 4, 5][rnd(0, 3)];
+        const ans = ((a + b) * (a + b)) / S;
+        return {
+          tag: 'Đề thi vào 10 • Cực trị Cauchy-Schwarz (Cộng mẫu)',
+          qEn: `Given x, y > 0 with x + y = ${S}. Find the MINIMUM value of P = ${a * a}/x + ${b * b}/y.`,
+          qVn: `Cho hai số dương x, y thỏa mãn x + y = ${S}. Tìm GIÁ TRỊ NHỎ NHẤT của P = ${a * a}/x + ${b * b}/y.`,
+          ans, tol: 0.05,
+          hint1: 'Áp dụng BĐT Cauchy-Schwarz dạng cộng mẫu (Engel): a²/x + b²/y ≥ (a + b)² / (x + y).',
+          hint2: `P ≥ (${a} + ${b})² / (x + y) = ${(a + b) * (a + b)} / ${S}.`,
+          steps: [
+            `Áp dụng BĐT cộng mẫu Schwarz cho x, y > 0: ${a * a}/x + ${b * b}/y ≥ (${a} + ${b})² / (x + y).`,
+            `Thay x + y = ${S} ⇒ P ≥ ${(a + b) * (a + b)} / ${S} = ${fmt(ans)}.`,
+            `Dấu "=" xảy ra khi ${a}/x = ${b}/y và x + y = ${S}.`
+          ]
+        };
+      }
+    }
+
+    /* 6. ĐỀ THI VÀO 10: HÌNH HỌC THỰC TẾ (LƯỢNG GIÁC & KHÔNG GIAN TRỤ/NÓN/CẦU) */
+    if (pick === 'real_geom') {
+      const sub = rnd(0, 2);
+      if (sub === 0) {
+        // Thả n viên bi cầu bán kính r vào cốc trụ bán kính R -> nước dâng dh = (4*n*r^3)/(3*R^2)
+        const R = [6, 8, 9, 10][rnd(0, 3)], r = [2, 3][rnd(0, 1)], n = [3, 6, 9][rnd(0, 2)];
+        const dh = (4 * n * r * r * r) / (3 * R * R);
+        return {
+          tag: 'Đề thi vào 10 • Hình không gian thực tế (Trụ & Cầu)',
+          qEn: `A cylindrical glass (radius ${R} cm) holds water. Dropping ${n} solid steel spheres (radius ${r} cm each) fully submerged raises the water level by how many cm (2 decimals)?`,
+          qVn: `Một cốc thủy tinh hình trụ bán kính đáy R = ${R} cm đựng nước. Thả chìm hoàn toàn ${n} viên bi sắt hình cầu bán kính r = ${r} cm (nước không tràn). Hỏi mực nước dâng lên thêm bao nhiêu cm (làm tròn 2 chữ số)?`,
+          ans: dh, tol: 0.05,
+          hint1: 'Thể tích phần nước dâng lên bằng tổng thể tích các viên bi: π·R²·Δh = n · (4/3)πr³ (rút gọn được π!).',
+          hint2: `Δh = (4 · ${n} · ${r}³) / (3 · ${R}²) = ${4 * n * r * r * r} / ${3 * R * R}.`,
+          steps: [
+            `Tổng thể tích ${n} viên bi cầu: V = ${n} · (4/3)π·${r}³ = ${(4 * n * r * r * r) / 3}π (cm³).`,
+            `Thể tích nước dâng thêm dạng hình trụ: V_dâng = π·R²·Δh = ${R * R}π·Δh.`,
+            `⇒ Δh = ${(4 * n * r * r * r) / 3} / ${R * R} ≈ ${fmt(dh)} cm.`
+          ]
+        };
+      } else if (sub === 1) {
+        // Tòa nhà A cao h nhìn xuống chân B góc hạ beta, nhìn lên đỉnh B góc nâng alpha -> H_B
+        const h = [15, 20, 25, 30][rnd(0, 3)];
+        const beta = [30, 45][rnd(0, 1)], alpha = [30, 45, 60][rnd(0, 2)];
+        const d = h / Math.tan(beta * D);
+        const HB = h + d * Math.tan(alpha * D);
+        return {
+          tag: 'Đề thi vào 10 • Hình thực tế (Góc nâng & Góc hạ)',
+          qEn: `From the roof of building A (height ${h} m), the angle of depression to the foot of building B is ${beta}° and the angle of elevation to its top is ${alpha}°. Find building B's height (m, 2 decimals).`,
+          qVn: `Từ nóc tòa nhà A cao ${h} m, người ta nhìn xuống chân tòa nhà B dưới góc hạ ${beta}° và nhìn lên đỉnh tòa nhà B dưới góc nâng ${alpha}°. Tính chiều cao tòa nhà B (m, làm tròn 2 chữ số).`,
+          ans: HB, tol: 0.08,
+          hint1: `Bước 1: Khoảng cách giữa 2 tòa nhà là d = ${h} / tan ${beta}°. Bước 2: Phần cao hơn của tòa B là d · tan ${alpha}°.`,
+          hint2: `d ≈ ${fmt(d)} m ⇒ H_B = ${h} + ${fmt(d)} · tan ${alpha}°.`,
+          steps: [
+            `Khoảng cách ngang giữa 2 tòa nhà: d = ${h} / tan ${beta}° ≈ ${fmt(d)} m.`,
+            `Phần tòa nhà B cao hơn tòa nhà A: Δh = d · tan ${alpha}° ≈ ${fmt(d * Math.tan(alpha * D))} m.`,
+            `Tổng chiều cao tòa nhà B: H_B = ${h} + Δh ≈ ${fmt(HB)} m.`
+          ]
+        };
+      } else {
+        // 2-point surveying (Law of Sines)
+        const d = rnd(20, 60);
+        const [a1, a2] = [[25, 45], [30, 50], [30, 60], [35, 55]][rnd(0, 3)];
+        const m2t = d * Math.sin(a1 * D) / Math.sin((a2 - a1) * D);
+        const H = m2t * Math.sin(a2 * D) + 1.6;
+        return {
+          tag: 'Đề thi vào 10 • Đo chiều cao từ 2 điểm',
+          qEn: `An observer (eye height 1.6 m) measures angles of elevation ${a1}° and ${a2}° to a tower from two points ${d} m apart. Find total height H (m, 2 decimals).`,
+          qVn: `Người quan sát (tầm mắt cao 1,6 m) đo góc nâng ${a1}° và ${a2}° lên đỉnh tháp tại 2 điểm cách nhau ${d} m thẳng hàng chân tháp. Tính chiều cao H (m).`,
+          ans: H, tol: 0.1,
+          hint1: `Góc đỉnh T = ${a2}° − ${a1}° = ${a2 - a1}°. Dùng Định lý Sin tìm M₂T.`,
+          hint2: `M₂T = ${d}·sin ${a1}° / sin ${a2 - a1}° ≈ ${fmt(m2t)} m ⇒ H = M₂T·sin ${a2}° + 1.6.`,
+          steps: [
+            `∠M₁TM₂ = ${a2}° − ${a1}° = ${a2 - a1}°`,
+            `M₂T = ${d}·sin ${a1}° / sin ${a2 - a1}° ≈ ${fmt(m2t)} m`,
+            `H = ${fmt(m2t)}·sin ${a2}° + 1.6 ≈ ${fmt(H)} m`
+          ]
+        };
+      }
+    }
+
+    /* 7. VẬN DỤNG CAO TOÁN 10: HỆ THỨC LƯỢNG (R, r, m_a, phân giác l_a) */
+    if (pick === 'htl_adv') {
+      const sub = rnd(0, 2);
+      if (sub === 0) {
+        const triples = [[5, 6, 7], [7, 8, 9], [10, 11, 13], [13, 14, 15], [8, 10, 12]];
+        const [a, b, c] = triples[rnd(0, triples.length - 1)];
+        const p = (a + b + c) / 2, S = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+        const askR = rnd(0, 1) === 0, ans = askR ? (a * b * c) / (4 * S) : S / p;
+        return {
+          tag: 'Vận dụng cao • Hệ thức lượng (Hê-rông → R, r)',
+          qEn: `Triangle ABC has sides a = ${a}, b = ${b}, c = ${c}. Find its ${askR ? 'circumradius R' : 'inradius r'} (2 decimals).`,
+          qVn: `Tam giác ABC có ba cạnh a = ${a}, b = ${b}, c = ${c}. Tính ${askR ? 'bán kính ngoại tiếp R' : 'bán kính nội tiếp r'} (2 chữ số).`,
+          ans, tol: 0.05,
+          hint1: `Tính diện tích S bằng công thức Hê-rông (p = ${fmt(p)}), rồi áp dụng ${askR ? 'R = abc/(4S)' : 'r = S/p'}.`,
+          hint2: `S ≈ ${fmt(S)} ⇒ ${askR ? `R = ${a * b * c} / (4·${fmt(S)})` : `r = ${fmt(S)} / ${fmt(p)}`}.`,
+          steps: [
+            `p = (${a} + ${b} + ${c}) / 2 = ${fmt(p)}`,
+            `S = √[${fmt(p)}·${fmt(p - a)}·${fmt(p - b)}·${fmt(p - c)}] ≈ ${fmt(S)}`,
+            askR ? `R = (${a}·${b}·${c}) / (4·${fmt(S)}) ≈ ${fmt(ans)}` : `r = ${fmt(S)} / ${fmt(p)} ≈ ${fmt(ans)}`
+          ]
+        };
+      } else if (sub === 1) {
+        // Độ dài đường phân giác l_a = 2bc*cos(A/2) / (b+c)
+        const b = rnd(4, 10), c = rnd(5, 11), A = [60, 120][rnd(0, 1)];
+        const la = (2 * b * c * Math.cos((A / 2) * D)) / (b + c);
+        return {
+          tag: 'Vận dụng cao • Độ dài đường phân giác trong',
+          qEn: `In ΔABC, b = ${b}, c = ${c}, and ∠A = ${A}°. Find the length of internal angle bisector AD (2 decimals).`,
+          qVn: `Trong ΔABC có b = ${b}, c = ${c}, góc A = ${A}°. Tính độ dài đường phân giác trong AD của góc A (làm tròn 2 chữ số).`,
+          ans: la, tol: 0.05,
+          hint1: 'Dùng diện tích: S(ΔABC) = S(ΔABD) + S(ΔACD) ⇒ ½bc·sin A = ½(b + c)·AD·sin(A/2).',
+          hint2: `Rút gọn công thức nhanh: AD = 2bc·cos(${A / 2}°) / (b + c) = ${2 * b * c}·cos(${A / 2}°) / ${b + c}.`,
+          steps: [
+            `Phân chia diện tích: ½bc·sin A = ½·b·AD·sin(A/2) + ½·c·AD·sin(A/2).`,
+            `Suy ra công thức phân giác: AD = 2bc·cos(A/2) / (b + c).`,
+            `Thay số: AD = (2·${b}·${c}·cos ${A / 2}°) / (${b} + ${c}) ≈ ${fmt(la)}.`
+          ]
+        };
+      } else {
+        const b = rnd(5, 11), c = rnd(5, 11), A = [60, 120][rnd(0, 1)];
+        const aSq = b * b + c * c - 2 * b * c * Math.cos(A * D);
+        const ma = Math.sqrt((b * b + c * c) / 2 - aSq / 4);
+        return {
+          tag: 'Vận dụng cao • Cosin → Đường trung tuyến',
+          qEn: `In ΔABC, b = ${b}, c = ${c}, and ∠A = ${A}°. Find median length mₐ from A to BC (2 decimals).`,
+          qVn: `Trong ΔABC có b = ${b}, c = ${c}, góc A = ${A}°. Tính độ dài đường trung tuyến mₐ kẻ từ A (2 chữ số).`,
+          ans: ma, tol: 0.05,
+          hint1: 'Bước 1: Tính a² bằng Định lý Cosin. Bước 2: Thay vào mₐ² = (b² + c²)/2 − a²/4.',
+          hint2: `a² = ${fmt(aSq)} ⇒ mₐ² = (${b * b + c * c})/2 − ${fmt(aSq)}/4.`,
+          steps: [
+            `a² = ${b}² + ${c}² − 2·${b}·${c}·cos ${A}° = ${fmt(aSq)}.`,
+            `mₐ² = (${b}² + ${c}²)/2 − ${fmt(aSq)}/4 = ${fmt((b * b + c * c) / 2 - aSq / 4)} ⇒ mₐ ≈ ${fmt(ma)}.`
+          ]
+        };
+      }
+    }
+
+    /* 8. VẬN DỤNG CAO: BÀI NGƯỢC DIỆN TÍCH S + BẪY GÓC TÙ */
+    const b = rnd(4, 10), c = rnd(5, 11), obtuse = rnd(0, 1) === 1, A = obtuse ? 120 : 60;
+    const S = 0.5 * b * c * Math.sin(A * D);
+    const aSq = b * b + c * c - 2 * b * c * Math.cos(A * D), a = Math.sqrt(aSq);
     return {
-      tag: 'Reverse Area & Angle Trap • Vận dụng cao',
+      tag: 'Vận dụng cao • Bài ngược diện tích & Bẫy góc tù',
       qEn: `In ΔABC, b = ${b}, c = ${c}, area S ≈ ${fmt(S)}, and ∠A is ${obtuse ? 'OBTUSE (> 90°)' : 'ACUTE (< 90°)'}. Find side a (2 decimals).`,
       qVn: `Trong ΔABC có b = ${b}, c = ${c}, diện tích S ≈ ${fmt(S)} và góc A là ${obtuse ? 'GÓC TÙ (> 90°)' : 'GÓC NHỌN (< 90°)'}. Tính cạnh a (2 chữ số).`,
       ans: a, tol: 0.08,
-      hint1: `Step 1: Find sin A = 2S / (bc) ≈ ${fmt((2 * S) / (b * c))}. Choose the ${obtuse ? 'obtuse' : 'acute'} angle A.`,
-      hint2: `A = ${A}° (cos ${A}° = ${obtuse ? '−0.5' : '0.5'}). Now apply a² = b² + c² − 2bc·cos A.`,
+      hint1: `Bước 1: sin A = 2S / (bc) ≈ ${fmt((2 * S) / (b * c))}. Chọn góc A ${obtuse ? 'tù (180° − arcsin)' : 'nhọn'}.`,
+      hint2: `A = ${A}° (cos ${A}° = ${obtuse ? '−0.5' : '0.5'}). Áp dụng Định lý Cosin tính a.`,
       steps: [
-        `sin A = 2S / (bc) ≈ ${(2 * S / (b * c)).toFixed(4)} ⇒ A = ${A}° (${obtuse ? 'obtuse' : 'acute'})`,
-        `a² = ${b}² + ${c}² − 2·${b}·${c}·(${obtuse ? '−0.5' : '0.5'}) = ${fmt(aSq)}`,
-        `a = √${fmt(aSq)} ≈ ${fmt(a)}`
+        `sin A = 2S / (bc) ≈ ${(2 * S / (b * c)).toFixed(4)} ⇒ A = ${A}° (${obtuse ? 'góc tù' : 'góc nhọn'}).`,
+        `a² = ${b}² + ${c}² − 2·${b}·${c}·(${obtuse ? '−0.5' : '0.5'}) = ${fmt(aSq)} ⇒ a ≈ ${fmt(a)}.`
       ]
     };
   }
@@ -4550,18 +4832,22 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     if (!advItem) advItem = { ...generateAdvancedProblem(advCat), hintLevel: 0, done: false, fb: '' };
     const work = $('rmWork');
     const cats = [
-      ['all', 'All Mixed', 'Tổng hợp'],
-      ['radii', 'SSS → R / r', 'Bán kính R, r'],
-      ['median', 'SAS → R / mₐ', 'Cosin → Sin/TT'],
-      ['survey', '2-Point Height', 'Đo chiều cao'],
-      ['reverse', 'Reverse Area', 'Bài toán ngược']
+      ['all', 'All Mixed', 'Tổng hợp đề thi'],
+      ['viet', '🔥 Vi-ét & m', 'Đề thi vào 10'],
+      ['radical', '√ Căn thức', 'Đề thi vào 10'],
+      ['parabola', '📈 Parabol (P)-(d)', 'Đề thi vào 10'],
+      ['word_exam', '🚗 Lập PT thực tế', 'Đề thi vào 10'],
+      ['extrema', '⚖️ Cực trị Cô-si', 'Đề thi vào 10'],
+      ['real_geom', '🗼 Hình thực tế', 'Đề thi vào 10'],
+      ['htl_adv', '📐 Hệ thức lượng', 'Vận dụng cao 10'],
+      ['reverse', '⚠️ Ngược góc tù', 'Vận dụng cao 10']
     ];
 
     work.innerHTML = `
       <div class="rm-head">
         <div>
-          <span class="badge badge-accent">⚡ Advanced Endless Mode<small class="vi">Chế độ Nâng cao — Vận dụng cao vô hạn</small></span>
-          <h3 style="margin-top:8px;font-size:1.18rem;font-weight:800">Multi-Step Challenge Generator<small class="vi">Đề nâng cao sinh số ngẫu nhiên • +25 XP mỗi câu đúng</small></h3>
+          <span class="badge badge-accent">⚡ Advanced Exam Drills<small class="vi">Kho dạng bài tập nâng cao &amp; Đề thi vào 10 các năm trước</small></span>
+          <h3 style="margin-top:8px;font-size:1.18rem;font-weight:800">Multi-Step Challenge Generator<small class="vi">Sinh bài tập ngẫu nhiên chuẩn form đề thi • +25 XP mỗi câu đúng</small></h3>
         </div>
         <span class="rm-pill stars">🔥 Streak: ${advStreak}</span>
       </div>
@@ -4574,7 +4860,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       <div class="rm-qtxt">${advItem.qEn}<small class="vi">${advItem.qVn}</small></div>
 
       <div class="rm-num-row">
-        <input class="field" id="rmAdvIn" inputmode="decimal" placeholder="Enter your answer / Nhập đáp số (2 decimals)" ${advItem.done ? 'disabled' : ''} />
+        <input class="field" id="rmAdvIn" inputmode="decimal" placeholder="Enter your answer / Nhập đáp số (VD: 5 hoặc 12.34)" ${advItem.done ? 'disabled' : ''} />
         <button type="button" class="btn btn-primary" id="rmAdvCheck" ${advItem.done ? 'disabled' : ''}>Check<small class="vi">Kiểm tra</small></button>
       </div>
 
@@ -4589,7 +4875,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       ${advItem.fb}
 
       <div class="row" style="justify-content:flex-end;margin-top:16px">
-        <button type="button" class="btn btn-primary" id="rmAdvNext">Generate New Problem →<small class="vi">Sinh bài nâng cao mới</small></button>
+        <button type="button" class="btn btn-primary" id="rmAdvNext">Generate New Problem →<small class="vi">Sinh bài tập nâng cao mới</small></button>
       </div>
     `;
 
@@ -4617,7 +4903,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const stepsStr = advItem.steps.map((s, i) => `<div><b>Step ${i + 1}:</b> ${s}</div>`).join('');
       advItem.fb = `
         <div class="rm-fb ${ok ? 'ok' : 'bad'}">
-          <strong>${ok ? '✅ Brilliant! (+' + (advItem.hintLevel === 0 ? 35 : 25) + ' XP)' : skipped ? '📖 Full Solution (Lời giải chi tiết):' : '❌ Not quite. Check the steps below:'}</strong>
+          <strong>${ok ? '✅ Brilliant! (+' + (advItem.hintLevel === 0 ? 35 : 25) + ' XP)' : skipped ? '📖 Full Solution (Lời giải chi tiết):' : '❌ Chưa chính xác (Đáp số đúng: ' + fmt(advItem.ans) + '). Xem các bước bên dưới:'}</strong>
           <div class="math-box" style="margin-top:8px">${stepsStr}</div>
         </div>
       `;
@@ -5396,7 +5682,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
 
   <!-- ==================== FLOATING TAKO-STYLE AI TUTOR ==================== -->
   <div class="ai-fab-wrap" id="aiFabWrap">
-    <button type="button" class="ai-tip" id="aiTip">✨ Hỏi David giải toán<small>Toán Lớp 1 → Lớp 10</small></button>
+    <button type="button" class="ai-tip" id="aiTip">✨ Hỏi David giải toán<small>Toán 10 • Luyện đề nâng cao</small></button>
     <button type="button" class="ai-fab" id="aiFab" aria-label="Mở trợ lý AI giải toán" aria-expanded="false" title="Hỏi David giải toán">
       <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
         <path d="M18 4L31 27.5H5L18 4Z" fill="rgba(255,255,255,0.22)" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
@@ -5421,8 +5707,8 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
           </svg>
         </div>
         <div>
-          <div class="ai-name">David • Trợ lý Toán 1 → 10</div>
-          <div class="ai-mode-badge" id="aiModeBadge">🟢 Tự giải Toán 1–10 • Hỗ trợ Gemini</div>
+          <div class="ai-name">David • Trợ lý Toán 10</div>
+          <div class="ai-mode-badge" id="aiModeBadge">🟢 David tự giải • Hỗ trợ Gemini</div>
         </div>
       </div>
       <div class="ai-head-btns">
@@ -5432,10 +5718,10 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       </div>
     </div>
 
-    <!-- Optional Gemini Fallback Config (only called when David doesn't know) -->
+    <!-- Optional Gemini Fallback Config -->
     <div class="ai-cfg" id="aiCfg" hidden>
       <strong>✨ Cài đặt Gemini dự phòng (Chỉ dùng khi David không biết)</strong>
-      <p class="ai-cfg-note"><b>David tự giải offline hầu hết chương trình Toán từ Lớp 1 đến Lớp 10</b>. Chỉ khi gặp bài tự luận quá dài hoặc ngoài bộ giải, David mới chuyển sang <b>Gemini</b>. Dán Gemini API Key miễn phí (tại <i>aistudio.google.com</i>) — chỉ lưu riêng trên máy bạn.</p>
+      <p class="ai-cfg-note"><b>David tự giải nhanh và sinh bài tập luyện thi nâng cao ngay trên web</b> (chạy cả khi offline). Chỉ khi gặp câu tự luận quá dài hoặc ngoài bộ giải, David mới chuyển sang <b>Gemini</b>. Dán Gemini API Key miễn phí (tại <i>aistudio.google.com</i>) — chỉ lưu riêng trên máy bạn.</p>
       <div class="ai-cfg-row">
         <input type="password" id="aiKeyIn" placeholder="Dán Gemini API Key (AIza...)" autocomplete="off" />
         <select id="aiModelSel" aria-label="Chọn mô hình Gemini">
@@ -5452,21 +5738,21 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
 
     <div class="ai-msgs" id="aiMsgs" aria-live="polite"></div>
 
-    <div class="ai-chips" id="aiChips" aria-label="Gợi ý câu hỏi nhanh">
-      <button type="button" class="ai-chip" data-prompt="Menu Toán 1 đến 10">📚 Xem tất cả dạng Toán 1–10</button>
-      <button type="button" class="ai-chip" data-prompt="2/3 + 1/4 * 2/5">🔢 Phân số (L4–6)</button>
-      <button type="button" class="ai-chip" data-prompt="ƯCLN và BCNN của 24 và 36">🧩 ƯCLN / BCNN (L6)</button>
-      <button type="button" class="ai-chip" data-prompt="2x + y = 5 và x - y = 1">⚙️ Hệ PT 2 ẩn (L9)</button>
-      <button type="button" class="ai-chip" data-prompt="x^2 - 5x + 6 <= 0">📊 BPT bậc 2 (L10)</button>
-      <button type="button" class="ai-chip" data-prompt="y = x^2 - 4x + 3">📈 Khảo sát Parabol (L10)</button>
-      <button type="button" class="ai-chip" data-prompt="b=8, c=10, S=20√3 và góc A tù. Tính a, R">📐 Hệ thức lượng (L10)</button>
-      <button type="button" class="ai-chip" data-prompt="A(1, 2), B(4, 6), C(5, 0)">🧭 Tọa độ Oxy (L10)</button>
-      <button type="button" class="ai-chip" data-prompt="khai triển (x + 2)^4">✨ Nhị thức Newton (L10)</button>
+    <div class="ai-chips" id="aiChips" aria-label="Kho dạng bài tập nâng cao & đề thi vào 10">
+      <button type="button" class="ai-chip" data-prompt="Danh sách dạng bài tập nâng cao">📚 Kho dạng bài tập</button>
+      <button type="button" class="ai-chip" data-prompt="Đề thi vào 10 dạng Vi-ét tham số m">🔥 Vi-ét &amp; tham số m</button>
+      <button type="button" class="ai-chip" data-prompt="Đề thi vào 10 dạng rút gọn biểu thức căn">√ Rút gọn căn nâng cao</button>
+      <button type="button" class="ai-chip" data-prompt="Đề thi vào 10 dạng tương giao Parabol và đường thẳng">📈 Tương giao (P) &amp; (d)</button>
+      <button type="button" class="ai-chip" data-prompt="Đề thi vào 10 dạng lập phương trình thực tế">🚗 Lập PT thực tế</button>
+      <button type="button" class="ai-chip" data-prompt="Đề thi vào 10 dạng cực trị bất đẳng thức Cô-si">⚖️ Cực trị Cô-si</button>
+      <button type="button" class="ai-chip" data-prompt="Đề thi vào 10 dạng hệ phương trình đặt ẩn phụ">⚙️ Hệ PT ẩn phụ</button>
+      <button type="button" class="ai-chip" data-prompt="Đề thi vào 10 dạng hình học thực tế">🗼 Hình thực tế</button>
+      <button type="button" class="ai-chip" data-prompt="Bài tập nâng cao Hệ thức lượng trong tam giác">📐 Hệ thức lượng VDC</button>
     </div>
 
     <div class="ai-foot">
       <button type="button" class="ai-mic" id="aiVoiceBtn" title="Nói câu hỏi bằng giọng nói">🎙️</button>
-      <textarea class="ai-in" id="aiIn" rows="1" placeholder="Hỏi bất kỳ bài Toán nào từ Lớp 1 → 10... (VD: 1+1, 2/3+1/4, 2x+y=5; x-y=1, y=x^2-4x+3, b=5 c=8 A=60°)"></textarea>
+      <textarea class="ai-in" id="aiIn" rows="1" placeholder="Nhập bài toán cần giải, đáp số bài đang làm, hoặc chọn dạng đề thi phía trên..."></textarea>
       <button type="button" class="ai-send" id="aiSendBtn" aria-label="Gửi câu hỏi">➤</button>
     </div>
   </aside>
@@ -5495,6 +5781,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
 
   let chatHistory = [];
   let lastGenerated = null;
+  let lastChallengeCat = 'random';
   let lastSolvedEnglish = '';
   let lastUserQuery = '';
   let pendingGeminiQuery = '';
@@ -5538,7 +5825,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   function updateModeUI() {
     const hasKey = !!getApiKey();
     modeBadge.classList.toggle('live', hasKey);
-    modeBadge.textContent = hasKey ? '🟢 Toán 1–10 • ✨ Gemini sẵn sàng' : '🟢 Tự giải Toán 1–10 • Hỗ trợ Gemini';
+    modeBadge.textContent = hasKey ? '🟢 David tự giải • ✨ Gemini sẵn sàng' : '🟢 David tự giải • Hỗ trợ Gemini';
     if (keyIn) keyIn.value = hasKey ? '••••••••••••••' : '';
     if (modelSel) modelSel.value = getModel();
   }
@@ -5644,7 +5931,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const q = Math.floor(a / b), r = a % b;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Phép chia có dư (Lớp 3–6)</span><br><strong>🔢 Chia ${a} cho ${b}:</strong><div class="ai-math">${a} = ${b} × <b>${q}</b> + <b>${r}</b></div><div class="ai-ans">✅ Thương = ${q} | Số dư = ${r}</div>`
+        html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>🔢 Chia ${a} cho ${b}:</strong><div class="ai-math">${a} = ${b} × <b>${q}</b> + <b>${r}</b></div><div class="ai-ans">✅ Thương = ${q} | Số dư = ${r}</div>`
       };
     }
 
@@ -5659,7 +5946,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         const facStr = fac.map(([p, e]) => (e > 1 ? `${p}^${e}` : `${p}`)).join(' · ');
         return {
           matched: true,
-          html: `<span class="ai-src-tag">⚡ David • Số học Lớp 6</span><br><strong>🔍 Kiểm tra số nguyên tố (${n}):</strong><div class="ai-math">${n < 2 ? `${n} không phải số nguyên tố (cũng không phải hợp số).` : isP ? `${n} chỉ chia hết cho 1 và chính nó ⇒ <b>Là số nguyên tố</b>.` : `${n} = ${facStr} ⇒ <b>Là hợp số</b> (không phải số nguyên tố).`}</div><div class="ai-ans">${isP ? `✅ ${n} LÀ số nguyên tố` : `❌ ${n} KHÔNG phải số nguyên tố`}</div>`
+          html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>🔍 Kiểm tra số nguyên tố (${n}):</strong><div class="ai-math">${n < 2 ? `${n} không phải số nguyên tố (cũng không phải hợp số).` : isP ? `${n} chỉ chia hết cho 1 và chính nó ⇒ <b>Là số nguyên tố</b>.` : `${n} = ${facStr} ⇒ <b>Là hợp số</b> (không phải số nguyên tố).`}</div><div class="ai-ans">${isP ? `✅ ${n} LÀ số nguyên tố` : `❌ ${n} KHÔNG phải số nguyên tố`}</div>`
         };
       }
     }
@@ -5675,7 +5962,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         const divCnt = fac.reduce((acc, [, e]) => acc * (e + 1), 1);
         return {
           matched: true,
-          html: `<span class="ai-src-tag">⚡ David • Số học Lớp 6</span><br><strong>🧩 Phân tích ${n} ra thừa số nguyên tố:</strong><div class="ai-math">${n} = <b>${str}</b><br>• Tổng số ước nguyên dương của ${n}: ${divCnt} ước</div><div class="ai-ans">✅ ${n} = ${str}</div>`
+          html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>🧩 Phân tích ${n} ra thừa số nguyên tố:</strong><div class="ai-math">${n} = <b>${str}</b><br>• Tổng số ước nguyên dương của ${n}: ${divCnt} ước</div><div class="ai-ans">✅ ${n} = ${str}</div>`
         };
       }
     }
@@ -5691,7 +5978,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         divs.sort((a, b) => a - b);
         return {
           matched: true,
-          html: `<span class="ai-src-tag">⚡ David • Số học Lớp 6</span><br><strong>📋 Tập hợp các ước nguyên dương của ${n}:</strong><div class="ai-math">Ư(${n}) = { ${divs.join('; ')} }<br>• Tổng cộng có <b>${divs.length}</b> ước tự nhiên.</div><div class="ai-ans">✅ Ư(${n}) có ${divs.length} phần tử</div>`
+          html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>📋 Tập hợp các ước nguyên dương của ${n}:</strong><div class="ai-math">Ư(${n}) = { ${divs.join('; ')} }<br>• Tổng cộng có <b>${divs.length}</b> ước tự nhiên.</div><div class="ai-ans">✅ Ư(${n}) có ${divs.length} phần tử</div>`
         };
       }
     }
@@ -5706,7 +5993,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         return {
           matched: true,
           html: `
-            <span class="ai-src-tag">⚡ David • Số học Lớp 6</span><br>
+            <span class="ai-src-tag">⚡ David tự giải</span><br>
             <strong>🧩 ƯCLN và BCNN của (${nums.join('; ')}):</strong>
             <div class="ai-math">
               • Phân tích: ${facts.join(' | ')}<br>
@@ -5728,7 +6015,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const g = gcd(a, b), na = a / g, nb = b / g;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Phân số (Lớp 4–6)</span><br><strong>✂️ Rút gọn phân số ${a}/${b}:</strong><div class="ai-math">Chia cả tử và mẫu cho ƯCLN(${Math.abs(a)}, ${b}) = ${g}:<br>${a}/${b} = <b>${nb === 1 ? na : `${na}/${nb}`}</b> ≈ ${fmtClean(na / nb)}</div><div class="ai-ans">✅ Phân số tối giản: ${nb === 1 ? na : `${na}/${nb}`}</div>`
+        html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>✂️ Rút gọn phân số ${a}/${b}:</strong><div class="ai-math">Chia cả tử và mẫu cho ƯCLN(${Math.abs(a)}, ${b}) = ${g}:<br>${a}/${b} = <b>${nb === 1 ? na : `${na}/${nb}`}</b> ≈ ${fmtClean(na / nb)}</div><div class="ai-ans">✅ Phân số tối giản: ${nb === 1 ? na : `${na}/${nb}`}</div>`
       };
     }
 
@@ -5823,7 +6110,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       return {
         matched: true,
         html: `
-          <span class="ai-src-tag">⚡ David • Tính phân số (Lớp 4–7)</span><br>
+          <span class="ai-src-tag">⚡ David tự giải</span><br>
           <div class="ai-math">${escHtml(s)} = <b>${fracStr}</b>${den !== 1 ? ` ≈ ${decStr}` : ''}</div>
           <div class="ai-ans">✅ Kết quả tối giản: ${fracStr}${den !== 1 ? ` (≈ ${decStr})` : ''}</div>
         `
@@ -5849,7 +6136,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         return {
           matched: true,
           html: `
-            <span class="ai-src-tag">⚡ David • Toán Tổng – Hiệu (Lớp 4)</span><br>
+            <span class="ai-src-tag">⚡ David tự giải</span><br>
             <strong>📝 Giải bài toán tìm hai số biết Tổng (${fmtClean(S)}) và Hiệu (${fmtClean(H)}):</strong>
             <div class="ai-math">
               1) Số lớn = (Tổng + Hiệu) : 2 = (${fmtClean(S)} + ${fmtClean(H)}) : 2 = <b>${fmtClean(big)}</b><br>
@@ -5878,7 +6165,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
           return {
             matched: true,
             html: `
-              <span class="ai-src-tag">⚡ David • Toán ${isSum ? 'Tổng – Tỉ' : 'Hiệu – Tỉ'} (Lớp 4–5)</span><br>
+              <span class="ai-src-tag">⚡ David tự giải</span><br>
               <strong>📝 Giải bằng phương pháp vẽ sơ đồ đoạn thẳng:</strong>
               <div class="ai-math">
                 1) ${isSum ? `Tổng số phần bằng nhau: ${p1} + ${p2} = <b>${denom}</b> phần` : `Hiệu số phần bằng nhau: |${p1} − ${p2}| = <b>${denom}</b> phần`}<br>
@@ -5908,21 +6195,21 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         const hrs = Math.floor(resT), mins = Math.round((resT - hrs) * 60);
         return {
           matched: true,
-          html: `<span class="ai-src-tag">⚡ David • Toán Chuyển động (Lớp 5)</span><br><strong>🚗 Tính thời gian chuyển động:</strong><div class="ai-math">t = s : v = ${fmtClean(s)} : ${fmtClean(v)} = <b>${fmtClean(resT)} giờ</b>${mins > 0 ? ` (= ${hrs} giờ ${mins} phút)` : ''}</div><div class="ai-ans">✅ Thời gian t = ${fmtClean(resT)} giờ</div>`
+          html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>🚗 Tính thời gian chuyển động:</strong><div class="ai-math">t = s : v = ${fmtClean(s)} : ${fmtClean(v)} = <b>${fmtClean(resT)} giờ</b>${mins > 0 ? ` (= ${hrs} giờ ${mins} phút)` : ''}</div><div class="ai-ans">✅ Thời gian t = ${fmtClean(resT)} giờ</div>`
         };
       }
       if (v !== null && t !== null && s === null) {
         const resS = v * t;
         return {
           matched: true,
-          html: `<span class="ai-src-tag">⚡ David • Toán Chuyển động (Lớp 5)</span><br><strong>🚗 Tính quãng đường:</strong><div class="ai-math">s = v × t = ${fmtClean(v)} × ${fmtClean(t)} = <b>${fmtClean(resS)}</b></div><div class="ai-ans">✅ Quãng đường s = ${fmtClean(resS)}</div>`
+          html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>🚗 Tính quãng đường:</strong><div class="ai-math">s = v × t = ${fmtClean(v)} × ${fmtClean(t)} = <b>${fmtClean(resS)}</b></div><div class="ai-ans">✅ Quãng đường s = ${fmtClean(resS)}</div>`
         };
       }
       if (s !== null && t !== null && v === null && t > 0) {
         const resV = s / t;
         return {
           matched: true,
-          html: `<span class="ai-src-tag">⚡ David • Toán Chuyển động (Lớp 5)</span><br><strong>🚗 Tính vận tốc:</strong><div class="ai-math">v = s : t = ${fmtClean(s)} : ${fmtClean(t)} = <b>${fmtClean(resV)}</b></div><div class="ai-ans">✅ Vận tốc v = ${fmtClean(resV)}</div>`
+          html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>🚗 Tính vận tốc:</strong><div class="ai-math">v = s : t = ${fmtClean(s)} : ${fmtClean(t)} = <b>${fmtClean(resV)}</b></div><div class="ai-ans">✅ Vận tốc v = ${fmtClean(resV)}</div>`
         };
       }
     }
@@ -5933,7 +6220,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const a = parseFloat(mPct1[1].replace(',', '.')), b = parseFloat(mPct1[2].replace(',', '.'));
       if (b !== 0) {
         const p = (a / b) * 100;
-        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Tỉ số phần trăm (Lớp 5)</span><br><strong>💯 Tỉ số phần trăm của ${fmtClean(a)} và ${fmtClean(b)}:</strong><div class="ai-math">(${fmtClean(a)} : ${fmtClean(b)}) × 100% = <b>${fmtClean(p)}%</b></div><div class="ai-ans">✅ Kết quả: ${fmtClean(p)}%</div>` };
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>💯 Tỉ số phần trăm của ${fmtClean(a)} và ${fmtClean(b)}:</strong><div class="ai-math">(${fmtClean(a)} : ${fmtClean(b)}) × 100% = <b>${fmtClean(p)}%</b></div><div class="ai-ans">✅ Kết quả: ${fmtClean(p)}%</div>` };
       }
     }
     const mPct2 = low.match(/(\d+(?:[.,]\d+)?)\s*%\s*của\s*(?:nó|số đó|một số)\s*(?:là|bằng)\s*(\d+(?:[.,]\d+)?)/);
@@ -5941,7 +6228,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const p = parseFloat(mPct2[1].replace(',', '.')), val = parseFloat(mPct2[2].replace(',', '.'));
       if (p !== 0) {
         const orig = (val * 100) / p;
-        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Tỉ số phần trăm (Lớp 5)</span><br><strong>💯 Tìm một số biết ${fmtClean(p)}% của nó là ${fmtClean(val)}:</strong><div class="ai-math">Số đó = ${fmtClean(val)} : ${fmtClean(p)} × 100 = <b>${fmtClean(orig)}</b></div><div class="ai-ans">✅ Số cần tìm là: ${fmtClean(orig)}</div>` };
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>💯 Tìm một số biết ${fmtClean(p)}% của nó là ${fmtClean(val)}:</strong><div class="ai-math">Số đó = ${fmtClean(val)} : ${fmtClean(p)} × 100 = <b>${fmtClean(orig)}</b></div><div class="ai-ans">✅ Số cần tìm là: ${fmtClean(orig)}</div>` };
       }
     }
     const mPctInc = low.match(/(tăng|giảm)\s*(\d+(?:[.,]\d+)?)\s*(?:thêm|đi|lên|xuống)?\s*(\d+(?:[.,]\d+)?)\s*%/);
@@ -5968,7 +6255,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       else if (/diện tích/.test(low) && !/tính diện tích/.test(low) && /diện tích[^0-9]{0,12}\d/.test(low)) side = Math.sqrt(x);
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 3–5)</span><br><strong>🟦 Hình vuông cạnh a = ${fmtClean(side)}:</strong><div class="ai-math">• Chu vi: P = 4a = <b>${fmtClean(4 * side)}</b><br>• Diện tích: S = a² = <b>${fmtClean(side * side)}</b><br>• Đường chéo: d = a√2 ≈ <b>${fmt(side * Math.SQRT2)}</b></div><div class="ai-ans">✅ P = ${fmtClean(4 * side)} | S = ${fmtClean(side * side)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình học</span><br><strong>🟦 Hình vuông cạnh a = ${fmtClean(side)}:</strong><div class="ai-math">• Chu vi: P = 4a = <b>${fmtClean(4 * side)}</b><br>• Diện tích: S = a² = <b>${fmtClean(side * side)}</b><br>• Đường chéo: d = a√2 ≈ <b>${fmt(side * Math.SQRT2)}</b></div><div class="ai-ans">✅ P = ${fmtClean(4 * side)} | S = ${fmtClean(side * side)}</div>`
       };
     }
 
@@ -5978,7 +6265,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const P = 2 * (a + b), S = a * b, d = Math.hypot(a, b);
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 3–8)</span><br><strong>▭ Hình chữ nhật (${fmtClean(a)} × ${fmtClean(b)}):</strong><div class="ai-math">• Chu vi: P = 2·(${fmtClean(a)} + ${fmtClean(b)}) = <b>${fmtClean(P)}</b><br>• Diện tích: S = ${fmtClean(a)} · ${fmtClean(b)} = <b>${fmtClean(S)}</b><br>• Đường chéo: d = √(${fmtClean(a)}² + ${fmtClean(b)}²) ≈ <b>${fmt(d)}</b></div><div class="ai-ans">✅ P = ${fmtClean(P)} | S = ${fmtClean(S)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình học</span><br><strong>▭ Hình chữ nhật (${fmtClean(a)} × ${fmtClean(b)}):</strong><div class="ai-math">• Chu vi: P = 2·(${fmtClean(a)} + ${fmtClean(b)}) = <b>${fmtClean(P)}</b><br>• Diện tích: S = ${fmtClean(a)} · ${fmtClean(b)} = <b>${fmtClean(S)}</b><br>• Đường chéo: d = √(${fmtClean(a)}² + ${fmtClean(b)}²) ≈ <b>${fmt(d)}</b></div><div class="ai-ans">✅ P = ${fmtClean(P)} | S = ${fmtClean(S)}</div>`
       };
     }
 
@@ -5988,7 +6275,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const S = ((a + b) * h) / 2;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 5)</span><br><strong>⏢ Hình thang (đáy ${fmtClean(a)}, ${fmtClean(b)}, cao ${fmtClean(h)}):</strong><div class="ai-math">S = (${fmtClean(a)} + ${fmtClean(b)}) × ${fmtClean(h)} / 2 = <b>${fmtClean(S)}</b></div><div class="ai-ans">✅ Diện tích S = ${fmtClean(S)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình học</span><br><strong>⏢ Hình thang (đáy ${fmtClean(a)}, ${fmtClean(b)}, cao ${fmtClean(h)}):</strong><div class="ai-math">S = (${fmtClean(a)} + ${fmtClean(b)}) × ${fmtClean(h)} / 2 = <b>${fmtClean(S)}</b></div><div class="ai-ans">✅ Diện tích S = ${fmtClean(S)}</div>`
       };
     }
 
@@ -5997,7 +6284,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const [a, h] = nums;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 4–8)</span><br><strong>▱ Hình bình hành (đáy ${fmtClean(a)}, cao ${fmtClean(h)}):</strong><div class="ai-math">S = a × h = ${fmtClean(a)} × ${fmtClean(h)} = <b>${fmtClean(a * h)}</b></div><div class="ai-ans">✅ Diện tích S = ${fmtClean(a * h)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình học</span><br><strong>▱ Hình bình hành (đáy ${fmtClean(a)}, cao ${fmtClean(h)}):</strong><div class="ai-math">S = a × h = ${fmtClean(a)} × ${fmtClean(h)} = <b>${fmtClean(a * h)}</b></div><div class="ai-ans">✅ Diện tích S = ${fmtClean(a * h)}</div>`
       };
     }
 
@@ -6007,7 +6294,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const S = (d1 * d2) / 2, side = Math.hypot(d1 / 2, d2 / 2);
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 4–8)</span><br><strong>◇ Hình thoi (2 đường chéo ${fmtClean(d1)} và ${fmtClean(d2)}):</strong><div class="ai-math">• Diện tích: S = (d₁·d₂)/2 = <b>${fmtClean(S)}</b><br>• Cạnh hình thoi: a = √((d₁/2)² + (d₂/2)²) ≈ ${fmt(side)} ⇒ Chu vi ≈ ${fmt(4 * side)}</div><div class="ai-ans">✅ Diện tích S = ${fmtClean(S)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình học</span><br><strong>◇ Hình thoi (2 đường chéo ${fmtClean(d1)} và ${fmtClean(d2)}):</strong><div class="ai-math">• Diện tích: S = (d₁·d₂)/2 = <b>${fmtClean(S)}</b><br>• Cạnh hình thoi: a = √((d₁/2)² + (d₂/2)²) ≈ ${fmt(side)} ⇒ Chu vi ≈ ${fmt(4 * side)}</div><div class="ai-ans">✅ Diện tích S = ${fmtClean(S)}</div>`
       };
     }
 
@@ -6018,7 +6305,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const C = 2 * Math.PI * r, S = Math.PI * r * r;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình tròn (Lớp 5–9)</span><br><strong>⚪ Hình tròn (r = ${fmtClean(r)}, d = ${fmtClean(2 * r)}):</strong><div class="ai-math">• Chu vi: C = 2πr = ${fmtClean(2 * r)}π ≈ <b>${fmt(C)}</b><br>• Diện tích: S = πr² = ${fmtClean(r * r)}π ≈ <b>${fmt(S)}</b></div><div class="ai-ans">✅ C ≈ ${fmt(C)} | S ≈ ${fmt(S)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình học</span><br><strong>⚪ Hình tròn (r = ${fmtClean(r)}, d = ${fmtClean(2 * r)}):</strong><div class="ai-math">• Chu vi: C = 2πr = ${fmtClean(2 * r)}π ≈ <b>${fmt(C)}</b><br>• Diện tích: S = πr² = ${fmtClean(r * r)}π ≈ <b>${fmt(S)}</b></div><div class="ai-ans">✅ C ≈ ${fmt(C)} | S ≈ ${fmt(S)}</div>`
       };
     }
 
@@ -6027,7 +6314,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const a = nums[0];
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình không gian (Lớp 5–7)</span><br><strong>🧊 Hình lập phương cạnh a = ${fmtClean(a)}:</strong><div class="ai-math">• S<sub>xq</sub> = 4a² = <b>${fmtClean(4 * a * a)}</b> | S<sub>tp</sub> = 6a² = <b>${fmtClean(6 * a * a)}</b><br>• Thể tích: V = a³ = <b>${fmtClean(a * a * a)}</b></div><div class="ai-ans">✅ S<sub>tp</sub> = ${fmtClean(6 * a * a)} | V = ${fmtClean(a * a * a)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình không gian</span><br><strong>🧊 Hình lập phương cạnh a = ${fmtClean(a)}:</strong><div class="ai-math">• S<sub>xq</sub> = 4a² = <b>${fmtClean(4 * a * a)}</b> | S<sub>tp</sub> = 6a² = <b>${fmtClean(6 * a * a)}</b><br>• Thể tích: V = a³ = <b>${fmtClean(a * a * a)}</b></div><div class="ai-ans">✅ S<sub>tp</sub> = ${fmtClean(6 * a * a)} | V = ${fmtClean(a * a * a)}</div>`
       };
     }
 
@@ -6037,7 +6324,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const sxq = 2 * (a + b) * h, stp = sxq + 2 * a * b, V = a * b * h;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình không gian (Lớp 5–7)</span><br><strong>📦 Hình hộp chữ nhật (${fmtClean(a)} × ${fmtClean(b)} × ${fmtClean(h)}):</strong><div class="ai-math">• S<sub>xq</sub> = 2(a+b)h = <b>${fmtClean(sxq)}</b><br>• S<sub>tp</sub> = S<sub>xq</sub> + 2ab = <b>${fmtClean(stp)}</b><br>• Thể tích: V = a·b·h = <b>${fmtClean(V)}</b></div><div class="ai-ans">✅ S<sub>tp</sub> = ${fmtClean(stp)} | V = ${fmtClean(V)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình không gian</span><br><strong>📦 Hình hộp chữ nhật (${fmtClean(a)} × ${fmtClean(b)} × ${fmtClean(h)}):</strong><div class="ai-math">• S<sub>xq</sub> = 2(a+b)h = <b>${fmtClean(sxq)}</b><br>• S<sub>tp</sub> = S<sub>xq</sub> + 2ab = <b>${fmtClean(stp)}</b><br>• Thể tích: V = a·b·h = <b>${fmtClean(V)}</b></div><div class="ai-ans">✅ S<sub>tp</sub> = ${fmtClean(stp)} | V = ${fmtClean(V)}</div>`
       };
     }
 
@@ -6047,7 +6334,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const sxq = 2 * Math.PI * r * h, stp = sxq + 2 * Math.PI * r * r, V = Math.PI * r * r * h;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình học Lớp 9</span><br><strong>🥫 Hình trụ (r = ${fmtClean(r)}, h = ${fmtClean(h)}):</strong><div class="ai-math">• S<sub>xq</sub> = 2πrh = ${fmtClean(2 * r * h)}π ≈ <b>${fmt(sxq)}</b><br>• S<sub>tp</sub> = 2πr(h+r) = ${fmtClean(2 * r * (h + r))}π ≈ <b>${fmt(stp)}</b><br>• Thể tích: V = πr²h = ${fmtClean(r * r * h)}π ≈ <b>${fmt(V)}</b></div><div class="ai-ans">✅ S<sub>xq</sub> ≈ ${fmt(sxq)} | V ≈ ${fmt(V)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình không gian</span><br><strong>🥫 Hình trụ (r = ${fmtClean(r)}, h = ${fmtClean(h)}):</strong><div class="ai-math">• S<sub>xq</sub> = 2πrh = ${fmtClean(2 * r * h)}π ≈ <b>${fmt(sxq)}</b><br>• S<sub>tp</sub> = 2πr(h+r) = ${fmtClean(2 * r * (h + r))}π ≈ <b>${fmt(stp)}</b><br>• Thể tích: V = πr²h = ${fmtClean(r * r * h)}π ≈ <b>${fmt(V)}</b></div><div class="ai-ans">✅ S<sub>xq</sub> ≈ ${fmt(sxq)} | V ≈ ${fmt(V)}</div>`
       };
     }
 
@@ -6057,7 +6344,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const l = Math.hypot(r, h), sxq = Math.PI * r * l, stp = sxq + Math.PI * r * r, V = (Math.PI * r * r * h) / 3;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình học Lớp 9</span><br><strong>🔺 Hình nón (r = ${fmtClean(r)}, h = ${fmtClean(h)}):</strong><div class="ai-math">• Đường sinh: l = √(r² + h²) ≈ <b>${fmt(l)}</b><br>• S<sub>xq</sub> = πrl ≈ <b>${fmt(sxq)}</b> | S<sub>tp</sub> ≈ <b>${fmt(stp)}</b><br>• Thể tích: V = ⅓πr²h ≈ <b>${fmt(V)}</b></div><div class="ai-ans">✅ S<sub>xq</sub> ≈ ${fmt(sxq)} | V ≈ ${fmt(V)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình không gian</span><br><strong>🔺 Hình nón (r = ${fmtClean(r)}, h = ${fmtClean(h)}):</strong><div class="ai-math">• Đường sinh: l = √(r² + h²) ≈ <b>${fmt(l)}</b><br>• S<sub>xq</sub> = πrl ≈ <b>${fmt(sxq)}</b> | S<sub>tp</sub> ≈ <b>${fmt(stp)}</b><br>• Thể tích: V = ⅓πr²h ≈ <b>${fmt(V)}</b></div><div class="ai-ans">✅ S<sub>xq</sub> ≈ ${fmt(sxq)} | V ≈ ${fmt(V)}</div>`
       };
     }
 
@@ -6067,7 +6354,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const S = 4 * Math.PI * r * r, V = (4 / 3) * Math.PI * r * r * r;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình học Lớp 9</span><br><strong>🌐 Hình cầu (R = ${fmtClean(r)}):</strong><div class="ai-math">• Diện tích mặt cầu: S = 4πR² = ${fmtClean(4 * r * r)}π ≈ <b>${fmt(S)}</b><br>• Thể tích: V = (4/3)πR³ ≈ <b>${fmt(V)}</b></div><div class="ai-ans">✅ S ≈ ${fmt(S)} | V ≈ ${fmt(V)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình không gian</span><br><strong>🌐 Hình cầu (R = ${fmtClean(r)}):</strong><div class="ai-math">• Diện tích mặt cầu: S = 4πR² = ${fmtClean(4 * r * r)}π ≈ <b>${fmt(S)}</b><br>• Thể tích: V = (4/3)πR³ ≈ <b>${fmt(V)}</b></div><div class="ai-ans">✅ S ≈ ${fmt(S)} | V ≈ ${fmt(V)}</div>`
       };
     }
 
@@ -6077,7 +6364,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const S = (a * h) / 2;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 5)</span><br><strong>📐 Diện tích tam giác (đáy ${fmtClean(a)}, cao ${fmtClean(h)}):</strong><div class="ai-math">S = (a × h) / 2 = (${fmtClean(a)} × ${fmtClean(h)}) / 2 = <b>${fmtClean(S)}</b></div><div class="ai-ans">✅ Diện tích S = ${fmtClean(S)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hình học</span><br><strong>📐 Diện tích tam giác (đáy ${fmtClean(a)}, cao ${fmtClean(h)}):</strong><div class="ai-math">S = (a × h) / 2 = (${fmtClean(a)} × ${fmtClean(h)}) / 2 = <b>${fmtClean(S)}</b></div><div class="ai-ans">✅ Diện tích S = ${fmtClean(S)}</div>`
       };
     }
 
@@ -6339,7 +6626,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const inf = Math.abs(Dx) < 1e-12 && Math.abs(Dy) < 1e-12;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Hệ PT bậc nhất 2 ẩn (Lớp 9)</span><br><strong>⚙️ Giải hệ phương trình:</strong><div class="ai-math">Định thức D = ${fmtClean(D_)}, D<sub>x</sub> = ${fmtClean(Dx)}, D<sub>y</sub> = ${fmtClean(Dy)}</div><div class="ai-ans">${inf ? '✅ Hệ có vô số nghiệm' : '⚠️ Hệ phương trình vô nghiệm'}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Hệ phương trình</span><br><strong>⚙️ Giải hệ phương trình:</strong><div class="ai-math">Định thức D = ${fmtClean(D_)}, D<sub>x</sub> = ${fmtClean(Dx)}, D<sub>y</sub> = ${fmtClean(Dy)}</div><div class="ai-ans">${inf ? '✅ Hệ có vô số nghiệm' : '⚠️ Hệ phương trình vô nghiệm'}</div>`
       };
     }
 
@@ -6347,7 +6634,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     return {
       matched: true,
       html: `
-        <span class="ai-src-tag">⚡ David • Hệ PT bậc nhất 2 ẩn (Lớp 9)</span><br>
+        <span class="ai-src-tag">⚡ David • Hệ phương trình</span><br>
         <strong>⚙️ Giải hệ phương trình:</strong>
         <div class="ai-math">
           (1) ${fmtClean(e1.a)}x + (${fmtClean(e1.b)})y = ${fmtClean(e1.c)}<br>
@@ -6452,7 +6739,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     if (Math.abs(a) < 1e-12) {
       if (Math.abs(b) < 1e-12) {
         const ok = op === '>' ? c > 0 : op === '≥' ? c >= 0 : op === '<' ? c < 0 : c <= 0;
-        return { matched: true, html: `<span class="ai-src-tag">⚡ David • BPT bậc nhất (Lớp 8–9)</span><br><div class="ai-ans">${ok ? '✅ Nghiệm đúng với mọi x ∈ ℝ' : '⚠️ Bất phương trình vô nghiệm (S = ∅)'}</div>` };
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Bất phương trình</span><br><div class="ai-ans">${ok ? '✅ Nghiệm đúng với mọi x ∈ ℝ' : '⚠️ Bất phương trình vô nghiệm (S = ∅)'}</div>` };
       }
       const root = -c / b;
       const flip = b < 0;
@@ -6460,7 +6747,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const interval = finalOp === '>' ? `(${fmtClean(root)}; +∞)` : finalOp === '≥' ? `[${fmtClean(root)}; +∞)` : finalOp === '<' ? `(−∞; ${fmtClean(root)})` : `(−∞; ${fmtClean(root)}]`;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • BPT bậc nhất (Lớp 8–9)</span><br><strong>📊 Giải bất phương trình bậc nhất:</strong><div class="ai-math">• Đưa về: ${fmtClean(b)}x ${op} ${fmtClean(-c)}<br>• Chia cho ${fmtClean(b)}${flip ? ' (số âm ⇒ đổi chiều BPT!)' : ''} ⇒ <b>x ${finalOp} ${fmtClean(root)}</b></div><div class="ai-ans">✅ Tập nghiệm: S = ${interval}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Bất phương trình</span><br><strong>📊 Giải bất phương trình bậc nhất:</strong><div class="ai-math">• Đưa về: ${fmtClean(b)}x ${op} ${fmtClean(-c)}<br>• Chia cho ${fmtClean(b)}${flip ? ' (số âm ⇒ đổi chiều BPT!)' : ''} ⇒ <b>x ${finalOp} ${fmtClean(root)}</b></div><div class="ai-ans">✅ Tập nghiệm: S = ${interval}</div>`
       };
     }
 
@@ -6507,12 +6794,12 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const P = parseQuadPoly(expr);
       if (P && Math.abs(P.A) > 1e-12) {
         const delta = P.B * P.B - 4 * P.A * P.C;
-        if (delta < 0) return { matched: true, html: `<span class="ai-src-tag">⚡ David • Đại số Lớp 8–9</span><br><strong>⚠️ Đa thức không phân tích được thành nhân tử bậc nhất trên ℝ (Δ = ${fmtClean(delta)} < 0).</strong>` };
+        if (delta < 0) return { matched: true, html: `<span class="ai-src-tag">⚡ David • Đại số</span><br><strong>⚠️ Đa thức không phân tích được thành nhân tử bậc nhất trên ℝ (Δ = ${fmtClean(delta)} < 0).</strong>` };
         const x1 = (-P.B + Math.sqrt(delta)) / (2 * P.A), x2 = (-P.B - Math.sqrt(delta)) / (2 * P.A);
         const fTerm = (r) => (Math.abs(r) < 1e-12 ? 'x' : r > 0 ? `(x − ${fmtClean(r)})` : `(x + ${fmtClean(-r)})`);
         const aPre = P.A === 1 ? '' : P.A === -1 ? '−' : `${fmtClean(P.A)}`;
         const fac = `${aPre}${fTerm(x1)}${fTerm(x2)}`;
-        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Phân tích nhân tử (Lớp 8–9)</span><br><strong>✂️ Phân tích tam thức bậc 2:</strong><div class="ai-math">• Nghiệm: x₁ = ${fmtClean(x1)}, x₂ = ${fmtClean(x2)}<br>• Dùng a(x − x₁)(x − x₂) = <b>${fac}</b></div><div class="ai-ans">✅ ${fac}</div>` };
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Đại số</span><br><strong>✂️ Phân tích tam thức bậc 2:</strong><div class="ai-math">• Nghiệm: x₁ = ${fmtClean(x1)}, x₂ = ${fmtClean(x2)}<br>• Dùng a(x − x₁)(x − x₂) = <b>${fac}</b></div><div class="ai-ans">✅ ${fac}</div>` };
       }
     }
 
@@ -6525,10 +6812,10 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const inner = parseQuadPoly(mAbs[1].replace(/\s+/g, ''));
       const rhs = parseFloat(mAbs[2]);
       if (inner && Math.abs(inner.A) < 1e-12 && Math.abs(inner.B) > 1e-12) {
-        if (rhs < 0) return { matched: true, html: `<span class="ai-src-tag">⚡ David • PT trị tuyệt đối (Lớp 8)</span><br><div class="ai-ans">⚠️ Vô nghiệm (vì giá trị tuyệt đối luôn ≥ 0, không thể bằng ${fmtClean(rhs)})</div>` };
+        if (rhs < 0) return { matched: true, html: `<span class="ai-src-tag">⚡ David • Phương trình</span><br><div class="ai-ans">⚠️ Vô nghiệm (vì giá trị tuyệt đối luôn ≥ 0, không thể bằng ${fmtClean(rhs)})</div>` };
         const x1 = (rhs - inner.C) / inner.B, x2 = (-rhs - inner.C) / inner.B;
         const ans = Math.abs(x1 - x2) < 1e-12 ? `x = ${fmtClean(x1)}` : `x = ${fmtClean(x1)} hoặc x = ${fmtClean(x2)}`;
-        return { matched: true, html: `<span class="ai-src-tag">⚡ David • PT trị tuyệt đối (Lớp 8)</span><br><strong>📐 Giải phương trình chứa dấu | |:</strong><div class="ai-math">• TH1: ${escHtml(mAbs[1].trim())} = ${fmtClean(rhs)} ⇒ x = <b>${fmtClean(x1)}</b><br>• TH2: ${escHtml(mAbs[1].trim())} = ${fmtClean(-rhs)} ⇒ x = <b>${fmtClean(x2)}</b></div><div class="ai-ans">✅ ${ans}</div>` };
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Phương trình</span><br><strong>📐 Giải phương trình chứa dấu | |:</strong><div class="ai-math">• TH1: ${escHtml(mAbs[1].trim())} = ${fmtClean(rhs)} ⇒ x = <b>${fmtClean(x1)}</b><br>• TH2: ${escHtml(mAbs[1].trim())} = ${fmtClean(-rhs)} ⇒ x = <b>${fmtClean(x2)}</b></div><div class="ai-ans">✅ ${ans}</div>` };
       }
     }
 
@@ -6577,7 +6864,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     if (Math.abs(c4) > 1e-12 && Math.abs(c3) < 1e-12 && Math.abs(c1) < 1e-12) {
       const delta = c2 * c2 - 4 * c4 * c0;
       if (delta < -1e-12) {
-        return { matched: true, html: `<span class="ai-src-tag">⚡ David • PT trùng phương (Lớp 9)</span><br><strong>📐 Đặt t = x² (t ≥ 0):</strong><div class="ai-math">Δ = ${fmtClean(delta)} &lt; 0 ⇒ Vô nghiệm</div><div class="ai-ans">⚠️ Phương trình vô nghiệm</div>` };
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Phương trình</span><br><strong>📐 Đặt t = x² (t ≥ 0):</strong><div class="ai-math">Δ = ${fmtClean(delta)} &lt; 0 ⇒ Vô nghiệm</div><div class="ai-ans">⚠️ Phương trình vô nghiệm</div>` };
       }
       const sq = Math.sqrt(Math.max(0, delta));
       const ts = [(-c2 + sq) / (2 * c4), (-c2 - sq) / (2 * c4)];
@@ -6589,7 +6876,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       const uniq = [...new Set(roots.sort((u, v) => u - v).map((r) => fmtClean(r)))];
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • PT trùng phương (Lớp 9)</span><br><strong>📐 Đặt t = x² (t ≥ 0):</strong><div class="ai-math">• (${fmtClean(c4)})t² + (${fmtClean(c2)})t + (${fmtClean(c0)}) = 0 ⇒ t₁ = ${fmtClean(ts[0])}, t₂ = ${fmtClean(ts[1])}<br>• Chọn t ≥ 0 rồi lấy x = ±√t</div><div class="ai-ans">${uniq.length ? `✅ Tập nghiệm: S = { ${uniq.join('; ')} }` : '⚠️ Phương trình vô nghiệm (vì không có t ≥ 0)'}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Phương trình</span><br><strong>📐 Đặt t = x² (t ≥ 0):</strong><div class="ai-math">• (${fmtClean(c4)})t² + (${fmtClean(c2)})t + (${fmtClean(c0)}) = 0 ⇒ t₁ = ${fmtClean(ts[0])}, t₂ = ${fmtClean(ts[1])}<br>• Chọn t ≥ 0 rồi lấy x = ±√t</div><div class="ai-ans">${uniq.length ? `✅ Tập nghiệm: S = { ${uniq.join('; ')} }` : '⚠️ Phương trình vô nghiệm (vì không có t ≥ 0)'}</div>`
       };
     }
 
@@ -6624,7 +6911,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       }
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • PT bậc ba (Lớp 9–10)</span><br><strong>📐 Giải phương trình bậc ba:</strong><div class="ai-math">• Nghiệm thực tìm được: ${uniq.map((r, idx) => `x<sub>${idx + 1}</sub> = <b>${fmtClean(r)}</b>`).join(' | ')}</div><div class="ai-ans">✅ S = { ${uniq.map(fmtClean).join('; ')} }</div>`
+        html: `<span class="ai-src-tag">⚡ David • Phương trình</span><br><strong>📐 Giải phương trình bậc ba:</strong><div class="ai-math">• Nghiệm thực tìm được: ${uniq.map((r, idx) => `x<sub>${idx + 1}</sub> = <b>${fmtClean(r)}</b>`).join(' | ')}</div><div class="ai-ans">✅ S = { ${uniq.map(fmtClean).join('; ')} }</div>`
       };
     }
 
@@ -6633,12 +6920,12 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     // Linear equation
     if (Math.abs(c2) < 1e-12) {
       if (Math.abs(c1) < 1e-12) {
-        return { matched: true, html: `<span class="ai-src-tag">⚡ David • PT bậc nhất (Lớp 7–8)</span><br><div class="ai-ans">${Math.abs(c0) < 1e-12 ? '✅ Phương trình có vô số nghiệm (x ∈ ℝ)' : '⚠️ Phương trình vô nghiệm'}</div>` };
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Phương trình</span><br><div class="ai-ans">${Math.abs(c0) < 1e-12 ? '✅ Phương trình có vô số nghiệm (x ∈ ℝ)' : '⚠️ Phương trình vô nghiệm'}</div>` };
       }
       const x = -c0 / c1;
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • PT bậc nhất (Lớp 7–8)</span><br><strong>📐 Giải phương trình bậc nhất:</strong><div class="ai-math">1) Chuyển vế: ${fmtClean(c1)}x = ${fmtClean(-c0)}<br>2) Chia cho ${fmtClean(c1)}: x = <b>${fmtClean(x)}</b></div><div class="ai-ans">✅ Nghiệm: x = ${fmtClean(x)}</div>`
+        html: `<span class="ai-src-tag">⚡ David • Phương trình</span><br><strong>📐 Giải phương trình bậc nhất:</strong><div class="ai-math">1) Chuyển vế: ${fmtClean(c1)}x = ${fmtClean(-c0)}<br>2) Chia cho ${fmtClean(c1)}: x = <b>${fmtClean(x)}</b></div><div class="ai-ans">✅ Nghiệm: x = ${fmtClean(x)}</div>`
       };
     }
 
@@ -6666,7 +6953,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
 
     return {
       matched: true,
-      html: `<span class="ai-src-tag">⚡ David • PT bậc hai & Vi-ét (Lớp 9–10)</span><br><strong>📐 Giải phương trình bậc hai:</strong><div class="ai-math">${body}</div><div class="ai-ans">${ans}</div>`,
+      html: `<span class="ai-src-tag">⚡ David • Phương trình bậc hai</span><br><strong>📐 Giải phương trình bậc hai:</strong><div class="ai-math">${body}</div><div class="ai-ans">${ans}</div>`,
       followups: ['y = x^2 - 5x + 6', 'x^2 - 5x + 6 <= 0']
     };
   }
@@ -6895,7 +7182,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     return {
       matched: true,
       html: `
-        <span class="ai-src-tag">⚡ David • Thống kê (Lớp 7–10)</span><br>
+        <span class="ai-src-tag">⚡ David • Thống kê</span><br>
         <strong>📊 Phân tích mẫu số liệu (n = ${n}):</strong>
         <div class="ai-math">
           • Sắp xếp: ${sorted.join('; ')}<br>
@@ -6948,7 +7235,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     return {
       matched: true,
       html: `
-        <span class="ai-src-tag">⚡ David • Hệ thức lượng Δ vuông (Lớp 7–9)</span><br>
+        <span class="ai-src-tag">⚡ David • Hệ thức lượng</span><br>
         <strong>📐 Tam giác vuông (cạnh góc vuông ${fmtClean(b)}, ${fmtClean(c)} | huyền ${fmtClean(a)}):</strong>
         <div class="ai-math">
           • Pythagore: a² = b² + c² ⇒ Cạnh huyền a ≈ <b>${fmtClean(a)}</b><br>
@@ -7058,47 +7345,323 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     };
   }
 
-  function generateHardChallenge() {
-    const kind = rnd(0, 4);
-    if (kind === 0) {
-      const b = rnd(5, 10), c = rnd(6, 12), obtuse = rnd(0, 1) === 1, A = obtuse ? 120 : 60;
-      const S = 0.5 * b * c * Math.sin(A * D), a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D)), R = a / (2 * Math.sin(A * D));
-      lastGenerated = {
-        q: `Cho ΔABC có b = ${b}, c = ${c}, diện tích S = ${fmt(S)} và góc A ${obtuse ? 'TÙ' : 'NHỌN'}. Tính cạnh a và bán kính R.`,
-        sol: `<span class="ai-src-tag">⚡ David giải nhanh</span><br><strong>📖 Bài toán ngược biết diện tích S:</strong><div class="ai-math">1) sin A = 2S/(bc) ≈ ${(2 * S / (b * c)).toFixed(4)} ⇒ A = ${A}°<br>2) Cosin: a ≈ <b>${fmt(a)}</b> | Sin: R ≈ <b>${fmt(R)}</b></div><div class="ai-ans">✅ a ≈ ${fmt(a)} | R ≈ ${fmt(R)}</div>`
+  /* ==================== ADVANCED & ENTRANCE-EXAM EXERCISE GENERATOR (DẠNG BÀI TẬP) ==================== */
+  function generateHardChallenge(category = 'random') {
+    const cats = ['viet', 'radical', 'parabola', 'word_exam', 'extrema', 'sys_sub', 'real_geom', 'htl_adv', 'oxy_adv'];
+    const cat = category === 'random' ? cats[rnd(0, cats.length - 1)] : category;
+    let item = null;
+
+    if (cat === 'viet') {
+      const sub = rnd(0, 2);
+      if (sub === 0) {
+        const k = rnd(1, 3), mAns = rnd(2, 6), T = 2 * mAns * mAns + 2 * k * k;
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Vi-ét & Tham số m',
+          q: `Cho phương trình x² − 2mx + m² − ${k * k} = 0 (m là tham số). Tìm giá trị dương m > 0 để phương trình có hai nghiệm phân biệt x₁, x₂ thỏa mãn x₁² + x₂² = ${T}.`,
+          hint: `1) Tính Δ' = ${k * k} > 0.<br>2) Dùng Vi-ét: x₁ + x₂ = 2m, x₁x₂ = m² − ${k * k}.<br>3) Biến đổi x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = ${T}.`,
+          ans: mAns, tol: 0.05, ansLabel: `m = ${mAns}`,
+          sol: `
+            1) Δ' = m² − (m² − ${k * k}) = ${k * k} > 0 ⇒ PT luôn có 2 nghiệm phân biệt với mọi m.<br>
+            2) Theo Vi-ét: x₁ + x₂ = 2m; x₁x₂ = m² − ${k * k}.<br>
+            3) x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 4m² − 2(m² − ${k * k}) = 2m² + ${2 * k * k} = ${T}<br>
+            4) ⇔ 2m² = ${2 * mAns * mAns} ⇔ m = ±${mAns}. Vì m > 0 nên <b>m = ${mAns}</b>.
+          `
+        };
+      } else if (sub === 1) {
+        const s = rnd(5, 9), p = rnd(1, Math.floor((s * s - 5) / 4)), ans = s * s - 3 * p;
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Vi-ét hạ bậc (Không giải PT)',
+          q: `Cho phương trình x² − ${s}x + ${p} = 0 có hai nghiệm phân biệt x₁, x₂. Không giải phương trình, hãy tính giá trị biểu thức: A = x₁² + ${s}x₂ − ${2 * p}.`,
+          hint: `Vì x₁ là nghiệm nên x₁² − ${s}x₁ + ${p} = 0 ⇒ thay x₁² = ${s}x₁ − ${p} vào A để làm xuất hiện tổng (x₁ + x₂).`,
+          ans, tol: 0.05, ansLabel: `A = ${ans}`,
+          sol: `
+            1) Δ = ${s * s - 4 * p} > 0 ⇒ PT có 2 nghiệm x₁, x₂ thỏa x₁ + x₂ = ${s}; x₁x₂ = ${p}.<br>
+            2) Do x₁ là nghiệm nên x₁² = ${s}x₁ − ${p}.<br>
+            3) A = (${s}x₁ − ${p}) + ${s}x₂ − ${2 * p} = ${s}(x₁ + x₂) − ${3 * p} = ${s}·${s} − ${3 * p} = <b>${ans}</b>.
+          `
+        };
+      } else {
+        const bHalf = rnd(3, 6), d = [2, 4, 6][rnd(0, 2)], s = 2 * bHalf, mAns = (s * s - d * d) / 4;
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Vi-ét hiệu hai nghiệm',
+          q: `Tìm tham số m để phương trình x² − ${s}x + m = 0 có hai nghiệm phân biệt x₁, x₂ thỏa mãn |x₁ − x₂| = ${d}.`,
+          hint: `1) ĐK có 2 nghiệm phân biệt: Δ' > 0 ⇔ m < ${bHalf * bHalf}.<br>2) Bình phương 2 vế: (x₁ + x₂)² − 4x₁x₂ = ${d * d}.`,
+          ans: mAns, tol: 0.05, ansLabel: `m = ${mAns}`,
+          sol: `
+            1) Δ' = ${bHalf * bHalf} − m > 0 ⇔ m < ${bHalf * bHalf}. Theo Vi-ét: x₁ + x₂ = ${s}; x₁x₂ = m.<br>
+            2) |x₁ − x₂| = ${d} ⇔ (x₁ + x₂)² − 4x₁x₂ = ${d * d} ⇔ ${s * s} − 4m = ${d * d}<br>
+            3) ⇔ 4m = ${s * s - d * d} ⇔ <b>m = ${mAns}</b> (thỏa mãn ĐK).
+          `
+        };
+      }
+    } else if (cat === 'radical') {
+      const sub = rnd(0, 1);
+      if (sub === 0) {
+        const a = rnd(2, 4), c = rnd(1, 3), k = c + rnd(2, 5), b = a * c + k, xMax = (k - c) * (k - c);
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Rút gọn căn & Tìm x nguyên',
+          q: `Cho biểu thức P = (${a}√x + ${b}) / (√x + ${c}) với x ≥ 0. Tìm giá trị nguyên x LỚN NHẤT để P nhận giá trị nguyên.`,
+          hint: `Tách phần nguyên: P = ${a} + ${k}/(√x + ${c}). Để P ∈ ℤ và x lớn nhất thì (√x + ${c}) bằng ước dương lớn nhất của ${k}.`,
+          ans: xMax, tol: 0.05, ansLabel: `x = ${xMax}`,
+          sol: `
+            1) Tách phần nguyên: P = [${a}(√x + ${c}) + ${k}] / (√x + ${c}) = ${a} + ${k}/(√x + ${c}).<br>
+            2) Do x ≥ 0 nên √x + ${c} ≥ ${c}. Để P nguyên và x lớn nhất ⇒ √x + ${c} = ${k}.<br>
+            3) ⇒ √x = ${k - c} ⇒ <b>x = ${xMax}</b> (thỏa mãn x ≥ 0).
+          `
+        };
+      } else {
+        const a = rnd(1, 4), b = [2, 4, 5][rnd(0, 2)], mult = rnd(2, 5), k = b * mult, c = a * a + b;
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Cực trị biểu thức chứa căn',
+          q: `Cho biểu thức P = ${k} / (x − ${2 * a}√x + ${c}) với x ≥ 0. Tìm giá trị lớn nhất của P (và giá trị x tương ứng).`,
+          hint: `Biến đổi mẫu số thành hằng đẳng thức: x − ${2 * a}√x + ${c} = (√x − ${a})² + ${b} ≥ ${b}.`,
+          ans: mult, tol: 0.05, ansLabel: `Max P = ${mult} (khi x = ${a * a})`,
+          sol: `
+            1) Mẫu số = (√x − ${a})² + ${b} ≥ ${b} với mọi x ≥ 0.<br>
+            2) Vì tử số ${k} > 0 nên P ≤ ${k}/${b} = <b>${mult}</b>.<br>
+            3) Dấu "=" xảy ra khi √x = ${a} ⇔ <b>x = ${a * a}</b>.
+          `
+        };
+      }
+    } else if (cat === 'parabola') {
+      const sub = rnd(0, 1);
+      if (sub === 0) {
+        const a = rnd(1, 3), b = rnd(2, 4), k = b - a, m = a * b, area = 0.5 * m * (a + b);
+        const kStr = k === 0 ? '' : k === 1 ? 'x + ' : k === -1 ? '−x + ' : `${k}x + `;
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Tương giao (P) & (d) — Diện tích ΔOAB',
+          q: `Trong mặt phẳng Oxy, cho (P): y = x² và đường thẳng (d): y = ${kStr}${m} cắt nhau tại hai điểm A, B. Tính diện tích tam giác OAB.`,
+          hint: `1) Giải PT hoành độ giao điểm tìm x_A, x_B.<br>2) Tìm giao điểm C của (d) với trục Oy ⇒ S(ΔOAB) = ½·OC·|x_B − x_A|.`,
+          ans: area, tol: 0.05, ansLabel: `S = ${fmt(area)} (đvdt)`,
+          sol: `
+            1) PT hoành độ giao điểm: x² − (${k})x − ${m} = 0 ⇒ x_A = −${a}, x_B = ${b}.<br>
+            2) Đường thẳng (d) cắt trục Oy tại C(0; ${m}) ⇒ OC = ${m}.<br>
+            3) S(ΔOAB) = ½·OC·|x_B − x_A| = ½·${m}·(${b} + ${a}) = <b>${fmt(area)}</b> (đvdt).
+          `
+        };
+      } else {
+        const k = rnd(2, 4), mAns = rnd(2, 6), T = k * k + 2 * mAns;
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Tương giao (P) & (d) — Tìm m',
+          q: `Tìm m để đường thẳng (d): y = ${k}x + m cắt Parabol (P): y = x² tại 2 điểm phân biệt A(x₁; y₁), B(x₂; y₂) thỏa mãn y₁ + y₂ = ${T}.`,
+          hint: `Lập PT hoành độ x² − ${k}x − m = 0, rồi thay y₁ + y₂ = x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.`,
+          ans: mAns, tol: 0.05, ansLabel: `m = ${mAns}`,
+          sol: `
+            1) PT hoành độ: x² − ${k}x − m = 0 có Δ = ${k * k} + 4m > 0 ⇔ m > −${fmt(k * k / 4)}.<br>
+            2) Vi-ét: x₁ + x₂ = ${k}; x₁x₂ = −m.<br>
+            3) y₁ + y₂ = x₁² + x₂² = ${k * k} + 2m = ${T} ⇒ <b>m = ${mAns}</b> (thỏa ĐK).
+          `
+        };
+      }
+    } else if (cat === 'word_exam') {
+      const sub = rnd(0, 2);
+      if (sub === 0) {
+        const [x, y, T] = [[6, 12, 4], [10, 15, 6], [12, 24, 8], [20, 30, 12], [15, 30, 10]][rnd(0, 4)];
+        const diff = y - x;
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Lập PT năng suất (Làm chung – riêng)',
+          q: `Hai đội công nhân cùng làm chung một công việc thì sau ${T} ngày xong. Nếu làm riêng thì đội I hoàn thành nhanh hơn đội II là ${diff} ngày. Hỏi đội I làm riêng mất bao nhiêu ngày?`,
+          hint: `Gọi x (ngày, x > ${T}) là thời gian đội I làm riêng ⇒ đội II là x + ${diff}. Lập PT: 1/x + 1/(x + ${diff}) = 1/${T}.`,
+          ans: x, tol: 0.05, ansLabel: `${x} ngày`,
+          sol: `
+            1) Gọi x (x > ${T}) là số ngày đội I làm riêng ⇒ đội II là x + ${diff}.<br>
+            2) PT năng suất 1 ngày: 1/x + 1/(x + ${diff}) = 1/${T} ⇔ x² − ${2 * T - diff}x − ${T * diff} = 0.<br>
+            3) Giải PT tìm được <b>x = ${x} ngày</b> (nhận; nghiệm âm loại).
+          `
+        };
+      } else if (sub === 1) {
+        const [v, vn, s1, s2, T] = [[20, 4, 48, 32, 4], [25, 5, 60, 40, 4], [18, 2, 40, 32, 4], [30, 6, 72, 48, 4]][rnd(0, 3)];
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Lập PT ca nô xuôi – ngược dòng',
+          q: `Một ca nô xuôi dòng ${s1} km rồi ngược dòng ${s2} km hết tổng thời gian ${T} giờ. Biết vận tốc dòng nước là ${vn} km/h, tính vận tốc thực của ca nô (km/h).`,
+          hint: `Gọi vận tốc thực là v (v > ${vn}) ⇒ PT: ${s1}/(v + ${vn}) + ${s2}/(v − ${vn}) = ${T}.`,
+          ans: v, tol: 0.05, ansLabel: `v = ${v} km/h`,
+          sol: `
+            1) Gọi vận tốc thực là v (km/h, v > ${vn}). Xuôi dòng: v + ${vn}; Ngược dòng: v − ${vn}.<br>
+            2) PT: ${s1}/(v + ${vn}) + ${s2}/(v − ${vn}) = ${T}.<br>
+            3) Quy đồng giải PT bậc 2 tìm được <b>v = ${v} km/h</b> (thỏa mãn).
+          `
+        };
+      } else {
+        const price = [400, 500, 600, 800, 1000][rnd(0, 4)], p1 = [10, 15, 20, 25][rnd(0, 3)], p2 = [5, 10][rnd(0, 1)];
+        const paid = price * (1 - p1 / 100) * (1 - p2 / 100);
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Thực tế (Giảm giá kép)',
+          q: `Nhân dịp khuyến mãi, cửa hàng giảm giá ${p1}% cho một chiếc balo, khách thành viên được giảm thêm ${p2}% trên giá đã giảm. Khách thành viên trả ${fmt(paid)} nghìn đồng. Hỏi giá niêm yết ban đầu là bao nhiêu nghìn đồng?`,
+          hint: `Giá trả = x · (1 − ${p1}%) · (1 − ${p2}%) = ${fmt(paid)} (chú ý KHÔNG cộng dồn ${p1 + p2}%).`,
+          ans: price, tol: 0.1, ansLabel: `${price} nghìn đồng`,
+          sol: `
+            1) Gọi giá niêm yết là x (nghìn đồng, x > 0).<br>
+            2) Sau 2 lần giảm liên tiếp: x · ${(1 - p1 / 100).toFixed(2)} · ${(1 - p2 / 100).toFixed(2)} = ${fmt(paid)}.<br>
+            3) ⇒ <b>x = ${price} nghìn đồng</b>.
+          `
+        };
+      }
+    } else if (cat === 'extrema') {
+      const sub = rnd(0, 1);
+      if (sub === 0) {
+        const a = rnd(1, 5), k = rnd(2, 6), ans = 2 * k + a;
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Cực trị BĐT Cô-si (AM-GM)',
+          q: `Cho số thực x > ${a}. Tìm giá trị nhỏ nhất của biểu thức A = x + ${k * k} / (x − ${a}).`,
+          hint: `Tách x = (x − ${a}) + ${a} rồi áp dụng BĐT Cô-si cho 2 số dương (x − ${a}) và ${k * k}/(x − ${a}).`,
+          ans, tol: 0.05, ansLabel: `Min A = ${ans} (khi x = ${a + k})`,
+          sol: `
+            1) Tách A = (x − ${a}) + ${k * k}/(x − ${a}) + ${a}.<br>
+            2) Do x − ${a} > 0, theo Cô-si: (x − ${a}) + ${k * k}/(x − ${a}) ≥ 2√${k * k} = ${2 * k}.<br>
+            3) ⇒ A ≥ ${2 * k} + ${a} = <b>${ans}</b> (dấu "=" khi x = ${a + k}).
+          `
+        };
+      } else {
+        const a = rnd(1, 4), b = rnd(2, 5), S = [1, 2, 4, 5][rnd(0, 3)], ans = ((a + b) * (a + b)) / S;
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Cực trị Cauchy-Schwarz (Cộng mẫu)',
+          q: `Cho hai số dương x, y thỏa mãn x + y = ${S}. Tìm giá trị nhỏ nhất của biểu thức P = ${a * a}/x + ${b * b}/y.`,
+          hint: `Áp dụng BĐT cộng mẫu Schwarz: a²/x + b²/y ≥ (a + b)² / (x + y).`,
+          ans, tol: 0.05, ansLabel: `Min P = ${fmt(ans)}`,
+          sol: `
+            1) Theo BĐT Cauchy-Schwarz dạng Engel: ${a * a}/x + ${b * b}/y ≥ (${a} + ${b})² / (x + y).<br>
+            2) Thay x + y = ${S} ⇒ P ≥ ${(a + b) * (a + b)} / ${S} = <b>${fmt(ans)}</b>.
+          `
+        };
+      }
+    } else if (cat === 'sys_sub') {
+      // Hệ PT ẩn phụ: a1/(x-p) + b1/(y+q) = c1; a2/(x-p) + b2/(y+q) = c2
+      const p = rnd(1, 3), q = rnd(1, 3);
+      const uDen = [2, 3, 4][rnd(0, 2)], vDen = [2, 3, 5][rnd(0, 2)]; // 1/(x-p) = 1/uDen -> x = p+uDen
+      const x0 = p + uDen, y0 = vDen - q;
+      const a1 = uDen, b1 = vDen, c1 = 2; // 1 + 1 = 2
+      const a2 = 2 * uDen, b2 = -vDen, c2 = 1; // 2 - 1 = 1
+      item = {
+        cat, label: 'Đề thi vào 10 • Dạng Hệ phương trình đặt ẩn phụ',
+        q: `Giải hệ phương trình (tính tổng x + y):<br>(1) ${a1}/(x − ${p}) + ${b1}/(y + ${q}) = ${c1}<br>(2) ${a2}/(x − ${p}) − ${Math.abs(b2)}/(y + ${q}) = ${c2}`,
+        hint: `ĐKXĐ: x ≠ ${p}, y ≠ −${q}. Đặt u = 1/(x − ${p}) và v = 1/(y + ${q}) rồi cộng đại số 2 phương trình.`,
+        ans: x0 + y0, tol: 0.05, ansLabel: `(x; y) = (${x0}; ${y0}) ⇒ x + y = ${x0 + y0}`,
+        sol: `
+          1) ĐKXĐ: x ≠ ${p}, y ≠ −${q}. Đặt u = 1/(x − ${p}), v = 1/(y + ${q}).<br>
+          2) Cộng (1) và (2): ${a1 + a2}u = ${c1 + c2} ⇒ u = 1/${uDen} ⇒ x − ${p} = ${uDen} ⇒ <b>x = ${x0}</b>.<br>
+          3) Thay vào (1): 1 + ${b1}v = 2 ⇒ v = 1/${vDen} ⇒ y + ${q} = ${vDen} ⇒ <b>y = ${y0}</b>.<br>
+          4) Nghiệm (${x0}; ${y0}) ⇒ tổng x + y = <b>${x0 + y0}</b>.
+        `
       };
-    } else if (kind === 1) {
-      const [a, b, c] = [[13, 14, 15], [7, 8, 9], [10, 11, 13], [8, 10, 12]][rnd(0, 3)];
-      const p = (a + b + c) / 2, S = Math.sqrt(p * (p - a) * (p - b) * (p - c)), R = (a * b * c) / (4 * S), r = S / p, ma = Math.sqrt((b * b + c * c) / 2 - (a * a) / 4);
-      lastGenerated = {
-        q: `Cho ΔABC có a = ${a}, b = ${b}, c = ${c}. Tính S, R, r và trung tuyến mₐ.`,
-        sol: `<span class="ai-src-tag">⚡ David giải nhanh</span><br><strong>📖 Chuỗi công thức Hê-rông → R, r, mₐ:</strong><div class="ai-math">1) p = ${fmt(p)} ⇒ S ≈ <b>${fmt(S)}</b><br>2) R ≈ <b>${fmt(R)}</b> | r ≈ <b>${fmt(r)}</b> | mₐ ≈ <b>${fmt(ma)}</b></div><div class="ai-ans">✅ S ≈ ${fmt(S)} | R ≈ ${fmt(R)} | r ≈ ${fmt(r)} | mₐ ≈ ${fmt(ma)}</div>`
-      };
-    } else if (kind === 2) {
-      const d = rnd(25, 60), [a1, a2] = [[30, 60], [25, 45], [30, 50], [35, 55]][rnd(0, 3)];
-      const m2t = d * Math.sin(a1 * D) / Math.sin((a2 - a1) * D), H = m2t * Math.sin(a2 * D) + 1.6;
-      lastGenerated = {
-        q: `Từ 2 điểm cách nhau ${d} m thẳng hàng chân tháp, đo góc nâng ${a1}° và ${a2}° (tầm mắt 1,6 m). Tính chiều cao H.`,
-        sol: `<span class="ai-src-tag">⚡ David giải nhanh</span><br><strong>📖 Đo chiều cao 2 điểm (Định lý Sin):</strong><div class="ai-math">1) Góc đỉnh T = ${a2 - a1}°<br>2) M₂T ≈ ${fmt(m2t)} m ⇒ H ≈ <b>${fmt(H)} m</b></div><div class="ai-ans">✅ Chiều cao tháp H ≈ ${fmt(H)} m</div>`
-      };
-    } else if (kind === 3) {
-      const [expr, cosStr, degStr] = [['b² + c² − a² = bc', '1/2', '60°'], ['b² + c² − a² = −bc', '−1/2', '120°'], ['a² = b² + c² − √2·bc', '√2/2', '45°'], ['a² = b² + c² + √3·bc', '−√3/2', '150°']][rnd(0, 3)];
-      lastGenerated = {
-        q: `Cho ΔABC thỏa mãn ${expr}. Tìm số đo chính xác của góc A.`,
-        sol: `<span class="ai-src-tag">⚡ David giải nhanh</span><br><strong>📖 Biến đổi nhanh về Hệ quả Cosin:</strong><div class="ai-math">cos A = (b² + c² − a²)/(2bc) = <b>${cosStr}</b> ⇒ <b>A = ${degStr}</b></div><div class="ai-ans">✅ Góc A = ${degStr}</div>`
-      };
+    } else if (cat === 'real_geom') {
+      const sub = rnd(0, 2);
+      if (sub === 0) {
+        const R = [6, 8, 9, 10][rnd(0, 3)], r = [2, 3][rnd(0, 1)], n = [3, 6, 9][rnd(0, 2)];
+        const dh = (4 * n * r * r * r) / (3 * R * R);
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Hình không gian thực tế (Trụ – Cầu)',
+          q: `Một cốc nước hình trụ bán kính đáy R = ${R} cm. Thả chìm hoàn toàn ${n} viên bi sắt hình cầu bán kính r = ${r} cm (nước không tràn). Tính chiều cao mực nước dâng thêm (cm, làm tròn 2 chữ số).`,
+          hint: `Cho V_nước_dâng = n · V_bi_cầu ⇒ πR²·Δh = ${n} · (4/3)πr³ (khử π ở hai vế).`,
+          ans: dh, tol: 0.05, ansLabel: `Δh ≈ ${fmt(dh)} cm`,
+          sol: `
+            1) Thể tích ${n} viên bi: V = ${n}·(4/3)π·${r}³ = ${(4 * n * r * r * r) / 3}π (cm³).<br>
+            2) Thể tích nước dâng thêm: π·${R}²·Δh = ${(4 * n * r * r * r) / 3}π.<br>
+            3) ⇒ Δh = ${(4 * n * r * r * r) / 3} / ${R * R} ≈ <b>${fmt(dh)} cm</b>.
+          `
+        };
+      } else if (sub === 1) {
+        const h = [15, 20, 25, 30][rnd(0, 3)], beta = [30, 45][rnd(0, 1)], alpha = [30, 45, 60][rnd(0, 2)];
+        const d = h / Math.tan(beta * D), HB = h + d * Math.tan(alpha * D);
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Hình thực tế (Góc nâng & Góc hạ)',
+          q: `Từ nóc tòa nhà A cao ${h} m nhìn xuống chân tòa nhà B dưới góc hạ ${beta}° và nhìn lên đỉnh tòa nhà B dưới góc nâng ${alpha}°. Tính chiều cao tòa nhà B (m, làm tròn 2 chữ số).`,
+          hint: `1) Khoảng cách 2 tòa nhà: d = ${h} / tan ${beta}°.<br>2) Phần chênh lệch chiều cao: Δh = d · tan ${alpha}°.`,
+          ans: HB, tol: 0.08, ansLabel: `H_B ≈ ${fmt(HB)} m`,
+          sol: `
+            1) Khoảng cách giữa 2 tòa nhà: d = ${h} / tan ${beta}° ≈ ${fmt(d)} m.<br>
+            2) Phần tòa B cao hơn tòa A: Δh = d·tan ${alpha}° ≈ ${fmt(d * Math.tan(alpha * D))} m.<br>
+            3) Chiều cao tòa nhà B: H_B = ${h} + Δh ≈ <b>${fmt(HB)} m</b>.
+          `
+        };
+      } else {
+        const d = rnd(25, 60), [a1, a2] = [[30, 60], [25, 45], [30, 50], [35, 55]][rnd(0, 3)];
+        const m2t = d * Math.sin(a1 * D) / Math.sin((a2 - a1) * D), H = m2t * Math.sin(a2 * D) + 1.6;
+        item = {
+          cat, label: 'Đề thi vào 10 • Dạng Đo chiều cao tháp từ 2 điểm',
+          q: `Từ 2 điểm cách nhau ${d} m thẳng hàng với chân tháp, đo được góc nâng ${a1}° và ${a2}° (tầm mắt 1,6 m). Tính chiều cao H của tháp (m, làm tròn 2 chữ số).`,
+          hint: `Góc đỉnh T = ${a2}° − ${a1}° = ${a2 - a1}°. Dùng Định lý Sin tính M₂T rồi H = M₂T·sin ${a2}° + 1,6.`,
+          ans: H, tol: 0.1, ansLabel: `H ≈ ${fmt(H)} m`,
+          sol: `
+            1) Góc đỉnh T = ${a2}° − ${a1}° = ${a2 - a1}°.<br>
+            2) M₂T = ${d}·sin ${a1}° / sin ${a2 - a1}° ≈ ${fmt(m2t)} m.<br>
+            3) H = M₂T·sin ${a2}° + 1,6 ≈ <b>${fmt(H)} m</b>.
+          `
+        };
+      }
+    } else if (cat === 'htl_adv') {
+      const sub = rnd(0, 2);
+      if (sub === 0) {
+        const b = rnd(5, 10), c = rnd(6, 12), obtuse = rnd(0, 1) === 1, A = obtuse ? 120 : 60;
+        const S = 0.5 * b * c * Math.sin(A * D), a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D)), R = a / (2 * Math.sin(A * D));
+        item = {
+          cat, label: 'Vận dụng cao • Hệ thức lượng (Bài ngược góc tù/nhọn)',
+          q: `Cho ΔABC có b = ${b}, c = ${c}, diện tích S ≈ ${fmt(S)} và góc A ${obtuse ? 'TÙ' : 'NHỌN'}. Tính cạnh a (làm tròn 2 chữ số).`,
+          hint: `1) Tính sin A = 2S/(bc) ⇒ chọn A = ${A}° (${obtuse ? 'góc tù' : 'góc nhọn'}).<br>2) Dùng Định lý Cosin tính a.`,
+          ans: a, tol: 0.08, ansLabel: `a ≈ ${fmt(a)} (R ≈ ${fmt(R)})`,
+          sol: `
+            1) sin A = 2S/(bc) ≈ ${(2 * S / (b * c)).toFixed(4)} ⇒ A = ${A}°.<br>
+            2) Cosin: a = √(${b}² + ${c}² − 2·${b}·${c}·cos ${A}°) ≈ <b>${fmt(a)}</b> (và R ≈ ${fmt(R)}).
+          `
+        };
+      } else if (sub === 1) {
+        const b = rnd(4, 10), c = rnd(5, 11), A = [60, 120][rnd(0, 1)];
+        const la = (2 * b * c * Math.cos((A / 2) * D)) / (b + c);
+        item = {
+          cat, label: 'Vận dụng cao • Độ dài đường phân giác trong tam giác',
+          q: `Cho ΔABC có b = ${b}, c = ${c}, góc A = ${A}°. Tính độ dài đường phân giác trong AD của góc A (làm tròn 2 chữ số).`,
+          hint: `Chia diện tích S(ABC) = S(ABD) + S(ACD) ⇒ rút ra AD = 2bc·cos(A/2) / (b + c).`,
+          ans: la, tol: 0.06, ansLabel: `AD ≈ ${fmt(la)}`,
+          sol: `
+            1) Dùng ½bc·sin A = ½(b + c)·AD·sin(A/2) ⇒ AD = 2bc·cos(A/2) / (b + c).<br>
+            2) Thay số: AD = (2·${b}·${c}·cos ${A / 2}°) / (${b} + ${c}) ≈ <b>${fmt(la)}</b>.
+          `
+        };
+      } else {
+        const [expr, cosStr, degVal] = [['b² + c² − a² = bc', '1/2', 60], ['b² + c² − a² = −bc', '−1/2', 120], ['a² = b² + c² − √2·bc', '√2/2', 45], ['a² = b² + c² + √3·bc', '−√3/2', 150]][rnd(0, 3)];
+        item = {
+          cat, label: 'Vận dụng cao • Hệ thức lượng biến đổi đại số',
+          q: `Cho ΔABC có ba cạnh thỏa mãn ${expr}. Tìm số đo chính xác của góc A (độ).`,
+          hint: `Biến đổi về dạng b² + c² − a² rồi chia cả 2 vế cho 2bc để xuất hiện cos A.`,
+          ans: degVal, tol: 0.1, ansLabel: `∠A = ${degVal}°`,
+          sol: `
+            1) Hệ quả Cosin: cos A = (b² + c² − a²) / (2bc) = <b>${cosStr}</b>.<br>
+            2) Suy ra <b>∠A = ${degVal}°</b>.
+          `
+        };
+      }
     } else {
-      const b = rnd(5, 10), c = rnd(5, 10), A = [60, 120][rnd(0, 1)];
-      const a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D)), S = 0.5 * b * c * Math.sin(A * D), ha = (2 * S) / a;
-      lastGenerated = {
-        q: `Cho ΔABC có b = ${b}, c = ${c}, góc A = ${A}°. Tính đường cao hₐ kẻ từ đỉnh A.`,
-        sol: `<span class="ai-src-tag">⚡ David giải nhanh</span><br><strong>📖 Kết hợp Cosin + Diện tích:</strong><div class="ai-math">1) a ≈ ${fmt(a)}<br>2) S ≈ ${fmt(S)} ⇒ hₐ = 2S/a ≈ <b>${fmt(ha)}</b></div><div class="ai-ans">✅ Đường cao hₐ ≈ ${fmt(ha)}</div>`
+      // oxy_adv: Diện tích & đường cao từ 3 đỉnh tọa độ Oxy
+      const x1 = rnd(0, 2), y1 = rnd(0, 2);
+      const dx = 3, dy = 4; // BC length = 5 -> clean!
+      const x2 = x1 + 1, y2 = y1 + 2;
+      const x3 = x2 + dx, y3 = y2 + dy;
+      const area = Math.abs((x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1)) / 2;
+      const ha = (2 * area) / 5;
+      item = {
+        cat: 'oxy_adv', label: 'Vận dụng cao • Tọa độ Oxy (Đường cao tam giác)',
+        q: `Trong mặt phẳng Oxy, cho A(${x1}; ${y1}), B(${x2}; ${y2}), C(${x3}; ${y3}). Tính độ dài đường cao h_A kẻ từ đỉnh A xuống cạnh BC (làm tròn 2 chữ số).`,
+        hint: `1) Tính cạnh BC = 5 và diện tích S(ΔABC) bằng công thức tọa độ (hoặc viết PTTQ cạnh BC).<br>2) Dùng h_A = 2S / BC (hoặc d(A, BC)).`,
+        ans: ha, tol: 0.05, ansLabel: `h_A = ${fmt(ha)}`,
+        sol: `
+          1) Vectơ BC = (${dx}; ${dy}) ⇒ BC = √(${dx}² + ${dy}²) = 5.<br>
+          2) Diện tích S = ½|(x_B−x_A)(y_C−y_A) − (x_C−x_A)(y_B−y_A)| = ${fmt(area)}.<br>
+          3) Đường cao h_A = 2S / BC = ${fmt(2 * area)} / 5 = <b>${fmt(ha)}</b>.
+        `
       };
     }
+
+    lastGenerated = item;
+    lastChallengeCat = item.cat;
     return {
       matched: true,
-      html: `<span class="ai-src-tag">⚡ David ra đề</span><br><strong>🔥 Bài vận dụng cao cho bạn:</strong><div class="ai-math">${lastGenerated.q}</div><p style="font-size:.84rem;color:var(--text-muted)">Thử tính nháp rồi bấm nút bên dưới để xem lời giải ngắn gọn nhé!</p>`,
-      followups: ['Xem lời giải', 'Đổi bài nâng cao khác']
+      html: `
+        <span class="ai-src-tag">⚡ ${item.label}</span><br>
+        <strong>📝 Đề bài tập nâng cao:</strong>
+        <div class="ai-math">${item.q}</div>
+        <p style="font-size:.82rem;color:var(--text-muted)">💡 Bạn có thể <b>nhập thẳng đáp số</b> vào ô chat để David chấm, hoặc bấm gợi ý / lời giải bên dưới!</p>
+      `,
+      followups: ['💡 Gợi ý bài này', '📖 Xem lời giải', '⚡ Đổi đề cùng dạng', '🎲 Đổi dạng khác']
     };
   }
 
@@ -7107,47 +7670,102 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     const text = rawText.trim();
     const low = text.toLowerCase();
 
-    // 0. Menu / Help / Greetings
-    if (/^(menu|hướng dẫn|làm được gì|toán 1|chương trình toán|danh sách)/i.test(low) || /menu toán 1/i.test(low)) {
+    // 0. Menu of Advanced Exercise Types & Greetings (clean Grade 10 & Exam Prep identity)
+    if (/(danh sách dạng bài tập|kho dạng bài tập|dạng bài tập nâng cao|các dạng đề thi|menu bài tập)/i.test(low) || /^(menu|hướng dẫn|làm được gì)$/i.test(low)) {
       return {
         matched: true,
         html: `
-          <span class="ai-src-tag">📚 David • Toán Lớp 1 → Lớp 10</span><br>
-          <strong>🎯 Mình giải được ngay tất cả các mảng sau (Offline 100%):</strong>
+          <span class="ai-src-tag">📚 David • Kho dạng bài tập nâng cao &amp; Thi vào 10</span><br>
+          <strong>🎯 Chọn một dạng bài tập (bấm chip hoặc gõ tên dạng) để David sinh đề + chấm đáp số:</strong>
           <ul>
-            <li><b>Lớp 1–5:</b> Cộng trừ nhân chia, chia có dư, phân số tối giản, đổi đơn vị đo, Tổng–Hiệu, Tổng–Tỉ, Hiệu–Tỉ, chuyển động (s-v-t), phần trăm, chu vi &amp; diện tích các hình.</li>
-            <li><b>Lớp 6–8:</b> Số nguyên tố, phân tích thừa số, ƯCLN/BCNN, tìm ước, hằng đẳng thức, phân tích nhân tử, PT &amp; BPT bậc nhất, PT chứa dấu | |.</li>
-            <li><b>Lớp 9:</b> Hệ PT 2 ẩn, PT bậc 2 + Vi-ét, PT trùng phương/bậc 3, Hệ thức lượng Δ vuông, Hình trụ / nón / cầu.</li>
-            <li><b>Lớp 10:</b> Tập hợp, khảo sát Parabol y=ax²+bx+c, BPT bậc 2, <b>Hệ thức lượng trong tam giác</b>, Vectơ &amp; Tọa độ Oxy (đường thẳng, đường tròn, khoảng cách), Tổ hợp/Chỉnh hợp/Hoán vị/Nhị thức Newton, Thống kê (Q₁, Q₂, Q₃, s², s).</li>
+            <li><b>1. Vi-ét &amp; Tham số m:</b> Biểu thức đối xứng, hạ bậc không đối xứng, hiệu hai nghiệm.</li>
+            <li><b>2. Biểu thức chứa căn:</b> Tách phần nguyên tìm x nguyên, cực trị chứa căn.</li>
+            <li><b>3. Tương giao Parabol (P) &amp; (d):</b> Tìm m theo tung độ/hoành độ, tính diện tích ΔOAB.</li>
+            <li><b>4. Lập PT thực tế:</b> Năng suất làm chung–riêng, ca nô dòng nước, giảm giá kép.</li>
+            <li><b>5. Cực trị &amp; Bất đẳng thức:</b> Điểm rơi Cô-si (AM-GM), cộng mẫu Cauchy-Schwarz.</li>
+            <li><b>6. Hệ PT đặt ẩn phụ:</b> Hệ phân thức / chứa ẩn ở mẫu.</li>
+            <li><b>7. Hình học thực tế:</b> Thả bi cầu vào cốc trụ, góc nâng–góc hạ 2 tòa nhà, đo tháp 2 điểm.</li>
+            <li><b>8. Vận dụng cao Toán 10:</b> Hệ thức lượng (bài ngược góc tù, phân giác, đại số → góc) &amp; Tọa độ Oxy.</li>
           </ul>
         `,
-        followups: ['Tổng hai số là 20, hiệu là 4', '2x + y = 5 và x - y = 1', 'y = x^2 - 4x + 3', 'A(1,2), B(4,6), C(5,0)']
+        followups: ['Đề thi vào 10 dạng Vi-ét tham số m', 'Đề thi vào 10 dạng rút gọn biểu thức căn', 'Đề thi vào 10 dạng lập phương trình thực tế', 'Đề thi vào 10 dạng cực trị bất đẳng thức Cô-si']
       };
     }
     if (/^(chào|xin chào|hello|hi|hey|david|david ơi|bạn là ai|mày là ai|bạn tên gì)/i.test(low) && low.length < 48) {
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Toán 1 → 10</span><br><strong>👋 Chào bạn! Mình là David — giải Toán từ Lớp 1 đến Lớp 10.</strong><p>Bạn cứ gõ thẳng phép tính, phân số, phương trình, hệ phương trình, hình học hay bài Toán 10 bất kỳ — mình giải liền từng bước!</p>`,
-        followups: ['Menu Toán 1 đến 10', '2/3 + 1/4', '2x + y = 5 và x - y = 1']
+        html: `<span class="ai-src-tag">⚡ David • Trợ lý Toán 10</span><br><strong>👋 Chào bạn! Mình là David.</strong><p>Mình giúp bạn giải nhanh bài tập Toán 10, tính toán biểu thức và <b>luyện kho dạng bài tập nâng cao chuẩn đề thi vào 10</b> (có gợi ý, chấm đáp số và lời giải chi tiết)!</p>`,
+        followups: ['Danh sách dạng bài tập nâng cao', 'Đề thi vào 10 dạng Vi-ét tham số m', 'Bài tập nâng cao Hệ thức lượng trong tam giác']
       };
     }
     if (/^(cảm ơn|cám ơn|thank|thanks|ok|hay quá|giỏi quá|đỉnh quá|tốt quá)/i.test(low) && low.length < 40) {
-      return { matched: true, html: `<span class="ai-src-tag">⚡ David</span><br><strong>😄 Không có gì đâu!</strong> Cứ gửi tiếp bài toán bạn cần giải nhé.`, followups: ['Menu Toán 1 đến 10', 'Cho tôi 1 bài nâng cao'] };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David</span><br><strong>😄 Không có gì đâu!</strong> Tiếp tục thử sức với 1 bài nâng cao nữa nhé?`, followups: ['🎲 Đổi dạng khác', 'Danh sách dạng bài tập nâng cao'] };
     }
     if (/(ngu|gà|dốt|kém|ngáo)/i.test(low) && low.length < 50) {
-      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Toán 1 → 10</span><br><strong>😎 Mình đã nâng cấp trọn bộ Toán Lớp 1 → Lớp 10 rồi nha!</strong> Thử đố từ <i>1+1</i>, <i>2/3 + 1/4</i> đến <i>Hệ PT, Parabol, Oxy, Nhị thức Newton</i> xem nào!`, followups: ['1+1', '2x + y = 5 và x - y = 1', 'khai triển (x + 2)^4'] };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David</span><br><strong>😎 Cứ thử đố đi!</strong> Từ tính nhẩm cơ bản đến các dạng <b>đề thi vào 10 &amp; vận dụng cao Toán 10</b> mình đều chiến được hết!`, followups: ['Đề thi vào 10 dạng Vi-ét tham số m', 'Đề thi vào 10 dạng cực trị bất đẳng thức Cô-si'] };
     }
 
-    // 1. Follow-ups & Generate Challenge
-    if (lastGenerated && /^(xem lời giải|lời giải|giải|đáp án|giải đi|solution)/i.test(low)) {
-      const sol = lastGenerated.sol; lastGenerated = null;
-      return { matched: true, html: sol, followups: ['Cho tôi 1 bài nâng cao khác', 'Mẹo bấm Casio'] };
+    // 1. Active Generated Exercise: Hint / Solution / Next same type / Answer checking!
+    if (lastGenerated) {
+      if (/^(💡\s*)?(gợi ý|hint|hướng dẫn làm)/i.test(low)) {
+        return {
+          matched: true,
+          html: `<span class="ai-src-tag">💡 Gợi ý hướng làm</span><br><div class="ai-math">${lastGenerated.hint}</div><p style="font-size:.82rem;color:var(--text-muted)">Thử tính rồi gõ đáp số vào ô chat, hoặc bấm xem lời giải nhé!</p>`,
+          followups: ['📖 Xem lời giải', '⚡ Đổi đề cùng dạng']
+        };
+      }
+      if (/^(📖\s*)?(xem lời giải|lời giải|giải|đáp án|giải đi|solution)/i.test(low)) {
+        const cur = lastGenerated;
+        lastGenerated = null;
+        return {
+          matched: true,
+          html: `<span class="ai-src-tag">📖 Lời giải chi tiết</span><br><strong>${cur.label}</strong><div class="ai-math">${cur.sol}</div><div class="ai-ans">✅ Đáp số: ${cur.ansLabel}</div>`,
+          followups: ['⚡ Đổi đề cùng dạng', '🎲 Đổi dạng khác']
+        };
+      }
+      if (/^(⚡\s*)?(đổi đề cùng dạng|bài tương tự|đề tương tự)/i.test(low)) {
+        return generateHardChallenge(lastGenerated.cat);
+      }
+      // Auto-check user's numeric answer if they enter a bare number or "m = 5", "x = 12", "đáp án 4"
+      const ansMatch = text.match(/^(?:(?:đáp\s*(?:án|số)|kết\s*quả|[a-zA-Z]|h_?[aA]|AD|Δh)\s*(?:=|là|:)?\s*)?([+-]?\d+(?:[.,]\d+)?)\s*(?:°|độ|m|cm|km|km\/h|ngày|giờ|nghìn\s*đồng)?$/i);
+      if (ansMatch && Number.isFinite(lastGenerated.ans)) {
+        const userVal = parseFloat(ansMatch[1].replace(',', '.'));
+        const ok = Math.abs(userVal - lastGenerated.ans) <= (lastGenerated.tol || 0.08);
+        if (ok) {
+          const cur = lastGenerated;
+          lastGenerated = null;
+          return {
+            matched: true,
+            html: `<span class="ai-src-tag">🎉 Chính xác!</span><br><strong>✅ Quá đỉnh! Bạn giải đúng đáp số ${cur.ansLabel}!</strong><div class="ai-math">${cur.sol}</div>`,
+            followups: ['⚡ Đổi đề cùng dạng', '🎲 Đổi dạng khác']
+          };
+        }
+        return {
+          matched: true,
+          html: `<span class="ai-src-tag">🔍 Kiểm tra đáp số</span><br><strong>❌ Đáp số ${fmtClean(userVal)} chưa khớp lắm!</strong><p style="font-size:.84rem;color:var(--text-muted)">Bạn kiểm tra lại dấu hoặc phép tính, hoặc bấm <b>💡 Gợi ý</b> / <b>📖 Xem lời giải</b> nhé.</p>`,
+          followups: ['💡 Gợi ý bài này', '📖 Xem lời giải']
+        };
+      }
     }
+
     if (lastSolvedEnglish && /(tiếng anh|english|clil|thuyết trình)/i.test(low) && low.length < 65) {
-      return { matched: true, html: `<span class="ai-src-tag">⚡ David • CLIL</span><br><strong>🗣️ Câu thuyết trình tiếng Anh:</strong><div class="ai-math">“${lastSolvedEnglish}”</div>`, followups: ['Cho tôi 1 bài nâng cao khác'] };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • CLIL</span><br><strong>🗣️ Câu thuyết trình tiếng Anh:</strong><div class="ai-math">“${lastSolvedEnglish}”</div>`, followups: ['🎲 Đổi dạng khác'] };
     }
-    if (/(cho.*bài|tạo.*bài|tạo.*đề|bài.*nâng cao|vận dụng cao|bài.*khó|đổi bài|thử thách)/i.test(low) && !/[=:]\s*\d/.test(low)) {
-      return generateHardChallenge();
+
+    // 1b. Specific Exam Exercise Type Requests (LÀ DẠNG BÀI TẬP!)
+    const wantsExercise = /(đề thi|vào 10|bài tập|cho.*bài|tạo.*bài|tạo.*đề|bài.*nâng cao|vận dụng cao|bài.*khó|đổi đề|đổi dạng|thử thách|luyện dạng)/i.test(low) && !/[=]\s*-?\d/.test(text);
+    if (/^(⚡\s*)?(đổi đề cùng dạng|bài tương tự|đề tương tự)/i.test(low)) return generateHardChallenge(lastChallengeCat);
+    if (wantsExercise) {
+      if (/(vi-?ét|viet|tham số m)/i.test(low)) return generateHardChallenge('viet');
+      if (/(căn|rút gọn)/i.test(low)) return generateHardChallenge('radical');
+      if (/(parabol|tương giao|\(p\))/i.test(low)) return generateHardChallenge('parabola');
+      if (/(lập phương trình|lập pt|năng suất|ca nô|giảm giá|thực tế)/i.test(low) && !/hình/.test(low)) return generateHardChallenge('word_exam');
+      if (/(cực trị|cô-?si|bất đẳng thức|gtln|gtnn)/i.test(low)) return generateHardChallenge('extrema');
+      if (/(ẩn phụ|hệ pt|hệ phương trình)/i.test(low)) return generateHardChallenge('sys_sub');
+      if (/(hình thực tế|không gian|trụ|cầu|góc nâng|tòa nhà|tháp)/i.test(low)) return generateHardChallenge('real_geom');
+      if (/(hệ thức lượng|tam giác|phân giác|cosin|sin)/i.test(low)) return generateHardChallenge('htl_adv');
+      if (/(oxy|tọa độ)/i.test(low)) return generateHardChallenge('oxy_adv');
+      return generateHardChallenge('random');
     }
 
     // 2. Specialized Grade 1–10 Modules
@@ -7346,14 +7964,14 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     if (/(hằng đẳng thức|7 hằng đẳng thức|bảy hằng đẳng thức)/i.test(low)) {
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Đại số Lớp 8</span><br><strong>📘 7 Hằng đẳng thức đáng nhớ:</strong><div class="ai-math">1) (A + B)² = A² + 2AB + B²<br>2) (A − B)² = A² − 2AB + B²<br>3) A² − B² = (A − B)(A + B)<br>4) (A + B)³ = A³ + 3A²B + 3AB² + B³<br>5) (A − B)³ = A³ − 3A²B + 3AB² − B³<br>6) A³ + B³ = (A + B)(A² − AB + B²)<br>7) A³ − B³ = (A − B)(A² + AB + B²)</div>`,
+        html: `<span class="ai-src-tag">⚡ David • Hằng đẳng thức</span><br><strong>📘 7 Hằng đẳng thức đáng nhớ:</strong><div class="ai-math">1) (A + B)² = A² + 2AB + B²<br>2) (A − B)² = A² − 2AB + B²<br>3) A² − B² = (A − B)(A + B)<br>4) (A + B)³ = A³ + 3A²B + 3AB² + B³<br>5) (A − B)³ = A³ − 3A²B + 3AB² − B³<br>6) A³ + B³ = (A + B)(A² − AB + B²)<br>7) A³ − B³ = (A − B)(A² + AB + B²)</div>`,
         followups: ['khai triển (x + 2)^4', 'phân tích x^2 - 5x + 6 thành nhân tử']
       };
     }
     if (/(vi-?ét|viet|định lý vi)/i.test(low)) {
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David • Đại số Lớp 9</span><br><strong>📘 Hệ thức Vi-ét (ax² + bx + c = 0, Δ ≥ 0):</strong><div class="ai-math">• S = x₁ + x₂ = <b>−b / a</b><br>• P = x₁ · x₂ = <b>c / a</b><br>• Mẹo nhẩm nhanh: a+b+c = 0 ⇒ x₁=1, x₂=c/a | a−b+c = 0 ⇒ x₁=−1, x₂=−c/a</div>`,
+        html: `<span class="ai-src-tag">⚡ David • Hệ thức Vi-ét</span><br><strong>📘 Hệ thức Vi-ét (ax² + bx + c = 0, Δ ≥ 0):</strong><div class="ai-math">• S = x₁ + x₂ = <b>−b / a</b><br>• P = x₁ · x₂ = <b>c / a</b><br>• Mẹo nhẩm nhanh: a+b+c = 0 ⇒ x₁=1, x₂=c/a | a−b+c = 0 ⇒ x₁=−1, x₂=−c/a</div>`,
         followups: ['x^2 - 5x + 6 = 0']
       };
     }
@@ -7410,7 +8028,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     const contents = [...chatHistory.slice(-8), { role: 'user', parts: [{ text: userText }] }];
     const payload = {
       system_instruction: {
-        parts: [{ text: 'Bạn là trợ lý Gemini hỗ trợ cho David giải Toán từ Lớp 1 đến Lớp 10. Hãy giải NGẮN GỌN, DỄ HIỂU, đi thẳng vào các bước cốt lõi và kết luận đáp số rõ ràng bằng tiếng Việt. Dùng ký hiệu Unicode sạch đẹp (², √, °, ∠, ·, −, ≈, ⇒), KHÔNG dùng dấu $ hay mã LaTeX thô.' }]
+        parts: [{ text: 'Bạn là trợ lý Gemini hỗ trợ cho David giải Toán 10 và luyện thi nâng cao. Hãy giải NGẮN GỌN, DỄ HIỂU, đi thẳng vào các bước cốt lõi và kết luận đáp số rõ ràng bằng tiếng Việt. Dùng ký hiệu Unicode sạch đẹp (², √, °, ∠, ·, −, ≈, ⇒), KHÔNG dùng dấu $ hay mã LaTeX thô.' }]
       },
       contents,
       generationConfig: { temperature: 0.4, maxOutputTokens: 900 }
@@ -7501,10 +8119,10 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     lastGenerated = null;
     pendingGeminiQuery = '';
     appendMsg('bot',
-      `<span class="ai-src-tag">⚡ David • Toán Lớp 1 → Lớp 10</span><br>
-      <strong>👋 Chào bạn! Mình là David — giải Toán từ Lớp 1 đến Lớp 10.</strong><br>
-      Từ <i>1+1</i>, phân số, đổi đơn vị, ƯCLN/BCNN, Tổng–Hiệu, hình học phẳng/không gian, đến <b>Hệ PT, Parabol, BPT bậc 2, Hệ thức lượng, Tọa độ Oxy, Tổ hợp &amp; Thống kê</b> — mình tự giải offline ngay! Câu tự luận khó quá sẽ tự chuyển <b>Gemini</b> hỗ trợ.`,
-      ['Menu Toán 1 đến 10', '2/3 + 1/4', '2x + y = 5 và x - y = 1', 'y = x^2 - 4x + 3']
+      `<span class="ai-src-tag">⚡ David • Trợ lý Toán 10</span><br>
+      <strong>👋 Chào bạn! Mình là David — trợ lý giải Toán 10 &amp; luyện đề nâng cao.</strong><br>
+      Bạn có thể gửi trực tiếp bài toán cần giải, hoặc chọn ngay các <b>dạng bài tập nâng cao chuẩn đề thi vào 10</b> (Vi-ét tham số m, rút gọn căn, tương giao Parabol, lập PT thực tế, cực trị Cô-si, hình thực tế &amp; Hệ thức lượng) để làm bài và chấm điểm tại chỗ!`,
+      ['📚 Danh sách dạng bài tập nâng cao', 'Đề thi vào 10 dạng Vi-ét tham số m', 'Đề thi vào 10 dạng cực trị bất đẳng thức Cô-si', 'Bài tập nâng cao Hệ thức lượng trong tam giác']
     );
   }
 
@@ -7546,7 +8164,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     } catch (e) {}
     updateModeUI();
     if (getApiKey()) {
-      cfgMsg.textContent = '✅ Đã bật Gemini dự phòng! David tự giải Toán 1–10 trước, câu quá khó sẽ tự gọi Gemini.';
+      cfgMsg.textContent = '✅ Đã bật Gemini dự phòng! David tự giải trước, câu quá khó sẽ tự gọi Gemini.';
       if (pendingGeminiQuery) { const q = pendingGeminiQuery; pendingGeminiQuery = ''; cfgBox.hidden = true; escalateToGemini(q); }
     } else cfgMsg.textContent = '⚠️ Bạn chưa dán Gemini API Key.';
   });
@@ -7584,6 +8202,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   showWelcome();
 })();
 </script>
+
 
 </body>
 </html>
