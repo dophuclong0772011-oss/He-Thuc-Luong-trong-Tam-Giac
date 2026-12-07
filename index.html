@@ -1334,6 +1334,9 @@
 .flip .eq{margin:12px 0;font-size:1.2rem;font-weight:800}
 .fx{position:fixed;top:-30px;z-index:200;pointer-events:none;font-size:22px;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}@media(prefers-reduced-motion:reduce){.fx{display:none}}
+.shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.shortcuts .btn{border:2px solid var(--primary)}
+@media(max-width:1100px){.nav-inner{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.nav-links{display:flex;order:3;width:100%;overflow-x:auto}.nav-links a{flex:0 0 auto}.menu-toggle{display:none}html{scroll-padding-top:130px}}
   </style>
 </head>
 <body>
@@ -1471,7 +1474,8 @@
       </div>
     </section>
 
-    <section class="section" id="remember"><div class="container"><div class="section-header"><h2 class="section-title">6 things to remember<small class="vi">6 điều cần nhớ</small></h2><p class="section-desc">Guess first, then tap a card to check.<small class="vi">Đoán trước, rồi bấm vào thẻ để kiểm tra.</small></p></div><div class="flips"><details class="flip"><summary>2 sides + included angle: third side?<small class="vi">Biết 2 cạnh và góc xen giữa</small></summary><div class="eq">a² = b² + c² <b class="k">− 2bc·cos A</b></div><p>⭐ Remember the MINUS sign<small class="vi">Nhớ dấu trừ</small></p></details><details class="flip"><summary>3 sides: an angle?<small class="vi">Biết 3 cạnh, tìm góc</small></summary><div class="eq">cos A = (b² + c² <b class="k">− a²</b>) / 2bc</div><p>⭐ Subtract the OPPOSITE side<small class="vi">Trừ bình phương cạnh đối</small></p></details><details class="flip"><summary>A side and its opposite angle?<small class="vi">Biết cạnh và góc đối</small></summary><div class="eq">a/sin A = b/sin B = c/sin C = <b class="k">2R</b></div><p>⭐ Match side with opposite angle<small class="vi">Cạnh nào đi với góc đối đó</small></p></details><details class="flip"><summary>2 sides + angle: area?<small class="vi">Tính diện tích</small></summary><div class="eq">S = <b class="k">½</b>·bc·<b class="k">sin A</b></div><p>⭐ Area uses SIN, not cos<small class="vi">Diện tích dùng sin</small></p></details><details class="flip"><summary>cos A is negative. What angle?<small class="vi">cos A âm là góc gì?</small></summary><div class="eq">cos A &lt; 0 ⇒ <b class="k">obtuse (góc tù)</b></div><p>⭐ Positive means acute<small class="vi">Dương là góc nhọn</small></p></details><details class="flip"><summary>Supplementary angles: who keeps the sign?<small class="vi">Góc bù: giá trị nào giữ dấu?</small></summary><div class="eq"><b class="k">sin</b>(180°−α) = sin α</div><p>⭐ cos, tan, cot change sign<small class="vi">cos, tan, cot đổi dấu</small></p></details></div></div></section>
+    <nav class="container shortcuts" aria-label="Study tools"><a class="btn btn-secondary" href="#calculator"><span>1. 🧮 Calculator<small class="vi">Máy tính góc</small></span></a><a class="btn btn-secondary" href="#formulas"><span>2. 📐 Formulas<small class="vi">Tổng hợp công thức</small></span></a><a class="btn btn-secondary" href="#practice"><span>3. ✏️ Practice<small class="vi">Luyện tập</small></span></a><a class="btn btn-secondary" href="#dictionary"><span>4. 📖 Dictionary<small class="vi">Từ điển toán</small></span></a><a class="btn btn-secondary" href="#speaking"><span>5. 🗣️ Speaking<small class="vi">Cách đọc, thuyết trình</small></span></a></nav>
+<section class="section" id="remember"><div class="container"><div class="section-header"><h2 class="section-title">6 things to remember<small class="vi">6 điều cần nhớ</small></h2><p class="section-desc">Guess first, then tap a card to check.<small class="vi">Đoán trước, rồi bấm vào thẻ để kiểm tra.</small></p></div><div class="flips"><details class="flip"><summary>2 sides + included angle: third side?<small class="vi">Biết 2 cạnh và góc xen giữa</small></summary><div class="eq">a² = b² + c² <b class="k">− 2bc·cos A</b></div><p>⭐ Remember the MINUS sign<small class="vi">Nhớ dấu trừ</small></p></details><details class="flip"><summary>3 sides: an angle?<small class="vi">Biết 3 cạnh, tìm góc</small></summary><div class="eq">cos A = (b² + c² <b class="k">− a²</b>) / 2bc</div><p>⭐ Subtract the OPPOSITE side<small class="vi">Trừ bình phương cạnh đối</small></p></details><details class="flip"><summary>A side and its opposite angle?<small class="vi">Biết cạnh và góc đối</small></summary><div class="eq">a/sin A = b/sin B = c/sin C = <b class="k">2R</b></div><p>⭐ Match side with opposite angle<small class="vi">Cạnh nào đi với góc đối đó</small></p></details><details class="flip"><summary>2 sides + angle: area?<small class="vi">Tính diện tích</small></summary><div class="eq">S = <b class="k">½</b>·bc·<b class="k">sin A</b></div><p>⭐ Area uses SIN, not cos<small class="vi">Diện tích dùng sin</small></p></details><details class="flip"><summary>cos A is negative. What angle?<small class="vi">cos A âm là góc gì?</small></summary><div class="eq">cos A &lt; 0 ⇒ <b class="k">obtuse (góc tù)</b></div><p>⭐ Positive means acute<small class="vi">Dương là góc nhọn</small></p></details><details class="flip"><summary>Supplementary angles: who keeps the sign?<small class="vi">Góc bù: giá trị nào giữ dấu?</small></summary><div class="eq"><b class="k">sin</b>(180°−α) = sin α</div><p>⭐ cos, tan, cot change sign<small class="vi">cos, tan, cot đổi dấu</small></p></details></div></div></section>
 <!-- ==================== SECTION 1: GEOGEBRA SIMULATION ==================== -->
     <section class="section" id="geogebra">
       <div class="container">
@@ -1837,7 +1841,7 @@
 
         <input class="field" id="dictSearch" placeholder="Search a term / Tìm thuật ngữ" aria-label="Search" style="margin-bottom:14px">
 <div class="glossary-grid" id="glossaryGrid"></div>
-<h3 style="margin:36px 0 14px">How to say it in English<small class="vi">Cách đọc công thức và mẫu câu thuyết trình</small></h3><div class="glossary-grid" id="phraseGrid"></div>
+<h3 id="speaking" style="margin:36px 0 14px">How to say it in English<small class="vi">Cách đọc công thức và mẫu câu thuyết trình</small></h3><div class="glossary-grid" id="phraseGrid"></div>
       </div>
     </section>
 
@@ -1913,14 +1917,15 @@
 
       function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
-        localStorage.setItem('htl_theme', theme);
+        try { localStorage.setItem('htl_theme', theme); } catch (e) {}
         const isDark = theme === 'dark';
         iconMoon.style.display = isDark ? 'none' : 'block';
         iconSun.style.display = isDark ? 'block' : 'none';
         drawGeoGebra();
       }
 
-      const savedTheme = localStorage.getItem('htl_theme') || 'light';
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem('htl_theme') || 'light'; } catch (e) {}
 
       themeToggle.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
