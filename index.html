@@ -1337,6 +1337,15 @@
 .shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .shortcuts .btn{border:2px solid var(--primary)}
 @media(max-width:1100px){.nav-inner{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.nav-links{display:flex;order:3;width:100%;overflow-x:auto}.nav-links a{flex:0 0 auto}.menu-toggle{display:none}html{scroll-padding-top:130px}}
+.x-tabs{margin-bottom:16px}.x-tab.on{background:var(--accent-soft);border-color:var(--accent)}
+.x-pan[hidden]{display:none}.x-col{display:flex;flex-direction:column;gap:12px}
+@media(min-width:801px){.x-view{position:sticky;top:90px}}
+.x-svg{width:100%;max-height:430px;color:var(--text);user-select:none}#x-gs,#x-ss{touch-action:none}
+.x-big{font-size:1.4rem;font-weight:800;color:var(--accent)}
+#x-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.x-card{min-height:86px;padding:8px;border-radius:12px;border:2px solid var(--border-strong);background:var(--surface-soft);color:var(--text);font:700 .9rem inherit;cursor:pointer}
+.x-card.on{border-color:var(--accent);background:var(--accent-soft)}.x-card.ok{border-color:var(--teal);opacity:.45}
+.x-wrap{overflow-x:auto}.x-wrap table{width:100%;border-collapse:collapse;font-size:.85rem}.x-wrap td{border:1px solid var(--border);padding:6px;vertical-align:top}
   </style>
 </head>
 <body>
@@ -1357,7 +1366,7 @@
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="Điều hướng chính"><a href="#geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam">STEAM<small class="vi">Dự án</small></a><a href="#calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas">Formulas<small class="vi">Công thức</small></a><a href="#practice">Practice<small class="vi">Luyện tập</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển</small></a><a href="#quiz">Quiz<small class="vi">Trắc nghiệm</small></a></nav>
+      <nav class="nav-links" aria-label="Điều hướng chính"><a href="#geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam">STEAM<small class="vi">Dự án</small></a><a href="#calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas">Formulas<small class="vi">Công thức</small></a><a href="#practice">Practice<small class="vi">Luyện tập</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển</small></a><a href="#x-labs">Labs<small class="vi">Thực hành</small></a><a href="#quiz">Quiz<small class="vi">Trắc nghiệm</small></a></nav>
 
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối">
@@ -1387,7 +1396,7 @@
       </div>
     </div>
 
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động"><a href="#geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam">STEAM<small class="vi">Dự án</small></a><a href="#calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas">Formulas<small class="vi">Công thức</small></a><a href="#practice">Practice<small class="vi">Luyện tập</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển</small></a><a href="#quiz">Quiz<small class="vi">Trắc nghiệm</small></a></nav>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động"><a href="#geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam">STEAM<small class="vi">Dự án</small></a><a href="#calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas">Formulas<small class="vi">Công thức</small></a><a href="#practice">Practice<small class="vi">Luyện tập</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển</small></a><a href="#x-labs">Labs<small class="vi">Thực hành</small></a><a href="#quiz">Quiz<small class="vi">Trắc nghiệm</small></a></nav>
   </header>
 
   <main id="top">
@@ -1859,7 +1868,8 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     </section>
 
     <!-- ==================== SECTION 4: QUICK QUIZ CLIL ==================== -->
-    <section class="section" id="quiz">
+    <section class="section" id="x-labs"><div class="container"><div class="section-header"><h2 class="section-title">Interactive labs<small class="vi">Phòng thực hành tương tác</small></h2></div><div class="row x-tabs"><button type="button" class="btn btn-secondary x-tab" data-x="0">📐 Clinometer<small class="vi">Giác kế số</small></button><button type="button" class="btn btn-secondary x-tab" data-x="1">🗺️ Land area<small class="vi">Đo diện tích đất</small></button><button type="button" class="btn btn-secondary x-tab" data-x="2">⚽ Shooting angle<small class="vi">Góc sút</small></button><button type="button" class="btn btn-secondary x-tab" data-x="3">⛈️ Storm Navigator<small class="vi">Hoa tiêu vượt bão</small></button><button type="button" class="btn btn-secondary x-tab" data-x="4">🃏 Formula Match<small class="vi">Ghép thẻ</small></button></div><div class="x-pan split" id="x-p0"><div class="card x-col"><button type="button" class="btn btn-secondary" id="x-sensor">Enable tilt sensor<small class="vi">Bật cảm biến nghiêng</small></button><p>Hold the phone flat and point its top edge at the roof.<small class="vi">Giữ máy nằm ngang, chĩa cạnh trên vào đỉnh công trình.</small></p><label>Angle / slider<small class="vi">Góc ngắm (thanh mô phỏng)</small><input class="field" id="x-ang" type="range" min="0" max="89" step="0.5" value="30"></label><div id="x-live" class="x-big"></div><button type="button" class="btn btn-primary" id="x-l1">Lock angle 1 (far)<small class="vi">Chốt góc 1 (xa)</small></button><button type="button" class="btn btn-primary" id="x-l2">Lock angle 2 (near)<small class="vi">Chốt góc 2 (gần)</small></button><label>Distance d (m)<small class="vi">Khoảng cách 2 vị trí</small><input class="field" id="x-d" type="number" value="20" min="0"></label><label>Eye height (m)<small class="vi">Chiều cao tầm mắt</small><input class="field" id="x-eye" type="number" value="1.6" min="0" step="0.1"></label></div><div class="card x-view"><svg id="x-cs" class="x-svg" viewBox="0 0 320 200"></svg><div id="x-co" aria-live="polite"></div></div></div><div class="x-pan split" id="x-p1" hidden><div class="card x-col"><p>Tap the grid to place 3 to 5 corners in order. Drag to edit. 1 square = 1 m.<small class="vi">Chạm để đặt 3 đến 5 đỉnh theo thứ tự, kéo để sửa. 1 ô = 1 m.</small></p><button type="button" class="btn btn-secondary" id="x-undo">Undo<small class="vi">Xóa đỉnh cuối</small></button><button type="button" class="btn btn-secondary" id="x-reset">Clear<small class="vi">Xóa hết</small></button><svg id="x-gs" class="x-svg" viewBox="-1 -1 22 22"></svg></div><div class="card x-view"><div id="x-go" aria-live="polite"></div></div></div><div class="x-pan split" id="x-p2" hidden><div class="card x-col"><p>Drag the striker or use the sliders.<small class="vi">Kéo tiền đạo hoặc dùng thanh trượt.</small></p><label>Across (m)<small class="vi">Ngang sân</small><input class="field" id="x-px" type="range" min="0" max="68" step="0.5" value="34"></label><label>From goal line (m)<small class="vi">Cách đường biên ngang</small><input class="field" id="x-py" type="range" min="1" max="52" step="0.5" value="16"></label><div id="x-so" aria-live="polite"></div></div><div class="card x-view"><svg id="x-ss" class="x-svg" viewBox="0 -3 68 56"></svg></div></div><div class="x-pan split" id="x-p3" hidden><div class="card x-col"><button type="button" class="btn btn-primary" id="x-go60">Start 60s<small class="vi">Bắt đầu 60 giây</small></button><div id="x-hud" class="x-big"></div><div id="x-sq" aria-live="polite"></div></div><div class="card x-view"><svg id="x-sea" class="x-svg" viewBox="0 0 300 220"></svg></div></div><div class="x-pan split" id="x-p4" hidden><div class="card x-col"><button type="button" class="btn btn-primary" id="x-deal">New game<small class="vi">Chơi mới</small></button><div id="x-mt" class="x-big"></div><div id="x-ml" aria-live="polite"></div></div><div class="card x-view"><div id="x-board"></div></div></div></div></section>
+<section class="section" id="quiz">
       <div class="container">
         <div class="section-header" style="margin-left:auto; margin-right:auto; text-align:center;">
           <div class="section-kicker" style="justify-content:center;">
@@ -2853,5 +2863,213 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       });
     }
   </script>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('x-' + i), R = Math.PI / 180;
+  const T = (e, v) => `${e}<small class="vi">${v}</small>`, n = (v) => String(+v.toFixed(2));
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), mix = (a) => [...a].sort(() => Math.random() - 0.5);
+  const load = (k) => { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } };
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const line = (a, b, c, w = 2, x = '') => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+  const text = (x, y, t, z, c = 'currentColor') => `<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="middle" font-weight="700">${t}</text>`;
+  const at = (el, e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(el.getScreenCTM().inverse()); return [p.x, p.y]; };
+  const tabs = [...document.querySelectorAll('.x-tab')];
+  tabs.forEach((b, i) => b.addEventListener('click', () => tabs.forEach((t, j) => { t.classList.toggle('on', i === j); $('p' + j).hidden = i !== j; })));
+  tabs[0].classList.add('on');
+
+  /* 1. Clinometer */
+  let a1 = null, a2 = null, sensing = false;
+  const live = () => { $('live').textContent = `α = ${$('ang').value}°`; };
+  const height = () => {
+    const d = +$('d').value, eye = +$('eye').value;
+    $('cs').innerHTML = '';
+    if (a1 === null || a2 === null || !(d > 0) || a2 <= a1 || a1 <= 0) {
+      $('co').innerHTML = `α₁ = ${a1 ?? '?'}°, α₂ = ${a2 ?? '?'}°<br>` + T('Lock both angles. α₂ (near) must be larger than α₁.', 'Chốt đủ 2 góc, góc ở gần phải lớn hơn.');
+      return;
+    }
+    const m = d * Math.sin(a1 * R) / Math.sin((a2 - a1) * R), h = m * Math.sin(a2 * R), H = h + eye, near = m * Math.cos(a2 * R);
+    const k = Math.min(250 / (near + d), 150 / H), x2 = 290 - near * k, x1 = x2 - d * k, y = 180 - eye * k, top = [290, 180 - H * k];
+    $('cs').innerHTML = line([0, 180], [320, 180], 'currentColor') + line([290, 180], top, 'var(--primary)', 8) + line([x1, y], [290, y], 'currentColor', 1, 'stroke-dasharray="4"') +
+      line([x1, y], top, 'var(--accent)') + line([x2, y], top, 'var(--teal)') + line([x1, 180], [x1, y], 'currentColor') + line([x2, 180], [x2, y], 'currentColor') +
+      text(x1, 195, 'M₁', 11) + text(x2, 195, 'M₂', 11) + text(top[0], top[1] - 6, 'T', 12);
+    $('co').innerHTML = `<div class="x-big">${T('Height ≈ ' + n(H) + ' m', 'Chiều cao công trình')}</div><div class="math-box">1) ∠M₁TM₂ = α₂ − α₁ = ${n(a2 - a1)}°<br>2) M₂T = d·sin α₁ / sin(α₂ − α₁) = ${n(m)} m<br>3) h = M₂T·sin α₂ = ${n(h)} m<br>4) H = h + ${eye} = ${n(H)} m</div>` + T('Law of Sines in triangle M₁M₂T.', 'Dùng định lí Sin trong tam giác M₁M₂T.');
+  };
+  const tilt = (e) => { if (e.beta === null) return; sensing = true; $('ang').value = Math.min(89, Math.max(0, e.beta)); live(); };
+  $('sensor').addEventListener('click', async () => {
+    const E = window.DeviceOrientationEvent;
+    try {
+      if (!E || (E.requestPermission && (await E.requestPermission()) !== 'granted')) throw 0;
+      window.addEventListener('deviceorientation', tilt);
+      setTimeout(() => { if (!sensing) $('co').innerHTML = T('No sensor data. Use the slider.', 'Không có dữ liệu cảm biến, hãy dùng thanh trượt.'); }, 1500);
+    } catch (e) { $('co').innerHTML = T('Sensor unavailable. Use the slider.', 'Không dùng được cảm biến, hãy dùng thanh trượt.'); }
+  });
+  $('ang').addEventListener('input', () => { window.removeEventListener('deviceorientation', tilt); live(); });
+  $('l1').addEventListener('click', () => { a1 = +$('ang').value; height(); });
+  $('l2').addEventListener('click', () => { a2 = +$('ang').value; height(); });
+  ['d', 'eye'].forEach((i) => $(i).addEventListener('input', height));
+  live(); height();
+
+  /* 2. Polygon area */
+  let pts = [], drag = -1;
+  const cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const on = (a, b, p) => cr(a, b, p) === 0 && (p[0] - a[0]) * (p[0] - b[0]) <= 0 && (p[1] - a[1]) * (p[1] - b[1]) <= 0;
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const crossing = () => pts.some((a, i) => pts.some((c, j) => {
+    const k = pts.length, b = pts[(i + 1) % k], d = pts[(j + 1) % k];
+    if (i === j) return false;
+    if (j !== (i + 1) % k && on(a, b, c)) return true;
+    return cr(a, b, c) * cr(a, b, d) < 0 && cr(c, d, a) * cr(c, d, b) < 0;
+  }));
+  function ears() {
+    const sg = Math.sign(pts.reduce((t, p, i) => { const q = pts[(i + 1) % pts.length]; return t + p[0] * q[1] - q[0] * p[1]; }, 0));
+    if (!sg || crossing()) return null;
+    const id = pts.map((p, i) => i), res = [];
+    while (id.length > 3) {
+      const i = id.findIndex((v, i) => {
+        const t = [id[(i + id.length - 1) % id.length], v, id[(i + 1) % id.length]], [a, b, c] = t.map((j) => pts[j]);
+        return cr(a, b, c) * sg > 0 && !id.some((j) => !t.includes(j) && [cr(a, b, pts[j]), cr(b, c, pts[j]), cr(c, a, pts[j])].every((x) => x * sg >= 0));
+      });
+      if (i < 0) return null;
+      res.push([id[(i + id.length - 1) % id.length], id[i], id[(i + 1) % id.length]]);
+      id.splice(i, 1);
+    }
+    return [...res, id];
+  }
+  function plot() {
+    let g = '';
+    for (let i = 0; i <= 20; i++) g += line([i, 0], [i, 20], 'var(--border)', 0.05) + line([0, i], [20, i], 'var(--border)', 0.05);
+    const tri = pts.length >= 3 ? ears() : null, ang = pts.map(() => 0);
+    let rows = '', sum = 0;
+    if (pts.length) g += `<polygon points="${pts.join(' ')}" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width=".15"/>`;
+    (tri || []).forEach((t, k) => {
+      const v = t.map((i) => pts[i]), s = [dist(v[1], v[2]), dist(v[0], v[2]), dist(v[0], v[1])];
+      const A = s.map((a, i) => { const b = s[(i + 1) % 3], c = s[(i + 2) % 3]; return Math.acos(Math.max(-1, Math.min(1, (b * b + c * c - a * a) / (2 * b * c)))) / R; });
+      A.forEach((x, i) => (ang[t[i]] += x));
+      const p = (s[0] + s[1] + s[2]) / 2, S = Math.sqrt(Math.max(0, p * (p - s[0]) * (p - s[1]) * (p - s[2])));
+      sum += S;
+      g += `<polygon points="${v.join(' ')}" fill="none" stroke="var(--accent)" stroke-width=".07" stroke-dasharray=".3"/>` + text((v[0][0] + v[1][0] + v[2][0]) / 3, (v[0][1] + v[1][1] + v[2][1]) / 3, 'T' + (k + 1), 0.8, 'var(--accent)');
+      rows += `<tr><td><b>T${k + 1}</b> (${t.map((i) => 'ABCDE'[i]).join('')})</td><td>${s.map(n).join('; ')}<br>${A.map((x) => n(x) + '°').join('; ')}</td><td>p = ${n(p)}<br>S = √(${n(p)}·${n(p - s[0])}·${n(p - s[1])}·${n(p - s[2])}) = <b>${n(S)}</b></td></tr>`;
+    });
+    pts.forEach((p, i) => {
+      const q = pts[(i + 1) % pts.length];
+      if (pts.length > 2) g += text((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, n(dist(p, q)), 0.65);
+      g += `<circle cx="${p[0]}" cy="${p[1]}" r=".35" fill="var(--accent)"/>` + text(p[0] + 0.6, p[1] - 0.4, 'ABCDE'[i], 0.9);
+    });
+    $('gs').innerHTML = g;
+    $('go').innerHTML = tri ? `<div class="x-big">${T('Total area = ' + n(sum) + ' m²', 'Tổng diện tích')}</div><p>${ang.map((x, i) => `∠${'ABCDE'[i]} = ${n(x)}°`).join(', ')}</p><div class="x-wrap"><table><tr><td>${T('Triangle', 'Tam giác')}</td><td>${T('Sides (m), angles', 'Cạnh, góc')}</td><td>${T('Heron', 'Công thức Hê-rông')}</td></tr>${rows}</table></div>`
+      : pts.length < 3 ? T('Place at least 3 points.', 'Đặt ít nhất 3 điểm.') : T('Edges cross or points are collinear. Drag a corner.', 'Các cạnh cắt nhau hoặc điểm thẳng hàng, hãy kéo lại đỉnh.');
+  }
+  const snap = (e) => at($('gs'), e).map((v) => Math.max(0, Math.min(20, Math.round(v))));
+  $('gs').addEventListener('pointerdown', (e) => {
+    const raw = at($('gs'), e), p = snap(e);
+    drag = pts.findIndex((q) => dist(q, raw) < 1);
+    if (drag < 0 && pts.length < 5 && !pts.some((q) => dist(q, p) === 0)) drag = pts.push(p) - 1;
+    $('gs').setPointerCapture(e.pointerId); plot();
+  });
+  $('gs').addEventListener('pointermove', (e) => { const p = snap(e); if (drag >= 0 && !pts.some((q, i) => i !== drag && dist(q, p) === 0)) { pts[drag] = p; plot(); } });
+  ['pointerup', 'pointercancel'].forEach((t) => $('gs').addEventListener(t, () => (drag = -1)));
+  $('undo').addEventListener('click', () => { pts.pop(); plot(); });
+  $('reset').addEventListener('click', () => { pts = []; plot(); });
+  plot();
+
+  /* 3. Shooting angle */
+  const shot = (x, y) => { const b = Math.hypot(x - 30.34, y), c = Math.hypot(x - 37.66, y); return [b, c, Math.acos(Math.max(-1, Math.min(1, (b * b + c * c - 7.32 ** 2) / (2 * b * c)))) / R]; };
+  const tone = (a) => (a >= 30 ? '#16a34a' : a >= 15 ? '#f59e0b' : '#dc2626');
+  let heat = '';
+  for (let x = 0; x < 68; x += 2) for (let y = 0; y < 52; y += 2) heat += `<rect x="${x}" y="${y}" width="2" height="2" fill="${tone(shot(x + 1, y + 1)[2])}" opacity=".28"/>`;
+  function pitch() {
+    const x = +$('px').value, y = +$('py').value, [b, c, a] = shot(x, y);
+    const box = (X, w, h) => `<rect x="${X}" y="0" width="${w}" height="${h}" fill="none" stroke="currentColor" stroke-width=".25"/>`;
+    $('ss').innerHTML = heat + box(0, 68, 52.5) + box(13.84, 40.32, 16.5) + box(24.84, 18.32, 5.5) +
+      `<polygon points="30.34,0 37.66,0 ${x},${y}" fill="${tone(a)}" opacity=".7"/>` + line([30.34, 0], [37.66, 0], 'currentColor', 1.2) + text(x, y + 1, '⚽', 3.5);
+    $('so').innerHTML = `<div class="x-big" style="color:${tone(a)}">θ = ${n(a)}°</div>${a >= 30 ? T('Great chance', 'Cơ hội rất tốt') : a >= 15 ? T('Fair chance', 'Cơ hội trung bình') : T('Narrow angle', 'Góc hẹp')}<div class="math-box">cos θ = (b² + c² − 7.32²) / 2bc<br>b = ${n(b)} m, c = ${n(c)} m<br>cos θ = ${Math.cos(a * R).toFixed(4)} ⇒ θ = ${n(a)}°</div>` + T('Green ≥ 30°, amber 15° to 30°, red below 15°. A wider angle shows more of the goal.', 'Xanh: tốt, vàng: trung bình, đỏ: hẹp. Góc càng lớn càng thấy nhiều khung thành.');
+  }
+  let kick = false;
+  const move = (e) => { const [x, y] = at($('ss'), e); $('px').value = x; $('py').value = y; pitch(); };
+  $('ss').addEventListener('pointerdown', (e) => { kick = true; $('ss').setPointerCapture(e.pointerId); move(e); });
+  $('ss').addEventListener('pointermove', (e) => kick && move(e));
+  ['pointerup', 'pointercancel'].forEach((t) => $('ss').addEventListener(t, () => (kick = false)));
+  ['px', 'py'].forEach((i) => $(i).addEventListener('input', pitch));
+  pitch();
+
+  /* 4. Storm Navigator */
+  let time = 0, score = 0, combo = 0, clock, wait, quest;
+  const lane = [50, 150, 250];
+  const hud = () => { $('hud').innerHTML = T(`⏱ ${time}s ⭐ ${score} 🔥 ${combo} 🏆 ${load('x-storm-high')}`, 'Thời gian, điểm, chuỗi đúng, kỷ lục'); };
+  const sea = (ship, marks = '') => { $('sea').innerHTML = '<rect width="300" height="220" rx="14" fill="#0e7490"/>' + lane.map((x, i) => text(x, 28, 'ABC'[i], 18, '#fff')).join('') + marks + text(0, 0, '🚢', 34).replace('<text', `<text style="transform:translate(${lane[ship]}px,190px);transition:transform .4s"`); };
+  function question() {
+    const type = rnd(0, 2), b = rnd(3, 9), c = rnd(3, 9);
+    if (type === 0) {
+      const A = [60, 120][rnd(0, 1)], f = (sg) => n(Math.sqrt(b * b + c * c + sg * b * c)) + ' km', g = A === 60 ? -1 : 1;
+      return [T(`Reefs are ${b} km and ${c} km away, ${A}° apart. Distance between them?`, 'Khoảng cách giữa hai bãi đá?'), [f(g), f(-g), b + c + ' km']];
+    }
+    if (type === 1) return [T(`Safe distance: a = ${b} km, A = 30°, B = 90°. Find b.`, 'Tính khoảng cách an toàn b.'), [2 * b + ' km', b / 2 + ' km', 3 * b + ' km']];
+    const [x, y, z, ang] = [[3, 5, 7, 120], [5, 8, 7, 60], [3, 4, 5, 90]][rnd(0, 2)];
+    return [T(`Sides ${x}, ${y}, ${z}. Steering angle opposite side ${z}?`, 'Góc lái đối diện cạnh cuối cùng?'), [ang + '°', ...[120, 60, 90, 45].filter((v) => v !== ang).slice(0, 2).map((v) => v + '°')]];
+  }
+  function turn() {
+    quest = question();
+    const right = quest[1][0], opts = mix(quest[1]);
+    sea(1);
+    $('sq').innerHTML = `<p><b>${quest[0]}</b></p><div class="row">${opts.map((o, i) => `<button type="button" class="btn btn-secondary" data-i="${i}">${'ABC'[i]}: ${o}</button>`).join('')}</div>`;
+    const all = [...$('sq').querySelectorAll('button')];
+    all.forEach((btn, i) => btn.addEventListener('click', () => {
+      all.forEach((x) => (x.disabled = true));
+      const ok = opts[i] === right;
+      if (ok) { combo++; score += 10 * combo; } else { combo = 0; time = Math.max(0, time - 5); }
+      sea(1, lane.map((x, j) => text(x, 105, opts[j] === right ? '✅' : '🪨', 30)).join(''));
+      requestAnimationFrame(() => requestAnimationFrame(() => { const s = $('sea').lastElementChild; s.style.transform = `translate(${lane[i]}px,${ok ? 70 : 125}px)`; }));
+      $('sq').insertAdjacentHTML('beforeend', `<p class="x-big">${ok ? T('Safe passage!', 'Vượt an toàn') : T('Reef hit! −5s. Answer: ' + right, 'Va đá ngầm, trừ 5 giây')}</p>`);
+      hud(); wait = setTimeout(turn, 1600);
+    }));
+  }
+  $('go60').addEventListener('click', () => {
+    clearInterval(clock); clearTimeout(wait);
+    time = 60; score = 0; combo = 0; turn(); hud();
+    clock = setInterval(() => {
+      time = Math.max(0, time - 1); hud();
+      if (time) return;
+      clearInterval(clock); clearTimeout(wait);
+      if (score > load('x-storm-high')) save('x-storm-high', score);
+      hud(); $('sq').innerHTML = `<p class="x-big">${T('Voyage over! Score ' + score, 'Kết thúc hải trình')}</p>`;
+    }, 1000);
+  });
+  sea(1); time = 60; hud();
+
+  /* 5. Formula Match */
+  const pairs = [['SSS: find an angle', 'Biết 3 cạnh', 'cos A = (b² + c² − a²) / 2bc'], ['SAS: find a side', 'Hai cạnh, góc xen giữa', 'a² = b² + c² − 2bc·cos A'], ['ASA: find a side', 'Hai góc, một cạnh', 'b = a·sin B / sin A'], ['Find R', 'BK ngoại tiếp', 'R = a / (2 sin A)'], ['Find r', 'BK nội tiếp', 'r = S / p'], ['Supplementary angle', 'Góc bù', 'cos(180° − α) = −cos α'], ['Area from 3 sides', 'Diện tích, 3 cạnh', 'S = √(p(p−a)(p−b)(p−c))'], ['Area from SAS', 'Diện tích, 2 cạnh 1 góc', 'S = ½bc·sin A']];
+  let first = null, found = 0, start = 0, ticker, busy = false;
+  const best = () => { const v = load('x-match-best'); return v ? v + 's' : '--'; };
+  const clockText = (s) => { $('mt').innerHTML = T(`⏱ ${s}s 🏆 ${best()}`, 'Thời gian và kỷ lục'); };
+  let later;
+  function deal() {
+    clearInterval(ticker); clearTimeout(later);
+    first = null; found = 0; start = 0; busy = false; $('ml').innerHTML = T('Match each clue with its formula.', 'Ghép dữ kiện với công thức.'); clockText(0);
+    $('board').innerHTML = mix(pairs.flatMap((p, i) => [[i, T(p[0], p[1])], [i, p[2]]])).map(([i, t]) => `<button type="button" class="x-card" data-p="${i}">${t}</button>`).join('');
+  }
+  $('board').addEventListener('click', (e) => {
+    const card = e.target.closest('.x-card');
+    if (!card || busy || card === first || card.classList.contains('ok')) return;
+    if (!start) { start = Date.now(); ticker = setInterval(() => clockText(Math.floor((Date.now() - start) / 1000)), 500); }
+    card.classList.add('on');
+    if (!first) { first = card; return; }
+    const prev = first; first = null;
+    if (prev.dataset.p === card.dataset.p) {
+      [prev, card].forEach((c) => { c.classList.remove('on'); c.classList.add('ok'); });
+      const p = pairs[card.dataset.p];
+      if (!found) $('ml').innerHTML = '';
+      $('ml').insertAdjacentHTML('beforeend', `<p>✅ <b>${p[0]}</b>: ${p[2]}</p>`);
+      if (++found === pairs.length) {
+        clearInterval(ticker);
+        const s = Math.max(1, Math.round((Date.now() - start) / 1000));
+        if (!load('x-match-best') || s < load('x-match-best')) save('x-match-best', s);
+        clockText(s); $('ml').insertAdjacentHTML('afterbegin', `<p class="x-big">${T('All matched in ' + s + 's!', 'Ghép đúng tất cả')}</p>`);
+      }
+    } else { busy = true; later = setTimeout(() => { prev.classList.remove('on'); card.classList.remove('on'); busy = false; }, 700); }
+  });
+  $('deal').addEventListener('click', deal);
+  deal();
+})();
+</script>
 </body>
 </html>
