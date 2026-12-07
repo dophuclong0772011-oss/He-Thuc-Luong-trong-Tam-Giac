@@ -5396,7 +5396,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
 
   <!-- ==================== FLOATING TAKO-STYLE AI TUTOR ==================== -->
   <div class="ai-fab-wrap" id="aiFabWrap">
-    <button type="button" class="ai-tip" id="aiTip">✨ Hỏi David giải toán<small>Ngắn gọn • Dễ hiểu</small></button>
+    <button type="button" class="ai-tip" id="aiTip">✨ Hỏi David giải toán<small>Toán Lớp 1 → Lớp 10</small></button>
     <button type="button" class="ai-fab" id="aiFab" aria-label="Mở trợ lý AI giải toán" aria-expanded="false" title="Hỏi David giải toán">
       <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
         <path d="M18 4L31 27.5H5L18 4Z" fill="rgba(255,255,255,0.22)" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
@@ -5421,8 +5421,8 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
           </svg>
         </div>
         <div>
-          <div class="ai-name">David • Trợ lý Toán 10</div>
-          <div class="ai-mode-badge" id="aiModeBadge">🟢 Tự giải trước • ✨ Hỗ trợ Gemini</div>
+          <div class="ai-name">David • Trợ lý Toán 1 → 10</div>
+          <div class="ai-mode-badge" id="aiModeBadge">🟢 Tự giải Toán 1–10 • Hỗ trợ Gemini</div>
         </div>
       </div>
       <div class="ai-head-btns">
@@ -5435,7 +5435,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     <!-- Optional Gemini Fallback Config (only called when David doesn't know) -->
     <div class="ai-cfg" id="aiCfg" hidden>
       <strong>✨ Cài đặt Gemini dự phòng (Chỉ dùng khi David không biết)</strong>
-      <p class="ai-cfg-note"><b>David luôn tự giải nhanh &amp; ngắn gọn trước</b> (miễn phí, chạy cả khi offline). Chỉ khi gặp câu hỏi khó ngoài bộ giải, David mới tự động gọi <b>Gemini</b> hỗ trợ. Dán Gemini API Key miễn phí (lấy tại <i>aistudio.google.com</i>) — chỉ lưu riêng trên máy bạn.</p>
+      <p class="ai-cfg-note"><b>David tự giải offline hầu hết chương trình Toán từ Lớp 1 đến Lớp 10</b>. Chỉ khi gặp bài tự luận quá dài hoặc ngoài bộ giải, David mới chuyển sang <b>Gemini</b>. Dán Gemini API Key miễn phí (tại <i>aistudio.google.com</i>) — chỉ lưu riêng trên máy bạn.</p>
       <div class="ai-cfg-row">
         <input type="password" id="aiKeyIn" placeholder="Dán Gemini API Key (AIza...)" autocomplete="off" />
         <select id="aiModelSel" aria-label="Chọn mô hình Gemini">
@@ -5453,22 +5453,23 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     <div class="ai-msgs" id="aiMsgs" aria-live="polite"></div>
 
     <div class="ai-chips" id="aiChips" aria-label="Gợi ý câu hỏi nhanh">
-      <button type="button" class="ai-chip" data-prompt="b=8, c=10, S=20√3 và góc A tù. Tính a, R">🔥 Bài ngược góc tù</button>
-      <button type="button" class="ai-chip" data-prompt="a=13, b=14, c=15 tính S, R, r">📐 SSS: 13-14-15</button>
-      <button type="button" class="ai-chip" data-prompt="Đo chiều cao tháp từ 2 điểm cách 40m, góc nâng 30° và 60°, tầm mắt 1.6m">🗼 Đo tháp 2 điểm</button>
-      <button type="button" class="ai-chip" data-prompt="Cho b^2 + c^2 - a^2 = bc. Tính góc A">🧠 Đại số → Góc</button>
-      <button type="button" class="ai-chip" data-prompt="Cho cos A = -3/5 tính sin A, tan A">🧮 Từ cos tìm sin</button>
-      <button type="button" class="ai-chip" data-prompt="Cho tôi 1 bài nâng cao">⚡ Sinh bài nâng cao</button>
-      <button type="button" class="ai-chip" data-prompt="Khi nào dùng định lý Cosin hay Sin?">💡 Mẹo chọn công thức</button>
+      <button type="button" class="ai-chip" data-prompt="Menu Toán 1 đến 10">📚 Xem tất cả dạng Toán 1–10</button>
+      <button type="button" class="ai-chip" data-prompt="2/3 + 1/4 * 2/5">🔢 Phân số (L4–6)</button>
+      <button type="button" class="ai-chip" data-prompt="ƯCLN và BCNN của 24 và 36">🧩 ƯCLN / BCNN (L6)</button>
+      <button type="button" class="ai-chip" data-prompt="2x + y = 5 và x - y = 1">⚙️ Hệ PT 2 ẩn (L9)</button>
+      <button type="button" class="ai-chip" data-prompt="x^2 - 5x + 6 <= 0">📊 BPT bậc 2 (L10)</button>
+      <button type="button" class="ai-chip" data-prompt="y = x^2 - 4x + 3">📈 Khảo sát Parabol (L10)</button>
+      <button type="button" class="ai-chip" data-prompt="b=8, c=10, S=20√3 và góc A tù. Tính a, R">📐 Hệ thức lượng (L10)</button>
+      <button type="button" class="ai-chip" data-prompt="A(1, 2), B(4, 6), C(5, 0)">🧭 Tọa độ Oxy (L10)</button>
+      <button type="button" class="ai-chip" data-prompt="khai triển (x + 2)^4">✨ Nhị thức Newton (L10)</button>
     </div>
 
     <div class="ai-foot">
       <button type="button" class="ai-mic" id="aiVoiceBtn" title="Nói câu hỏi bằng giọng nói">🎙️</button>
-      <textarea class="ai-in" id="aiIn" rows="1" placeholder="Hỏi David bất kỳ phép tính, phương trình hay bài Toán 10 nào... (VD: 1+1, x^2-5x+6=0, b=5 c=8 A=60°)"></textarea>
+      <textarea class="ai-in" id="aiIn" rows="1" placeholder="Hỏi bất kỳ bài Toán nào từ Lớp 1 → 10... (VD: 1+1, 2/3+1/4, 2x+y=5; x-y=1, y=x^2-4x+3, b=5 c=8 A=60°)"></textarea>
       <button type="button" class="ai-send" id="aiSendBtn" aria-label="Gửi câu hỏi">➤</button>
     </div>
   </aside>
-
 
 <script>
 (() => {
@@ -5508,6 +5509,16 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const gcd = (a, b) => { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); while (b) { [a, b] = [b, a % b]; } return a || 1; };
+  const lcm = (a, b) => (a && b ? Math.abs(Math.round(a) * Math.round(b)) / gcd(a, b) : 0);
+  const fact = (n) => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
+  const comb = (n, k) => {
+    if (k < 0 || k > n) return 0;
+    if (k === 0 || k === n) return 1;
+    k = Math.min(k, n - k);
+    let r = 1;
+    for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i;
+    return Math.round(r);
+  };
 
   function escHtml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -5527,26 +5538,1151 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   function updateModeUI() {
     const hasKey = !!getApiKey();
     modeBadge.classList.toggle('live', hasKey);
-    modeBadge.textContent = hasKey ? '🟢 David tự giải • ✨ Gemini sẵn sàng' : '🟢 David tự giải • Hỗ trợ Gemini';
+    modeBadge.textContent = hasKey ? '🟢 Toán 1–10 • ✨ Gemini sẵn sàng' : '🟢 Tự giải Toán 1–10 • Hỗ trợ Gemini';
     if (keyIn) keyIn.value = hasKey ? '••••••••••••••' : '';
     if (modelSel) modelSel.value = getModel();
   }
 
-  /* ==================== 1. SAFE GENERAL MATH EXPRESSION EVALUATOR ==================== */
+  function extractNums(text) {
+    return [...text.replace(/(\d),(\d)/g, '$1.$2').matchAll(/[+-]?\d+(?:\.\d+)?/g)]
+      .map((m) => parseFloat(m[0]))
+      .filter(Number.isFinite);
+  }
+
+  function extractPositiveNums(text) {
+    return [...text.replace(/(\d),(\d)/g, '$1.$2').matchAll(/\b\d+(?:\.\d+)?\b/g)]
+      .map((m) => parseFloat(m[0]))
+      .filter((v) => Number.isFinite(v) && v > 0);
+  }
+
+  /* ==================== A. UNIT CONVERTER (LỚP 1–6) ==================== */
+  function tryUnitConvert(raw) {
+    const low = raw.toLowerCase().trim();
+    if (!/(đổi|ra|sang|bằng bao nhiêu|bằng mấy|=)/.test(low)) return null;
+
+    const groups = [
+      {
+        name: 'Độ dài',
+        units: { km: 1000, hm: 100, dam: 10, m: 1, mét: 1, met: 1, dm: 0.1, cm: 0.01, mm: 0.001 }
+      },
+      {
+        name: 'Khối lượng',
+        units: { tấn: 1000000, tan: 1000000, tạ: 100000, ta: 100000, yến: 10000, yen: 10000, kg: 1000, hg: 100, dag: 10, g: 1, gam: 1, mg: 0.001 }
+      },
+      {
+        name: 'Thời gian',
+        units: { ngày: 86400, ngay: 86400, giờ: 3600, gio: 3600, h: 3600, phút: 60, phut: 60, p: 60, giây: 1, giay: 1, s: 1 }
+      },
+      {
+        name: 'Diện tích',
+        units: { 'km2': 1e6, 'km²': 1e6, ha: 1e4, hecta: 1e4, 'm2': 1, 'm²': 1, 'dm2': 0.01, 'dm²': 0.01, 'cm2': 1e-4, 'cm²': 1e-4, 'mm2': 1e-6, 'mm²': 1e-6 }
+      },
+      {
+        name: 'Thể tích / Dung tích',
+        units: { 'm3': 1e6, 'm³': 1e6, 'dm3': 1000, 'dm³': 1000, lít: 1000, lit: 1000, l: 1000, 'cm3': 1, 'cm³': 1, ml: 1 }
+      }
+    ];
+
+    // Check compound or single conversion like "2 giờ 30 phút ra phút" or "2.5 km sang m"
+    const splitMatch = low.match(/(.+?)\s+(?:đổi\s*)?(?:ra|sang|bằng\s*(?:bao\s*nhiêu|mấy)|=\s*\?*)\s*([a-zA-ZÀ-ỹ²³0-9]+)\s*\??$/i);
+    if (!splitMatch) return null;
+    const lhs = splitMatch[1].replace(/^đổi\s+/i, '').trim();
+    const targetKey = splitMatch[2].trim();
+
+    for (const grp of groups) {
+      if (!(targetKey in grp.units)) continue;
+      const unitNames = Object.keys(grp.units).sort((a, b) => b.length - a.length);
+      const uPat = unitNames.map((u) => u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+      const pairRe = new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*(${uPat})(?=$|[^a-zA-ZÀ-ỹ²³0-9])`, 'gi');
+      const matches = [...lhs.matchAll(pairRe)];
+      if (!matches.length) continue;
+
+      let baseSum = 0;
+      const partsDesc = [];
+      for (const m of matches) {
+        const val = parseFloat(m[1].replace(',', '.'));
+        const u = m[2].toLowerCase();
+        if (!(u in grp.units)) return null;
+        baseSum += val * grp.units[u];
+        partsDesc.push(`${fmtClean(val)} ${u}`);
+      }
+      const res = baseSum / grp.units[targetKey];
+      return {
+        matched: true,
+        html: `
+          <span class="ai-src-tag">⚡ David • Đổi đơn vị (${grp.name})</span><br>
+          <strong>🔄 Quy đổi đơn vị đo:</strong>
+          <div class="ai-math">${partsDesc.join(' + ')} = <b>${fmtClean(res)} ${escHtml(targetKey)}</b></div>
+          <div class="ai-ans">✅ Kết quả: ${fmtClean(res)} ${escHtml(targetKey)}</div>
+        `
+      };
+    }
+    return null;
+  }
+
+  /* ==================== B. GRADE 6 NUMBER THEORY & EXACT FRACTIONS ==================== */
+  function factorize(n) {
+    const res = [];
+    let x = n;
+    for (let d = 2; d * d <= x; d++) {
+      let cnt = 0;
+      while (x % d === 0) { x /= d; cnt++; }
+      if (cnt) res.push([d, cnt]);
+    }
+    if (x > 1) res.push([x, 1]);
+    return res;
+  }
+
+  function tryNumberTheory(raw) {
+    const low = raw.toLowerCase();
+
+    // 1. Remainder division: "17 chia 5 dư mấy"
+    const mRem = low.match(/(\d+)\s*(?:chia|:|÷|\/)\s*(\d+)\s*(?:dư|có số dư)/i);
+    if (mRem) {
+      const a = parseInt(mRem[1], 10), b = parseInt(mRem[2], 10);
+      if (b === 0) return { matched: true, html: `<span class="ai-src-tag">⚡ David • Số học</span><br><strong>⚠️ Không thể chia cho 0!</strong>` };
+      const q = Math.floor(a / b), r = a % b;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Phép chia có dư (Lớp 3–6)</span><br><strong>🔢 Chia ${a} cho ${b}:</strong><div class="ai-math">${a} = ${b} × <b>${q}</b> + <b>${r}</b></div><div class="ai-ans">✅ Thương = ${q} | Số dư = ${r}</div>`
+      };
+    }
+
+    // 2. Prime check
+    if (/(số nguyên tố|nguyên tố không|is prime)/i.test(low) && !/phân tích|thừa số/i.test(low)) {
+      const nums = [...raw.matchAll(/\b\d+\b/g)].map((m) => parseInt(m[0], 10));
+      if (nums.length === 1) {
+        const n = nums[0];
+        if (n > 1e12) return null;
+        const fac = n >= 2 ? factorize(n) : [];
+        const isP = n >= 2 && fac.length === 1 && fac[0][1] === 1;
+        const facStr = fac.map(([p, e]) => (e > 1 ? `${p}^${e}` : `${p}`)).join(' · ');
+        return {
+          matched: true,
+          html: `<span class="ai-src-tag">⚡ David • Số học Lớp 6</span><br><strong>🔍 Kiểm tra số nguyên tố (${n}):</strong><div class="ai-math">${n < 2 ? `${n} không phải số nguyên tố (cũng không phải hợp số).` : isP ? `${n} chỉ chia hết cho 1 và chính nó ⇒ <b>Là số nguyên tố</b>.` : `${n} = ${facStr} ⇒ <b>Là hợp số</b> (không phải số nguyên tố).`}</div><div class="ai-ans">${isP ? `✅ ${n} LÀ số nguyên tố` : `❌ ${n} KHÔNG phải số nguyên tố`}</div>`
+        };
+      }
+    }
+
+    // 3. Prime factorization
+    if (/(phân tích.*thừa số nguyên tố|thừa số nguyên tố)/i.test(low)) {
+      const nums = [...raw.matchAll(/\b\d+\b/g)].map((m) => parseInt(m[0], 10));
+      if (nums.length >= 1 && nums[0] >= 2 && nums[0] <= 1e12) {
+        const n = nums[0];
+        const fac = factorize(n);
+        const sup = (e) => String(e).replace(/0/g, '⁰').replace(/1/g, '¹').replace(/2/g, '²').replace(/3/g, '³').replace(/4/g, '⁴').replace(/5/g, '⁵').replace(/6/g, '⁶').replace(/7/g, '⁷').replace(/8/g, '⁸').replace(/9/g, '⁹');
+        const str = fac.map(([p, e]) => (e > 1 ? `${p}${sup(e)}` : `${p}`)).join(' · ');
+        const divCnt = fac.reduce((acc, [, e]) => acc * (e + 1), 1);
+        return {
+          matched: true,
+          html: `<span class="ai-src-tag">⚡ David • Số học Lớp 6</span><br><strong>🧩 Phân tích ${n} ra thừa số nguyên tố:</strong><div class="ai-math">${n} = <b>${str}</b><br>• Tổng số ước nguyên dương của ${n}: ${divCnt} ước</div><div class="ai-ans">✅ ${n} = ${str}</div>`
+        };
+      }
+    }
+
+    // 4. Divisors (Ước của N)
+    if (/(tìm ước|tập ước|các ước|ước của)/i.test(low) && !/(ưcln|ước chung|bcnn)/i.test(low)) {
+      const nums = [...raw.matchAll(/\b\d+\b/g)].map((m) => parseInt(m[0], 10));
+      if (nums.length === 1 && nums[0] >= 1 && nums[0] <= 100000) {
+        const n = nums[0], divs = [];
+        for (let i = 1; i * i <= n; i++) {
+          if (n % i === 0) { divs.push(i); if (i * i !== n) divs.push(n / i); }
+        }
+        divs.sort((a, b) => a - b);
+        return {
+          matched: true,
+          html: `<span class="ai-src-tag">⚡ David • Số học Lớp 6</span><br><strong>📋 Tập hợp các ước nguyên dương của ${n}:</strong><div class="ai-math">Ư(${n}) = { ${divs.join('; ')} }<br>• Tổng cộng có <b>${divs.length}</b> ước tự nhiên.</div><div class="ai-ans">✅ Ư(${n}) có ${divs.length} phần tử</div>`
+        };
+      }
+    }
+
+    // 5. GCD & LCM (ƯCLN, BCNN)
+    if (/(ưcln|ucln|bcnn|ước chung lớn nhất|bội chung nhỏ nhất|gcd|lcm)/i.test(low)) {
+      const nums = [...raw.matchAll(/\b\d+\b/g)].map((m) => parseInt(m[0], 10)).filter((v) => v > 0);
+      if (nums.length >= 2) {
+        const g = nums.reduce((a, b) => gcd(a, b));
+        const l = nums.reduce((a, b) => lcm(a, b));
+        const facts = nums.slice(0, 4).map((x) => `${x} = ${factorize(x).map(([p, e]) => (e > 1 ? `${p}^${e}` : `${p}`)).join('·') || x}`);
+        return {
+          matched: true,
+          html: `
+            <span class="ai-src-tag">⚡ David • Số học Lớp 6</span><br>
+            <strong>🧩 ƯCLN và BCNN của (${nums.join('; ')}):</strong>
+            <div class="ai-math">
+              • Phân tích: ${facts.join(' | ')}<br>
+              • ƯCLN(${nums.join('; ')}) = <b>${g}</b><br>
+              • BCNN(${nums.join('; ')}) = <b>${l}</b>
+            </div>
+            <div class="ai-ans">✅ ƯCLN = ${g} | BCNN = ${l}</div>
+          `
+        };
+      }
+    }
+
+    // 6. Simplify single fraction ("rút gọn 24/36")
+    const mSimp = low.match(/rút\s*gọn\s*(?:phân\s*số\s*)?([+-]?\d+)\s*\/\s*([+-]?\d+)/i);
+    if (mSimp) {
+      let a = parseInt(mSimp[1], 10), b = parseInt(mSimp[2], 10);
+      if (b === 0) return { matched: true, html: `<span class="ai-src-tag">⚡ David</span><br><strong>⚠️ Mẫu số không thể bằng 0!</strong>` };
+      if (b < 0) { a = -a; b = -b; }
+      const g = gcd(a, b), na = a / g, nb = b / g;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Phân số (Lớp 4–6)</span><br><strong>✂️ Rút gọn phân số ${a}/${b}:</strong><div class="ai-math">Chia cả tử và mẫu cho ƯCLN(${Math.abs(a)}, ${b}) = ${g}:<br>${a}/${b} = <b>${nb === 1 ? na : `${na}/${nb}`}</b> ≈ ${fmtClean(na / nb)}</div><div class="ai-ans">✅ Phân số tối giản: ${nb === 1 ? na : `${na}/${nb}`}</div>`
+      };
+    }
+
+    return null;
+  }
+
+  /* ==================== C. EXACT RATIONAL FRACTION ARITHMETIC (LỚP 4–7) ==================== */
+  function tryExactFractionExpr(raw) {
+    let s = raw.trim()
+      .replace(/^(hãy\s+|tính(\s+nhanh|\s+phân\s*số)?\s*:?\s*)/i, '')
+      .replace(/\s*[?=]+\s*$/g, '')
+      .replace(/\s*(bằng\s*(mấy|bao\s*nhiêu)|là\s*(mấy|bao\s*nhiêu))\s*$/gi, '')
+      .replace(/\s*[?=]+\s*$/g, '')
+      .replace(/[−–—]/g, '-')
+      .replace(/[×·]/g, '*')
+      .replace(/[÷:]/g, '/')
+      .trim();
+
+    if (!s.includes('/')) return null;
+    // Must only contain digits, spaces, +, -, *, /, (, )
+    if (!/^[\d\s+\-*/()]+$/.test(s)) return null;
+
+    const normFrac = (n, d) => {
+      if (d === 0) throw new Error('DIV0');
+      if (d < 0) { n = -n; d = -d; }
+      const g = gcd(n, d);
+      return [n / g, d / g];
+    };
+    const fAdd = ([a, b], [c, d]) => normFrac(a * d + c * b, b * d);
+    const fSub = ([a, b], [c, d]) => normFrac(a * d - c * b, b * d);
+    const fMul = ([a, b], [c, d]) => normFrac(a * c, b * d);
+    const fDiv = ([a, b], [c, d]) => normFrac(a * d, b * c);
+
+    const tokens = [];
+    let i = 0;
+    while (i < s.length) {
+      if (/\s/.test(s[i])) { i++; continue; }
+      if (/\d/.test(s[i])) {
+        let j = i;
+        while (j < s.length && /\d/.test(s[j])) j++;
+        tokens.push({ t: 'num', v: parseInt(s.slice(i, j), 10) });
+        i = j; continue;
+      }
+      if ('+-*/()'.includes(s[i])) { tokens.push({ t: 'op', v: s[i] }); i++; continue; }
+      return null;
+    }
+    if (!tokens.length) return null;
+
+    let pos = 0;
+    const peek = () => tokens[pos] || null;
+    const take = () => tokens[pos++] || null;
+
+    function pExpr() {
+      let v = pTerm();
+      while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+        const op = take().v, r = pTerm();
+        v = op === '+' ? fAdd(v, r) : fSub(v, r);
+      }
+      return v;
+    }
+    function pTerm() {
+      let v = pUnary();
+      while (peek() && peek().t === 'op' && (peek().v === '*' || peek().v === '/')) {
+        const op = take().v, r = pUnary();
+        v = op === '*' ? fMul(v, r) : fDiv(v, r);
+      }
+      return v;
+    }
+    function pUnary() {
+      if (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+        const op = take().v, v = pUnary();
+        return op === '-' ? [-v[0], v[1]] : v;
+      }
+      const tk = peek();
+      if (!tk) throw new Error('EOF');
+      if (tk.t === 'num') { take(); return [tk.v, 1]; }
+      if (tk.t === 'op' && tk.v === '(') {
+        take();
+        const v = pExpr();
+        if (!peek() || peek().t !== 'op' || peek().v !== ')') throw new Error('PAREN');
+        take();
+        return v;
+      }
+      throw new Error('BAD');
+    }
+
+    try {
+      const [num, den] = pExpr();
+      if (pos !== tokens.length || !Number.isSafeInteger(num) || !Number.isSafeInteger(den)) return null;
+      const fracStr = den === 1 ? String(num) : `${num}/${den}`;
+      const decStr = fmtClean(num / den);
+      return {
+        matched: true,
+        html: `
+          <span class="ai-src-tag">⚡ David • Tính phân số (Lớp 4–7)</span><br>
+          <div class="ai-math">${escHtml(s)} = <b>${fracStr}</b>${den !== 1 ? ` ≈ ${decStr}` : ''}</div>
+          <div class="ai-ans">✅ Kết quả tối giản: ${fracStr}${den !== 1 ? ` (≈ ${decStr})` : ''}</div>
+        `
+      };
+    } catch (e) {
+      if (e.message === 'DIV0') return { matched: true, html: `<span class="ai-src-tag">⚡ David</span><br><strong>⚠️ Không thể chia cho 0!</strong>` };
+      return null;
+    }
+  }
+
+  /* ==================== D. GRADE 4–5 CLASSIC WORD PROBLEMS ==================== */
+  function tryElementaryWordProblems(raw) {
+    const low = raw.toLowerCase();
+
+    // 1. Tổng - Hiệu ("tổng hai số là 20, hiệu là 4")
+    if (/tổng/.test(low) && /hiệu/.test(low)) {
+      const mSum = low.match(/tổng[^0-9\-]{0,20}([+-]?\d+(?:[.,]\d+)?)/);
+      const mDif = low.match(/hiệu[^0-9\-]{0,20}([+-]?\d+(?:[.,]\d+)?)/);
+      if (mSum && mDif) {
+        const S = parseFloat(mSum[1].replace(',', '.'));
+        const H = parseFloat(mDif[1].replace(',', '.'));
+        const big = (S + H) / 2, small = (S - H) / 2;
+        return {
+          matched: true,
+          html: `
+            <span class="ai-src-tag">⚡ David • Toán Tổng – Hiệu (Lớp 4)</span><br>
+            <strong>📝 Giải bài toán tìm hai số biết Tổng (${fmtClean(S)}) và Hiệu (${fmtClean(H)}):</strong>
+            <div class="ai-math">
+              1) Số lớn = (Tổng + Hiệu) : 2 = (${fmtClean(S)} + ${fmtClean(H)}) : 2 = <b>${fmtClean(big)}</b><br>
+              2) Số bé = (Tổng − Hiệu) : 2 = (${fmtClean(S)} − ${fmtClean(H)}) : 2 = <b>${fmtClean(small)}</b>
+            </div>
+            <div class="ai-ans">✅ Số lớn = ${fmtClean(big)} | Số bé = ${fmtClean(small)}</div>
+          `
+        };
+      }
+    }
+
+    // 2. Tổng - Tỉ hoặc Hiệu - Tỉ ("tổng là 45 tỉ số 2/3", "hiệu là 18 gấp 3 lần")
+    if ((/tổng/.test(low) || /hiệu/.test(low)) && /(tỉ số|tỷ số|tỉ lệ|gấp\s*\d|bằng\s*\d+\s*\/\s*\d+)/.test(low)) {
+      const isSum = /tổng/.test(low);
+      const mVal = low.match(isSum ? /tổng[^0-9]{0,20}(\d+(?:[.,]\d+)?)/ : /hiệu[^0-9]{0,20}(\d+(?:[.,]\d+)?)/);
+      const mFrac = low.match(/(\d+)\s*\/\s*(\d+)/);
+      const mTimes = low.match(/gấp\s*(\d+(?:[.,]\d+)?)\s*lần/);
+      if (mVal && (mFrac || mTimes)) {
+        const val = parseFloat(mVal[1].replace(',', '.'));
+        let p1 = mFrac ? parseInt(mFrac[1], 10) : parseFloat(mTimes[1].replace(',', '.'));
+        let p2 = mFrac ? parseInt(mFrac[2], 10) : 1;
+        const denom = isSum ? (p1 + p2) : Math.abs(p1 - p2);
+        if (denom > 0) {
+          const part = val / denom;
+          const n1 = part * p1, n2 = part * p2;
+          return {
+            matched: true,
+            html: `
+              <span class="ai-src-tag">⚡ David • Toán ${isSum ? 'Tổng – Tỉ' : 'Hiệu – Tỉ'} (Lớp 4–5)</span><br>
+              <strong>📝 Giải bằng phương pháp vẽ sơ đồ đoạn thẳng:</strong>
+              <div class="ai-math">
+                1) ${isSum ? `Tổng số phần bằng nhau: ${p1} + ${p2} = <b>${denom}</b> phần` : `Hiệu số phần bằng nhau: |${p1} − ${p2}| = <b>${denom}</b> phần`}<br>
+                2) Giá trị 1 phần: ${fmtClean(val)} : ${denom} = <b>${fmtClean(part)}</b><br>
+                3) Số thứ nhất: ${fmtClean(part)} × ${p1} = <b>${fmtClean(n1)}</b> | Số thứ hai: ${fmtClean(part)} × ${p2} = <b>${fmtClean(n2)}</b>
+              </div>
+              <div class="ai-ans">✅ Hai số cần tìm là: ${fmtClean(Math.min(n1, n2))} và ${fmtClean(Math.max(n1, n2))}</div>
+            `
+          };
+        }
+      }
+    }
+
+    // 3. Motion (Quãng đường - Vận tốc - Thời gian)
+    if (/(quãng đường|vận tốc|thời gian)/.test(low) && /(km|m\/s|giờ|phút|km\/h)/.test(low)) {
+      const mS = low.match(/quãng đường[^0-9]{0,16}(\d+(?:[.,]\d+)?)/);
+      const mV = low.match(/vận tốc[^0-9]{0,16}(\d+(?:[.,]\d+)?)/);
+      const mT = low.match(/(?:thời gian|trong)[^0-9]{0,16}(\d+(?:[.,]\d+)?)\s*(giờ|h|phút|giây)?/);
+      const s = mS ? parseFloat(mS[1].replace(',', '.')) : null;
+      const v = mV ? parseFloat(mV[1].replace(',', '.')) : null;
+      let t = mT ? parseFloat(mT[1].replace(',', '.')) : null;
+      const tUnit = mT && mT[2] ? mT[2] : 'giờ';
+      if (t !== null && tUnit === 'phút' && /km\/h/.test(low)) t = t / 60;
+
+      if (s !== null && v !== null && t === null && v > 0) {
+        const resT = s / v;
+        const hrs = Math.floor(resT), mins = Math.round((resT - hrs) * 60);
+        return {
+          matched: true,
+          html: `<span class="ai-src-tag">⚡ David • Toán Chuyển động (Lớp 5)</span><br><strong>🚗 Tính thời gian chuyển động:</strong><div class="ai-math">t = s : v = ${fmtClean(s)} : ${fmtClean(v)} = <b>${fmtClean(resT)} giờ</b>${mins > 0 ? ` (= ${hrs} giờ ${mins} phút)` : ''}</div><div class="ai-ans">✅ Thời gian t = ${fmtClean(resT)} giờ</div>`
+        };
+      }
+      if (v !== null && t !== null && s === null) {
+        const resS = v * t;
+        return {
+          matched: true,
+          html: `<span class="ai-src-tag">⚡ David • Toán Chuyển động (Lớp 5)</span><br><strong>🚗 Tính quãng đường:</strong><div class="ai-math">s = v × t = ${fmtClean(v)} × ${fmtClean(t)} = <b>${fmtClean(resS)}</b></div><div class="ai-ans">✅ Quãng đường s = ${fmtClean(resS)}</div>`
+        };
+      }
+      if (s !== null && t !== null && v === null && t > 0) {
+        const resV = s / t;
+        return {
+          matched: true,
+          html: `<span class="ai-src-tag">⚡ David • Toán Chuyển động (Lớp 5)</span><br><strong>🚗 Tính vận tốc:</strong><div class="ai-math">v = s : t = ${fmtClean(s)} : ${fmtClean(t)} = <b>${fmtClean(resV)}</b></div><div class="ai-ans">✅ Vận tốc v = ${fmtClean(resV)}</div>`
+        };
+      }
+    }
+
+    // 4. Percentage problems ("15 là bao nhiêu % của 60", "biết 25% của nó là 50", "giảm 20% của 500")
+    const mPct1 = low.match(/(\d+(?:[.,]\d+)?)\s*là\s*bao\s*nhiêu\s*(?:%|phần\s*trăm)\s*của\s*(\d+(?:[.,]\d+)?)/);
+    if (mPct1) {
+      const a = parseFloat(mPct1[1].replace(',', '.')), b = parseFloat(mPct1[2].replace(',', '.'));
+      if (b !== 0) {
+        const p = (a / b) * 100;
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Tỉ số phần trăm (Lớp 5)</span><br><strong>💯 Tỉ số phần trăm của ${fmtClean(a)} và ${fmtClean(b)}:</strong><div class="ai-math">(${fmtClean(a)} : ${fmtClean(b)}) × 100% = <b>${fmtClean(p)}%</b></div><div class="ai-ans">✅ Kết quả: ${fmtClean(p)}%</div>` };
+      }
+    }
+    const mPct2 = low.match(/(\d+(?:[.,]\d+)?)\s*%\s*của\s*(?:nó|số đó|một số)\s*(?:là|bằng)\s*(\d+(?:[.,]\d+)?)/);
+    if (mPct2) {
+      const p = parseFloat(mPct2[1].replace(',', '.')), val = parseFloat(mPct2[2].replace(',', '.'));
+      if (p !== 0) {
+        const orig = (val * 100) / p;
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Tỉ số phần trăm (Lớp 5)</span><br><strong>💯 Tìm một số biết ${fmtClean(p)}% của nó là ${fmtClean(val)}:</strong><div class="ai-math">Số đó = ${fmtClean(val)} : ${fmtClean(p)} × 100 = <b>${fmtClean(orig)}</b></div><div class="ai-ans">✅ Số cần tìm là: ${fmtClean(orig)}</div>` };
+      }
+    }
+    const mPctInc = low.match(/(tăng|giảm)\s*(\d+(?:[.,]\d+)?)\s*(?:thêm|đi|lên|xuống)?\s*(\d+(?:[.,]\d+)?)\s*%/);
+    if (mPctInc) {
+      const isInc = mPctInc[1] === 'tăng';
+      const base = parseFloat(mPctInc[2].replace(',', '.')), p = parseFloat(mPctInc[3].replace(',', '.'));
+      const delta = (base * p) / 100, res = isInc ? base + delta : base - delta;
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Phần trăm</span><br><strong>💯 ${isInc ? 'Tăng' : 'Giảm'} ${fmtClean(base)} ${isInc ? 'thêm' : 'đi'} ${fmtClean(p)}%:</strong><div class="ai-math">${fmtClean(base)} ${isInc ? '+' : '−'} ${fmtClean(delta)} = <b>${fmtClean(res)}</b></div><div class="ai-ans">✅ Kết quả: ${fmtClean(res)}</div>` };
+    }
+
+    return null;
+  }
+
+  /* ==================== E. 2D & 3D GEOMETRY (LỚP 3–9) ==================== */
+  function tryBasicGeometry(raw) {
+    const low = raw.toLowerCase();
+    const nums = extractPositiveNums(raw);
+
+    // Hình vuông
+    if (/hình vuông/.test(low) && nums.length >= 1) {
+      const x = nums[0];
+      let side = x;
+      if (/chu vi/.test(low) && !/tính chu vi/.test(low) && /chu vi[^0-9]{0,12}\d/.test(low)) side = x / 4;
+      else if (/diện tích/.test(low) && !/tính diện tích/.test(low) && /diện tích[^0-9]{0,12}\d/.test(low)) side = Math.sqrt(x);
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 3–5)</span><br><strong>🟦 Hình vuông cạnh a = ${fmtClean(side)}:</strong><div class="ai-math">• Chu vi: P = 4a = <b>${fmtClean(4 * side)}</b><br>• Diện tích: S = a² = <b>${fmtClean(side * side)}</b><br>• Đường chéo: d = a√2 ≈ <b>${fmt(side * Math.SQRT2)}</b></div><div class="ai-ans">✅ P = ${fmtClean(4 * side)} | S = ${fmtClean(side * side)}</div>`
+      };
+    }
+
+    // Hình chữ nhật
+    if (/hình chữ nhật/.test(low) && nums.length >= 2) {
+      const [a, b] = nums;
+      const P = 2 * (a + b), S = a * b, d = Math.hypot(a, b);
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 3–8)</span><br><strong>▭ Hình chữ nhật (${fmtClean(a)} × ${fmtClean(b)}):</strong><div class="ai-math">• Chu vi: P = 2·(${fmtClean(a)} + ${fmtClean(b)}) = <b>${fmtClean(P)}</b><br>• Diện tích: S = ${fmtClean(a)} · ${fmtClean(b)} = <b>${fmtClean(S)}</b><br>• Đường chéo: d = √(${fmtClean(a)}² + ${fmtClean(b)}²) ≈ <b>${fmt(d)}</b></div><div class="ai-ans">✅ P = ${fmtClean(P)} | S = ${fmtClean(S)}</div>`
+      };
+    }
+
+    // Hình thang
+    if (/hình thang/.test(low) && nums.length >= 3) {
+      const [a, b, h] = nums;
+      const S = ((a + b) * h) / 2;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 5)</span><br><strong>⏢ Hình thang (đáy ${fmtClean(a)}, ${fmtClean(b)}, cao ${fmtClean(h)}):</strong><div class="ai-math">S = (${fmtClean(a)} + ${fmtClean(b)}) × ${fmtClean(h)} / 2 = <b>${fmtClean(S)}</b></div><div class="ai-ans">✅ Diện tích S = ${fmtClean(S)}</div>`
+      };
+    }
+
+    // Hình bình hành
+    if (/hình bình hành/.test(low) && nums.length >= 2) {
+      const [a, h] = nums;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 4–8)</span><br><strong>▱ Hình bình hành (đáy ${fmtClean(a)}, cao ${fmtClean(h)}):</strong><div class="ai-math">S = a × h = ${fmtClean(a)} × ${fmtClean(h)} = <b>${fmtClean(a * h)}</b></div><div class="ai-ans">✅ Diện tích S = ${fmtClean(a * h)}</div>`
+      };
+    }
+
+    // Hình thoi
+    if (/hình thoi/.test(low) && nums.length >= 2) {
+      const [d1, d2] = nums;
+      const S = (d1 * d2) / 2, side = Math.hypot(d1 / 2, d2 / 2);
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 4–8)</span><br><strong>◇ Hình thoi (2 đường chéo ${fmtClean(d1)} và ${fmtClean(d2)}):</strong><div class="ai-math">• Diện tích: S = (d₁·d₂)/2 = <b>${fmtClean(S)}</b><br>• Cạnh hình thoi: a = √((d₁/2)² + (d₂/2)²) ≈ ${fmt(side)} ⇒ Chu vi ≈ ${fmt(4 * side)}</div><div class="ai-ans">✅ Diện tích S = ${fmtClean(S)}</div>`
+      };
+    }
+
+    // Hình tròn (Lớp 5 & 9)
+    if (/hình tròn/.test(low) && !/phương trình|tâm\s*[a-z]?\(/i.test(low) && nums.length >= 1) {
+      const isDiam = /đường kính/.test(low);
+      const r = isDiam ? nums[0] / 2 : nums[0];
+      const C = 2 * Math.PI * r, S = Math.PI * r * r;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình tròn (Lớp 5–9)</span><br><strong>⚪ Hình tròn (r = ${fmtClean(r)}, d = ${fmtClean(2 * r)}):</strong><div class="ai-math">• Chu vi: C = 2πr = ${fmtClean(2 * r)}π ≈ <b>${fmt(C)}</b><br>• Diện tích: S = πr² = ${fmtClean(r * r)}π ≈ <b>${fmt(S)}</b></div><div class="ai-ans">✅ C ≈ ${fmt(C)} | S ≈ ${fmt(S)}</div>`
+      };
+    }
+
+    // Hình lập phương (Lớp 5 & 7)
+    if (/lập phương/.test(low) && nums.length >= 1) {
+      const a = nums[0];
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình không gian (Lớp 5–7)</span><br><strong>🧊 Hình lập phương cạnh a = ${fmtClean(a)}:</strong><div class="ai-math">• S<sub>xq</sub> = 4a² = <b>${fmtClean(4 * a * a)}</b> | S<sub>tp</sub> = 6a² = <b>${fmtClean(6 * a * a)}</b><br>• Thể tích: V = a³ = <b>${fmtClean(a * a * a)}</b></div><div class="ai-ans">✅ S<sub>tp</sub> = ${fmtClean(6 * a * a)} | V = ${fmtClean(a * a * a)}</div>`
+      };
+    }
+
+    // Hình hộp chữ nhật (Lớp 5 & 7)
+    if (/hộp chữ nhật/.test(low) && nums.length >= 3) {
+      const [a, b, h] = nums;
+      const sxq = 2 * (a + b) * h, stp = sxq + 2 * a * b, V = a * b * h;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình không gian (Lớp 5–7)</span><br><strong>📦 Hình hộp chữ nhật (${fmtClean(a)} × ${fmtClean(b)} × ${fmtClean(h)}):</strong><div class="ai-math">• S<sub>xq</sub> = 2(a+b)h = <b>${fmtClean(sxq)}</b><br>• S<sub>tp</sub> = S<sub>xq</sub> + 2ab = <b>${fmtClean(stp)}</b><br>• Thể tích: V = a·b·h = <b>${fmtClean(V)}</b></div><div class="ai-ans">✅ S<sub>tp</sub> = ${fmtClean(stp)} | V = ${fmtClean(V)}</div>`
+      };
+    }
+
+    // Hình trụ (Lớp 9)
+    if (/hình trụ/.test(low) && nums.length >= 2) {
+      const [r, h] = nums;
+      const sxq = 2 * Math.PI * r * h, stp = sxq + 2 * Math.PI * r * r, V = Math.PI * r * r * h;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình học Lớp 9</span><br><strong>🥫 Hình trụ (r = ${fmtClean(r)}, h = ${fmtClean(h)}):</strong><div class="ai-math">• S<sub>xq</sub> = 2πrh = ${fmtClean(2 * r * h)}π ≈ <b>${fmt(sxq)}</b><br>• S<sub>tp</sub> = 2πr(h+r) = ${fmtClean(2 * r * (h + r))}π ≈ <b>${fmt(stp)}</b><br>• Thể tích: V = πr²h = ${fmtClean(r * r * h)}π ≈ <b>${fmt(V)}</b></div><div class="ai-ans">✅ S<sub>xq</sub> ≈ ${fmt(sxq)} | V ≈ ${fmt(V)}</div>`
+      };
+    }
+
+    // Hình nón (Lớp 9)
+    if (/hình nón/.test(low) && nums.length >= 2) {
+      const [r, h] = nums;
+      const l = Math.hypot(r, h), sxq = Math.PI * r * l, stp = sxq + Math.PI * r * r, V = (Math.PI * r * r * h) / 3;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình học Lớp 9</span><br><strong>🔺 Hình nón (r = ${fmtClean(r)}, h = ${fmtClean(h)}):</strong><div class="ai-math">• Đường sinh: l = √(r² + h²) ≈ <b>${fmt(l)}</b><br>• S<sub>xq</sub> = πrl ≈ <b>${fmt(sxq)}</b> | S<sub>tp</sub> ≈ <b>${fmt(stp)}</b><br>• Thể tích: V = ⅓πr²h ≈ <b>${fmt(V)}</b></div><div class="ai-ans">✅ S<sub>xq</sub> ≈ ${fmt(sxq)} | V ≈ ${fmt(V)}</div>`
+      };
+    }
+
+    // Hình cầu (Lớp 9)
+    if (/hình cầu/.test(low) && nums.length >= 1) {
+      const r = /đường kính/.test(low) ? nums[0] / 2 : nums[0];
+      const S = 4 * Math.PI * r * r, V = (4 / 3) * Math.PI * r * r * r;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình học Lớp 9</span><br><strong>🌐 Hình cầu (R = ${fmtClean(r)}):</strong><div class="ai-math">• Diện tích mặt cầu: S = 4πR² = ${fmtClean(4 * r * r)}π ≈ <b>${fmt(S)}</b><br>• Thể tích: V = (4/3)πR³ ≈ <b>${fmt(V)}</b></div><div class="ai-ans">✅ S ≈ ${fmt(S)} | V ≈ ${fmt(V)}</div>`
+      };
+    }
+
+    // Diện tích tam giác cơ bản (đáy & chiều cao)
+    if (/tam giác/.test(low) && /đáy/.test(low) && /(cao|chiều cao)/.test(low) && nums.length >= 2) {
+      const [a, h] = nums;
+      const S = (a * h) / 2;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hình học (Lớp 5)</span><br><strong>📐 Diện tích tam giác (đáy ${fmtClean(a)}, cao ${fmtClean(h)}):</strong><div class="ai-math">S = (a × h) / 2 = (${fmtClean(a)} × ${fmtClean(h)}) / 2 = <b>${fmtClean(S)}</b></div><div class="ai-ans">✅ Diện tích S = ${fmtClean(S)}</div>`
+      };
+    }
+
+    return null;
+  }
+
+  /* ==================== F. COMBINATORICS & NEWTON BINOMIAL (LỚP 10) ==================== */
+  function tryCombinatorics(raw) {
+    const low = raw.toLowerCase();
+
+    // 1. Binomial expansion: "(x + 2)^4", "(a - b)^3", "(2x - 1)^3"
+    const mBin = raw.match(/\(\s*([+-]?\d*)([a-zA-Z]?)\s*([+-])\s*(\d*)([a-zA-Z]?)\s*\)\s*(?:\^|mũ\s*)(\d)/);
+    if (mBin && (mBin[2] || mBin[5])) {
+      const aCoef = mBin[1] === '' || mBin[1] === '+' ? 1 : mBin[1] === '-' ? -1 : parseInt(mBin[1], 10);
+      const aVar = mBin[2] || '';
+      const sign = mBin[3] === '-' ? -1 : 1;
+      const bCoef = sign * (mBin[4] === '' ? 1 : parseInt(mBin[4], 10));
+      const bVar = mBin[5] || '';
+      const n = parseInt(mBin[6], 10);
+      if (n >= 1 && n <= 6) {
+        const sup = (e) => (e <= 1 ? '' : String(e).replace(/2/g, '²').replace(/3/g, '³').replace(/4/g, '⁴').replace(/5/g, '⁵').replace(/6/g, '⁶'));
+        const terms = [];
+        for (let k = 0; k <= n; k++) {
+          const c = comb(n, k) * Math.pow(aCoef, n - k) * Math.pow(bCoef, k);
+          if (c === 0) continue;
+          const vPart = (aVar && n - k > 0 ? aVar + sup(n - k) : '') + (bVar && k > 0 ? bVar + sup(k) : '');
+          const absC = Math.abs(c);
+          const coefStr = vPart ? (absC === 1 ? '' : String(absC)) : String(absC);
+          const sgn = terms.length === 0 ? (c < 0 ? '−' : '') : (c < 0 ? ' − ' : ' + ');
+          terms.push(`${sgn}${coefStr}${vPart}`);
+        }
+        const out = terms.join('');
+        return {
+          matched: true,
+          html: `<span class="ai-src-tag">⚡ David • Nhị thức Newton (Lớp 10)</span><br><strong>✨ Khai triển nhị thức bậc ${n}:</strong><div class="ai-math">(${escHtml(mBin[0].slice(1, mBin[0].indexOf(')')))})<sup>${n}</sup> = <b>${out}</b></div><div class="ai-ans">✅ ${out}</div>`
+        };
+      }
+    }
+
+    // 2. Combinations C(n,k), Permutations A(n,k), P(n)
+    const mC = low.match(/(?:tổ hợp\s*(?:chập\s*)?(\d+)\s*(?:của\s*)?(\d+)|\bc\s*\(\s*(\d+)\s*[,;]\s*(\d+)\s*\)|\b(\d+)\s*c\s*(\d+)\b)/i);
+    if (mC) {
+      let n, k;
+      if (mC[1] && mC[2]) { k = parseInt(mC[1], 10); n = parseInt(mC[2], 10); }
+      else if (mC[3] && mC[4]) { n = parseInt(mC[3], 10); k = parseInt(mC[4], 10); }
+      else { n = parseInt(mC[5], 10); k = parseInt(mC[6], 10); }
+      if (k > n) [n, k] = [k, n];
+      if (n <= 50) {
+        const res = comb(n, k);
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Tổ hợp (Lớp 10)</span><br><strong>🎲 Tổ hợp chập ${k} của ${n}:</strong><div class="ai-math">C(${n}; ${k}) = ${n}! / (${k}! · (${n}−${k})!) = <b>${res}</b></div><div class="ai-ans">✅ C<sub>${n}</sub><sup>${k}</sup> = ${res}</div>` };
+      }
+    }
+
+    const mA = low.match(/(?:chỉnh hợp\s*(?:chập\s*)?(\d+)\s*(?:của\s*)?(\d+)|\ba\s*\(\s*(\d+)\s*[,;]\s*(\d+)\s*\)|\b(\d+)\s*p\s*(\d+)\b)/i);
+    if (mA && !/tam giác|tọa độ|a\s*\(\s*[+-]?\d+\s*[,;]\s*[+-]?\d+\s*\).*b\s*\(/i.test(low)) {
+      let n, k;
+      if (mA[1] && mA[2]) { k = parseInt(mA[1], 10); n = parseInt(mA[2], 10); }
+      else if (mA[3] && mA[4]) { n = parseInt(mA[3], 10); k = parseInt(mA[4], 10); }
+      else { n = parseInt(mA[5], 10); k = parseInt(mA[6], 10); }
+      if (k > n) [n, k] = [k, n];
+      if (n <= 25 && (/(chỉnh hợp|\bp\b)/i.test(low) || !/b\s*\(/i.test(low))) {
+        let res = 1;
+        for (let i = 0; i < k; i++) res *= (n - i);
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Chỉnh hợp (Lớp 10)</span><br><strong>🎲 Chỉnh hợp chập ${k} của ${n}:</strong><div class="ai-math">A(${n}; ${k}) = ${n}! / (${n}−${k})! = <b>${res}</b></div><div class="ai-ans">✅ A<sub>${n}</sub><sup>${k}</sup> = ${res}</div>` };
+      }
+    }
+
+    const mP = low.match(/(?:hoán vị\s*(?:của\s*)?(\d+)|\bp\s*\(\s*(\d+)\s*\))/i);
+    if (mP) {
+      const n = parseInt(mP[1] || mP[2], 10);
+      if (n >= 0 && n <= 20) {
+        const res = fact(n);
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Hoán vị (Lớp 10)</span><br><strong>🎲 Hoán vị của ${n} phần tử:</strong><div class="ai-math">P<sub>${n}</sub> = ${n}! = <b>${res}</b></div><div class="ai-ans">✅ P<sub>${n}</sub> = ${res}</div>` };
+      }
+    }
+
+    return null;
+  }
+
+  /* ==================== G. SETS (TẬP HỢP LỚP 10) ==================== */
+  function trySets(raw) {
+    const sets = [...raw.matchAll(/\{([^}]+)\}/g)];
+    if (sets.length < 2) return null;
+    const parseSet = (str) => [...new Set(str.split(/[,;]+/).map((x) => x.trim()).filter(Boolean))];
+    const A = parseSet(sets[0][1]), B = parseSet(sets[1][1]);
+    const setB = new Set(B), setA = new Set(A);
+    const inter = A.filter((x) => setB.has(x));
+    const union = [...new Set([...A, ...B])];
+    const aMinusB = A.filter((x) => !setB.has(x));
+    const bMinusA = B.filter((x) => !setA.has(x));
+    const fmtS = (arr) => (arr.length ? `{ ${arr.join('; ')} }` : '∅');
+    return {
+      matched: true,
+      html: `
+        <span class="ai-src-tag">⚡ David • Tập hợp (Lớp 10)</span><br>
+        <strong>🔗 Phép toán trên tập hợp A = ${fmtS(A)} và B = ${fmtS(B)}:</strong>
+        <div class="ai-math">
+          • Giao: A ∩ B = <b>${fmtS(inter)}</b><br>
+          • Hợp: A ∪ B = <b>${fmtS(union)}</b><br>
+          • Hiệu: A \\ B = <b>${fmtS(aMinusB)}</b> | B \\ A = <b>${fmtS(bMinusA)}</b>
+        </div>
+        <div class="ai-ans">✅ A ∩ B = ${fmtS(inter)} | A ∪ B = ${fmtS(union)}</div>
+      `
+    };
+  }
+
+  /* ==================== H. COORDINATE GEOMETRY Oxy (LỚP 10) ==================== */
+  function tryOxyGeometry(raw) {
+    const low = raw.toLowerCase();
+
+    // 1. Circle equation x^2 + y^2 + Dx + Ey + F = 0
+    if (/(x\^?2|x²)/.test(low) && /(y\^?2|y²)/.test(low) && /=/.test(raw)) {
+      const eq = raw.replace(/^(tìm tâm|tìm bán kính|đường tròn|phương trình đường tròn)[^x]*/i, '')
+        .replace(/,/g, '.').replace(/[−–—]/g, '-').replace(/²/g, '^2').replace(/\s+/g, '');
+      const parts = eq.split('=');
+      if (parts.length === 2) {
+        const parseSide = (str) => {
+          let x2 = 0, y2 = 0, x = 0, y = 0, c = 0;
+          const terms = str.replace(/^\+/, '').replace(/-/g, '+-').split('+').filter(Boolean);
+          for (const t of terms) {
+            let m;
+            if ((m = t.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?x\^2$/i))) x2 += m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+            else if ((m = t.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?y\^2$/i))) y2 += m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+            else if ((m = t.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?x$/i))) x += m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+            else if ((m = t.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?y$/i))) y += m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+            else if (/^[+-]?\d+(?:\.\d+)?$/.test(t)) c += parseFloat(t);
+            else return null;
+          }
+          return { x2, y2, x, y, c };
+        };
+        const L = parseSide(parts[0]), R = parseSide(parts[1]);
+        if (L && R) {
+          const kx = L.x2 - R.x2, ky = L.y2 - R.y2;
+          if (Math.abs(kx) > 1e-9 && Math.abs(kx - ky) < 1e-9) {
+            const dx = (L.x - R.x) / kx, dy = (L.y - R.y) / kx, f = (L.c - R.c) / kx;
+            const a = -dx / 2, b = -dy / 2, r2 = a * a + b * b - f;
+            if (r2 <= 0) {
+              return { matched: true, html: `<span class="ai-src-tag">⚡ David • Oxy Lớp 10</span><br><strong>⚠️ Không phải phương trình đường tròn!</strong><div class="ai-math">a² + b² − c = ${fmtClean(r2)} ≤ 0</div>` };
+            }
+            const rad = Math.sqrt(r2);
+            return {
+              matched: true,
+              html: `<span class="ai-src-tag">⚡ David • Đường tròn Oxy (Lớp 10)</span><br><strong>⭕ Xác định tâm và bán kính đường tròn:</strong><div class="ai-math">• Tâm I(a; b) = (<b>${fmtClean(a)}; ${fmtClean(b)}</b>)<br>• Bán kính R = √(a² + b² − c) = √${fmtClean(r2)} ≈ <b>${fmtClean(rad)}</b></div><div class="ai-ans">✅ Tâm I(${fmtClean(a)}; ${fmtClean(b)}) | Bán kính R ≈ ${fmtClean(rad)}</div>`
+            };
+          }
+        }
+      }
+    }
+
+    // 2. Distance from point M(x0, y0) to line ax + by + c = 0
+    if (/khoảng cách/.test(low) && /=/.test(raw) && /x/i.test(raw) && /y/i.test(raw)) {
+      const pt = raw.match(/\(\s*([+-]?\d+(?:[.,]\d+)?)\s*[,;]\s*([+-]?\d+(?:[.,]\d+)?)\s*\)/);
+      const lineM = raw.match(/([+-]?\d*(?:[.,]\d+)?)\s*x\s*([+-]\s*\d*(?:[.,]\d+)?)\s*y\s*([+-]\s*\d+(?:[.,]\d+)?)?\s*=\s*([+-]?\d+(?:[.,]\d+)?)/i);
+      if (pt && lineM) {
+        const x0 = parseFloat(pt[1].replace(',', '.')), y0 = parseFloat(pt[2].replace(',', '.'));
+        const parseC = (s) => {
+          const t = (s || '').replace(/\s+/g, '').replace(',', '.');
+          return t === '' || t === '+' ? 1 : t === '-' ? -1 : parseFloat(t);
+        };
+        const A = parseC(lineM[1]), B = parseC(lineM[2]);
+        const C = (lineM[3] ? parseFloat(lineM[3].replace(/\s+/g, '').replace(',', '.')) : 0) - parseFloat(lineM[4].replace(',', '.'));
+        const den = Math.hypot(A, B);
+        if (den > 0) {
+          const num = Math.abs(A * x0 + B * y0 + C);
+          const d = num / den;
+          return {
+            matched: true,
+            html: `<span class="ai-src-tag">⚡ David • Oxy Lớp 10</span><br><strong>📏 Khoảng cách từ điểm (${fmtClean(x0)}; ${fmtClean(y0)}) đến đường thẳng:</strong><div class="ai-math">d = |${fmtClean(A)}·(${fmtClean(x0)}) + ${fmtClean(B)}·(${fmtClean(y0)}) + (${fmtClean(C)})| / √(${fmtClean(A)}² + ${fmtClean(B)}²)<br>= ${fmtClean(num)} / √${fmtClean(A * A + B * B)} ≈ <b>${fmtClean(d)}</b></div><div class="ai-ans">✅ Khoảng cách d ≈ ${fmtClean(d)}</div>`
+          };
+        }
+      }
+    }
+
+    // 3. Points in Oxy: A(x1,y1), B(x2,y2)[, C(x3,y3)]
+    const pts = [...raw.matchAll(/([A-Z])\s*=?\s*\(\s*([+-]?\d+(?:[.,]\d+)?)\s*[,;]\s*([+-]?\d+(?:[.,]\d+)?)\s*\)/g)];
+    if (pts.length >= 2 && !/(vecto|vectơ|vector|tích vô hướng)/i.test(low)) {
+      const P = pts.map((m) => ({ n: m[1], x: parseFloat(m[2].replace(',', '.')), y: parseFloat(m[3].replace(',', '.')) }));
+      const [p1, p2] = P;
+      const vx = p2.x - p1.x, vy = p2.y - p1.y;
+      const dist12 = Math.hypot(vx, vy);
+      const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+      // General line equation through p1, p2: -vy*(x - x1) + vx*(y - y1) = 0 -> A*x + B*y + C = 0
+      let lA = -vy, lB = vx, lC = -(lA * p1.x + lB * p1.y);
+      if (lA < 0 || (lA === 0 && lB < 0)) { lA = -lA; lB = -lB; lC = -lC; }
+      const fmtLine = `${fmtClean(lA)}x ${lB >= 0 ? '+' : '−'} ${fmtClean(Math.abs(lB))}y ${lC >= 0 ? '+' : '−'} ${fmtClean(Math.abs(lC))} = 0`;
+
+      let extra = '';
+      let ansLine = `${p1.n}${p2.n} ≈ ${fmt(dist12)} | Trung điểm (${fmtClean(mx)}; ${fmtClean(my)})`;
+      if (P.length >= 3) {
+        const p3 = P[2];
+        const gx = (p1.x + p2.x + p3.x) / 3, gy = (p1.y + p2.y + p3.y) / 3;
+        const area = Math.abs((p2.x - p1.x) * (p3.y - p1.y) - (p3.x - p1.x) * (p2.y - p1.y)) / 2;
+        const d23 = Math.hypot(p3.x - p2.x, p3.y - p2.y), d13 = Math.hypot(p3.x - p1.x, p3.y - p1.y);
+        extra = `<br>• Trọng tâm Δ${p1.n}${p2.n}${p3.n}: G = (<b>${fmtClean(gx)}; ${fmtClean(gy)}</b>)<br>• Diện tích Δ${p1.n}${p2.n}${p3.n}: <b>S = ${fmtClean(area)}</b> | Chu vi ≈ ${fmt(dist12 + d23 + d13)}`;
+        ansLine = `G(${fmtClean(gx)}; ${fmtClean(gy)}) | S = ${fmtClean(area)}`;
+      }
+      return {
+        matched: true,
+        html: `
+          <span class="ai-src-tag">⚡ David • Tọa độ Oxy (Lớp 10)</span><br>
+          <strong>🧭 Phân tích tọa độ ${P.map((p) => `${p.n}(${fmtClean(p.x)}; ${fmtClean(p.y)})`).join(', ')}:</strong>
+          <div class="ai-math">
+            • Vectơ ${p1.n}${p2.n} = (<b>${fmtClean(vx)}; ${fmtClean(vy)}</b>) | Độ dài ${p1.n}${p2.n} ≈ <b>${fmt(dist12)}</b><br>
+            • Trung điểm ${p1.n}${p2.n}: M = (<b>${fmtClean(mx)}; ${fmtClean(my)}</b>)<br>
+            • PTTQ đường thẳng ${p1.n}${p2.n}: <b>${fmtLine}</b>${extra}
+          </div>
+          <div class="ai-ans">✅ ${ansLine}</div>
+        `
+      };
+    }
+
+    return null;
+  }
+
+  /* ==================== I. SYSTEM OF 2 LINEAR EQUATIONS (LỚP 9–10) ==================== */
+  function trySolveSystem2(raw) {
+    const eqCount = (raw.match(/=/g) || []).length;
+    if (eqCount !== 2 || !/[xX]/.test(raw) || !/[yY]/.test(raw)) return null;
+    if (/(x\^?2|x²|y\^?2|y²)/i.test(raw)) return null;
+
+    const cleaned = raw
+      .replace(/^(giải\s*(hệ\s*(phương\s*trình|pt)?)?\s*:?\s*)/i, '')
+      .replace(/[{}\[\]]/g, '')
+      .replace(/[−–—]/g, '-')
+      .replace(/,/g, '.');
+
+    const eqParts = cleaned.split(/(?:\bvà\b|;|\n|\|)/i).map((s) => s.trim()).filter((s) => s.includes('='));
+    if (eqParts.length !== 2) return null;
+
+    const parseLinXY = (eqStr) => {
+      const s = eqStr.replace(/\s+/g, '');
+      const sides = s.split('=');
+      if (sides.length !== 2 || !sides[0] || !sides[1]) return null;
+      const parseSide = (str) => {
+        let a = 0, b = 0, c = 0;
+        const terms = str.replace(/^\+/, '').replace(/-/g, '+-').split('+').filter(Boolean);
+        for (const t of terms) {
+          let m;
+          if ((m = t.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?x$/i))) a += m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+          else if ((m = t.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?y$/i))) b += m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+          else if (/^[+-]?\d+(?:\.\d+)?$/.test(t)) c += parseFloat(t);
+          else return null;
+        }
+        return { a, b, c };
+      };
+      const L = parseSide(sides[0]), R = parseSide(sides[1]);
+      if (!L || !R) return null;
+      return { a: L.a - R.a, b: L.b - R.b, c: R.c - L.c }; // ax + by = c
+    };
+
+    const e1 = parseLinXY(eqParts[0]), e2 = parseLinXY(eqParts[1]);
+    if (!e1 || !e2) return null;
+
+    const D_ = e1.a * e2.b - e2.a * e1.b;
+    const Dx = e1.c * e2.b - e2.c * e1.b;
+    const Dy = e1.a * e2.c - e2.a * e1.c;
+
+    if (Math.abs(D_) < 1e-12) {
+      const inf = Math.abs(Dx) < 1e-12 && Math.abs(Dy) < 1e-12;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Hệ PT bậc nhất 2 ẩn (Lớp 9)</span><br><strong>⚙️ Giải hệ phương trình:</strong><div class="ai-math">Định thức D = ${fmtClean(D_)}, D<sub>x</sub> = ${fmtClean(Dx)}, D<sub>y</sub> = ${fmtClean(Dy)}</div><div class="ai-ans">${inf ? '✅ Hệ có vô số nghiệm' : '⚠️ Hệ phương trình vô nghiệm'}</div>`
+      };
+    }
+
+    const x = Dx / D_, y = Dy / D_;
+    return {
+      matched: true,
+      html: `
+        <span class="ai-src-tag">⚡ David • Hệ PT bậc nhất 2 ẩn (Lớp 9)</span><br>
+        <strong>⚙️ Giải hệ phương trình:</strong>
+        <div class="ai-math">
+          (1) ${fmtClean(e1.a)}x + (${fmtClean(e1.b)})y = ${fmtClean(e1.c)}<br>
+          (2) ${fmtClean(e2.a)}x + (${fmtClean(e2.b)})y = ${fmtClean(e2.c)}<br>
+          • D = ${fmtClean(D_)}, D<sub>x</sub> = ${fmtClean(Dx)}, D<sub>y</sub> = ${fmtClean(Dy)}<br>
+          ⇒ x = D<sub>x</sub>/D = <b>${fmtClean(x)}</b> | y = D<sub>y</sub>/D = <b>${fmtClean(y)}</b>
+        </div>
+        <div class="ai-ans">✅ Nghiệm duy nhất: (x; y) = (${fmtClean(x)}; ${fmtClean(y)})</div>
+      `
+    };
+  }
+
+  /* ==================== J. QUADRATIC FUNCTION & PARABOLA ANALYSIS (LỚP 10) ==================== */
+  function parseQuadPoly(polyStr) {
+    let A = 0, B = 0, C = 0;
+    const norm = polyStr.replace(/^\+/, '').replace(/-/g, '+-');
+    const terms = norm.split('+').filter(Boolean);
+    for (const term of terms) {
+      let m;
+      if ((m = term.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?x\^2$/i))) {
+        const c = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+        if (!Number.isFinite(c)) return null;
+        A += c;
+      } else if ((m = term.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?x$/i))) {
+        const c = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+        if (!Number.isFinite(c)) return null;
+        B += c;
+      } else if ((m = term.match(/^([+-]?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?$/))) {
+        const v = m[2] ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(m[1]);
+        if (!Number.isFinite(v)) return null;
+        C += v;
+      } else {
+        return null;
+      }
+    }
+    return { A, B, C };
+  }
+
+  function tryAnalyzeQuadraticFunc(raw) {
+    const m = raw.match(/(?:y|f\s*\(\s*x\s*\))\s*=\s*([^,;\n?]+)/i);
+    if (!m || !/(x\^?2|x²)/i.test(m[1]) || /y/i.test(m[1])) return null;
+
+    const rhs = m[1].replace(/,/g, '.').replace(/[−–—]/g, '-').replace(/²/g, '^2').replace(/\s+/g, '');
+    const P = parseQuadPoly(rhs);
+    if (!P || Math.abs(P.A) < 1e-12) return null;
+    const { A: a, B: b, C: c } = P;
+    const vx = -b / (2 * a), vy = a * vx * vx + b * vx + c;
+    const delta = b * b - 4 * a * c;
+    let oxStr = 'Không cắt trục Ox (Δ < 0)';
+    if (Math.abs(delta) <= 1e-12) oxStr = `Tiếp xúc Ox tại (${fmtClean(vx)}; 0)`;
+    else if (delta > 0) {
+      const r1 = (-b - Math.sqrt(delta)) / (2 * a), r2 = (-b + Math.sqrt(delta)) / (2 * a);
+      oxStr = `Cắt Ox tại (${fmtClean(Math.min(r1, r2))}; 0) và (${fmtClean(Math.max(r1, r2))}; 0)`;
+    }
+    const mono = a > 0
+      ? `Nghịch biến trên (−∞; ${fmtClean(vx)}), Đồng biến trên (${fmtClean(vx)}; +∞)`
+      : `Đồng biến trên (−∞; ${fmtClean(vx)}), Nghịch biến trên (${fmtClean(vx)}; +∞)`;
+    const ext = a > 0 ? `GTNN = ${fmtClean(vy)} khi x = ${fmtClean(vx)}` : `GTLN = ${fmtClean(vy)} khi x = ${fmtClean(vx)}`;
+
+    return {
+      matched: true,
+      html: `
+        <span class="ai-src-tag">⚡ David • Hàm số bậc 2 (Lớp 10)</span><br>
+        <strong>📈 Khảo sát Parabol y = (${fmtClean(a)})x² + (${fmtClean(b)})x + (${fmtClean(c)}):</strong>
+        <div class="ai-math">
+          • Tọa độ đỉnh: <b>I(${fmtClean(vx)}; ${fmtClean(vy)})</b> | Trục đối xứng: <b>x = ${fmtClean(vx)}</b><br>
+          • Bề lõm: Quay ${a > 0 ? 'lên trên (a > 0)' : 'xuống dưới (a < 0)'}<br>
+          • Sự biến thiên: ${mono}<br>
+          • Cực trị: <b>${ext}</b><br>
+          • Giao trục tọa độ: Cắt Oy tại (0; ${fmtClean(c)}) • ${oxStr}
+        </div>
+        <div class="ai-ans">✅ Đỉnh I(${fmtClean(vx)}; ${fmtClean(vy)}) | ${ext}</div>
+      `
+    };
+  }
+
+  /* ==================== K. INEQUALITIES (BPT BẬC 1 & BẬC 2 — LỚP 8–10) ==================== */
+  function trySolveInequality(raw) {
+    const mOp = raw.match(/(<=|>=|≤|≥|<|>)/);
+    if (!mOp || !/[xX]/.test(raw) || /y/i.test(raw)) return null;
+    if (/(góc|nhọn|tù|sin|cos|tan)/i.test(raw)) return null;
+
+    const op = mOp[1].replace('<=', '≤').replace('>=', '≥');
+    const cleaned = raw
+      .replace(/^(giải\s*(bất\s*phương\s*trình|bpt)?|tìm\s*x\s*(để|sao\s*cho)?|xét\s*dấu)\s*:?\s*/i, '')
+      .replace(/\?+$/g, '')
+      .replace(/,/g, '.')
+      .replace(/[−–—]/g, '-')
+      .replace(/²/g, '^2')
+      .replace(/\s+/g, '');
+
+    const parts = cleaned.split(/<=|>=|≤|≥|<|>/);
+    if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+    const L = parseQuadPoly(parts[0]), R = parseQuadPoly(parts[1]);
+    if (!L || !R) return null;
+
+    const a = L.A - R.A, b = L.B - R.B, c = L.C - R.C;
+    const strict = op === '<' || op === '>';
+    const wantPos = op === '>' || op === '≥';
+
+    // Linear inequality bx + c (op) 0
+    if (Math.abs(a) < 1e-12) {
+      if (Math.abs(b) < 1e-12) {
+        const ok = op === '>' ? c > 0 : op === '≥' ? c >= 0 : op === '<' ? c < 0 : c <= 0;
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • BPT bậc nhất (Lớp 8–9)</span><br><div class="ai-ans">${ok ? '✅ Nghiệm đúng với mọi x ∈ ℝ' : '⚠️ Bất phương trình vô nghiệm (S = ∅)'}</div>` };
+      }
+      const root = -c / b;
+      const flip = b < 0;
+      const finalOp = flip ? (op === '>' ? '<' : op === '≥' ? '≤' : op === '<' ? '>' : '≥') : op;
+      const interval = finalOp === '>' ? `(${fmtClean(root)}; +∞)` : finalOp === '≥' ? `[${fmtClean(root)}; +∞)` : finalOp === '<' ? `(−∞; ${fmtClean(root)})` : `(−∞; ${fmtClean(root)}]`;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • BPT bậc nhất (Lớp 8–9)</span><br><strong>📊 Giải bất phương trình bậc nhất:</strong><div class="ai-math">• Đưa về: ${fmtClean(b)}x ${op} ${fmtClean(-c)}<br>• Chia cho ${fmtClean(b)}${flip ? ' (số âm ⇒ đổi chiều BPT!)' : ''} ⇒ <b>x ${finalOp} ${fmtClean(root)}</b></div><div class="ai-ans">✅ Tập nghiệm: S = ${interval}</div>`
+      };
+    }
+
+    // Quadratic inequality ax^2 + bx + c (op) 0
+    const delta = b * b - 4 * a * c;
+    const sameSignAsA = (wantPos && a > 0) || (!wantPos && a < 0);
+    let sol = '', note = '';
+
+    if (delta < -1e-12) {
+      note = `Δ = ${fmtClean(delta)} < 0 ⇒ Tam thức luôn cùng dấu với a (${a > 0 ? 'dương' : 'âm'}) với mọi x ∈ ℝ.`;
+      sol = sameSignAsA ? 'S = ℝ (vô số nghiệm)' : 'S = ∅ (vô nghiệm)';
+    } else if (Math.abs(delta) <= 1e-12) {
+      const x0 = -b / (2 * a);
+      note = `Δ = 0 ⇒ Nghiệm kép x₀ = ${fmtClean(x0)}; tam thức luôn cùng dấu với a trừ tại x₀.`;
+      if (sameSignAsA) sol = strict ? `S = ℝ \\ { ${fmtClean(x0)} }` : 'S = ℝ';
+      else sol = strict ? 'S = ∅' : `S = { ${fmtClean(x0)} }`;
+    } else {
+      const sq = Math.sqrt(delta);
+      const r1 = (-b - sq) / (2 * a), r2 = (-b + sq) / (2 * a);
+      const x1 = Math.min(r1, r2), x2 = Math.max(r1, r2);
+      note = `Δ = ${fmtClean(delta)} > 0 ⇒ 2 nghiệm x₁ = ${fmtClean(x1)}, x₂ = ${fmtClean(x2)}. Quy tắc: "Trong trái, ngoài cùng" dấu với a = ${fmtClean(a)}.`;
+      if (sameSignAsA) {
+        sol = strict
+          ? `S = (−∞; ${fmtClean(x1)}) ∪ (${fmtClean(x2)}; +∞)`
+          : `S = (−∞; ${fmtClean(x1)}] ∪ [${fmtClean(x2)}; +∞)`;
+      } else {
+        sol = strict ? `S = (${fmtClean(x1)}; ${fmtClean(x2)})` : `S = [${fmtClean(x1)}; ${fmtClean(x2)}]`;
+      }
+    }
+
+    return {
+      matched: true,
+      html: `<span class="ai-src-tag">⚡ David • BPT bậc hai (Lớp 10)</span><br><strong>📊 Giải bất phương trình bậc hai:</strong><div class="ai-math">• Dạng chuẩn: (${fmtClean(a)})x² + (${fmtClean(b)})x + (${fmtClean(c)}) ${op} 0<br>• ${note}</div><div class="ai-ans">✅ Tập nghiệm: ${sol}</div>`
+    };
+  }
+
+  /* ==================== L. 1-VARIABLE EQUATIONS: LINEAR, QUADRATIC (+ VI-ÉT), BIQUADRATIC, CUBIC, ABS, FACTORING ==================== */
+  function trySolveEquation(raw) {
+    const low = raw.toLowerCase();
+
+    // 1. Factoring quadratic polynomial: "phân tích x^2 - 5x + 6 thành nhân tử"
+    if (/phân tích.*nhân tử|thành nhân tử/.test(low) && /(x\^?2|x²)/i.test(raw) && !/=/.test(raw)) {
+      const expr = raw.replace(/.*?(?=([+-]?\d*\*?x(\^2|²)))/i, '').replace(/thành nhân tử.*/i, '').replace(/,/g, '.').replace(/[−–—]/g, '-').replace(/²/g, '^2').replace(/\s+/g, '');
+      const P = parseQuadPoly(expr);
+      if (P && Math.abs(P.A) > 1e-12) {
+        const delta = P.B * P.B - 4 * P.A * P.C;
+        if (delta < 0) return { matched: true, html: `<span class="ai-src-tag">⚡ David • Đại số Lớp 8–9</span><br><strong>⚠️ Đa thức không phân tích được thành nhân tử bậc nhất trên ℝ (Δ = ${fmtClean(delta)} < 0).</strong>` };
+        const x1 = (-P.B + Math.sqrt(delta)) / (2 * P.A), x2 = (-P.B - Math.sqrt(delta)) / (2 * P.A);
+        const fTerm = (r) => (Math.abs(r) < 1e-12 ? 'x' : r > 0 ? `(x − ${fmtClean(r)})` : `(x + ${fmtClean(-r)})`);
+        const aPre = P.A === 1 ? '' : P.A === -1 ? '−' : `${fmtClean(P.A)}`;
+        const fac = `${aPre}${fTerm(x1)}${fTerm(x2)}`;
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Phân tích nhân tử (Lớp 8–9)</span><br><strong>✂️ Phân tích tam thức bậc 2:</strong><div class="ai-math">• Nghiệm: x₁ = ${fmtClean(x1)}, x₂ = ${fmtClean(x2)}<br>• Dùng a(x − x₁)(x − x₂) = <b>${fac}</b></div><div class="ai-ans">✅ ${fac}</div>` };
+      }
+    }
+
+    if (!/=/.test(raw) || !/[xX]/.test(raw)) return null;
+    if (/(sin|cos|tan|cot|\b[abcABC]\s*=)/i.test(raw)) return null;
+
+    // 2. Absolute value linear equation: |ax + b| = c
+    const mAbs = raw.replace(/,/g, '.').replace(/[−–—]/g, '-').match(/\|\s*([^|]+)\s*\|\s*=\s*([+-]?\d+(?:\.\d+)?)/);
+    if (mAbs && /x/i.test(mAbs[1])) {
+      const inner = parseQuadPoly(mAbs[1].replace(/\s+/g, ''));
+      const rhs = parseFloat(mAbs[2]);
+      if (inner && Math.abs(inner.A) < 1e-12 && Math.abs(inner.B) > 1e-12) {
+        if (rhs < 0) return { matched: true, html: `<span class="ai-src-tag">⚡ David • PT trị tuyệt đối (Lớp 8)</span><br><div class="ai-ans">⚠️ Vô nghiệm (vì giá trị tuyệt đối luôn ≥ 0, không thể bằng ${fmtClean(rhs)})</div>` };
+        const x1 = (rhs - inner.C) / inner.B, x2 = (-rhs - inner.C) / inner.B;
+        const ans = Math.abs(x1 - x2) < 1e-12 ? `x = ${fmtClean(x1)}` : `x = ${fmtClean(x1)} hoặc x = ${fmtClean(x2)}`;
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • PT trị tuyệt đối (Lớp 8)</span><br><strong>📐 Giải phương trình chứa dấu | |:</strong><div class="ai-math">• TH1: ${escHtml(mAbs[1].trim())} = ${fmtClean(rhs)} ⇒ x = <b>${fmtClean(x1)}</b><br>• TH2: ${escHtml(mAbs[1].trim())} = ${fmtClean(-rhs)} ⇒ x = <b>${fmtClean(x2)}</b></div><div class="ai-ans">✅ ${ans}</div>` };
+      }
+    }
+
+    let eq = raw
+      .replace(/^(giải\s*(phương\s*trình|pt)?|tìm\s*x\s*(biết)?|tìm\s*nghiệm\s*(của)?)\s*:?\s*/i, '')
+      .replace(/\?+$/g, '')
+      .replace(/,/g, '.')
+      .replace(/[−–—]/g, '-')
+      .replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4')
+      .replace(/\s+/g, '');
+
+    const sides = eq.split('=');
+    if (sides.length !== 2 || !sides[0] || !sides[1]) return null;
+
+    // General polynomial parser up to degree 4
+    const parsePoly4 = (str) => {
+      const c = [0, 0, 0, 0, 0]; // c[deg]
+      const terms = str.replace(/^\+/, '').replace(/-/g, '+-').split('+').filter(Boolean);
+      for (const t of terms) {
+        let m;
+        if ((m = t.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?x\^([1-4])$/i))) {
+          const deg = parseInt(m[2], 10);
+          const v = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+          if (!Number.isFinite(v)) return null;
+          c[deg] += v;
+        } else if ((m = t.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?x$/i))) {
+          const v = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
+          if (!Number.isFinite(v)) return null;
+          c[1] += v;
+        } else if ((m = t.match(/^([+-]?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?$/))) {
+          const v = m[2] ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(m[1]);
+          if (!Number.isFinite(v)) return null;
+          c[0] += v;
+        } else {
+          return null;
+        }
+      }
+      return c;
+    };
+
+    const L = parsePoly4(sides[0]), R = parsePoly4(sides[1]);
+    if (!L || !R) return null;
+    const [c0, c1, c2, c3, c4] = L.map((v, idx) => v - R[idx]);
+
+    // Biquadratic: c4*x^4 + c2*x^2 + c0 = 0 (c3 = c1 = 0)
+    if (Math.abs(c4) > 1e-12 && Math.abs(c3) < 1e-12 && Math.abs(c1) < 1e-12) {
+      const delta = c2 * c2 - 4 * c4 * c0;
+      if (delta < -1e-12) {
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • PT trùng phương (Lớp 9)</span><br><strong>📐 Đặt t = x² (t ≥ 0):</strong><div class="ai-math">Δ = ${fmtClean(delta)} &lt; 0 ⇒ Vô nghiệm</div><div class="ai-ans">⚠️ Phương trình vô nghiệm</div>` };
+      }
+      const sq = Math.sqrt(Math.max(0, delta));
+      const ts = [(-c2 + sq) / (2 * c4), (-c2 - sq) / (2 * c4)];
+      const roots = [];
+      for (const tv of ts) {
+        if (tv > 1e-12) { const r = Math.sqrt(tv); roots.push(-r, r); }
+        else if (Math.abs(tv) <= 1e-12) roots.push(0);
+      }
+      const uniq = [...new Set(roots.sort((u, v) => u - v).map((r) => fmtClean(r)))];
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • PT trùng phương (Lớp 9)</span><br><strong>📐 Đặt t = x² (t ≥ 0):</strong><div class="ai-math">• (${fmtClean(c4)})t² + (${fmtClean(c2)})t + (${fmtClean(c0)}) = 0 ⇒ t₁ = ${fmtClean(ts[0])}, t₂ = ${fmtClean(ts[1])}<br>• Chọn t ≥ 0 rồi lấy x = ±√t</div><div class="ai-ans">${uniq.length ? `✅ Tập nghiệm: S = { ${uniq.join('; ')} }` : '⚠️ Phương trình vô nghiệm (vì không có t ≥ 0)'}</div>`
+      };
+    }
+
+    // Cubic: c3*x^3 + c2*x^2 + c1*x + c0 = 0
+    if (Math.abs(c4) < 1e-12 && Math.abs(c3) > 1e-12) {
+      const b = c2 / c3, c = c1 / c3, d = c0 / c3;
+      const f = (x) => ((x + b) * x + c) * x + d;
+      const fp = (x) => (3 * x + 2 * b) * x + c;
+      // Find one real root via Newton-Raphson from multiple seeds
+      let r1 = 0;
+      for (const seed of [0, 1, -1, 2, -2, -b / 3, 5, -5]) {
+        let x = seed;
+        for (let k = 0; k < 60; k++) {
+          const fx = f(x), dfx = fp(x);
+          if (Math.abs(fx) < 1e-12) break;
+          if (Math.abs(dfx) < 1e-12) { x += 0.1; continue; }
+          x -= fx / dfx;
+        }
+        if (Math.abs(f(x)) < 1e-6) { r1 = x; break; }
+      }
+      // Synthetic division by (x - r1): x^2 + q1*x + q0 = 0
+      const q1 = b + r1, q0 = c + q1 * r1;
+      const del = q1 * q1 - 4 * q0;
+      const roots = [r1];
+      if (del >= -1e-9) {
+        const sq = Math.sqrt(Math.max(0, del));
+        roots.push((-q1 - sq) / 2, (-q1 + sq) / 2);
+      }
+      const uniq = [];
+      for (const rv of roots.sort((u, v) => u - v)) {
+        if (!uniq.some((u) => Math.abs(u - rv) < 1e-5)) uniq.push(rv);
+      }
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • PT bậc ba (Lớp 9–10)</span><br><strong>📐 Giải phương trình bậc ba:</strong><div class="ai-math">• Nghiệm thực tìm được: ${uniq.map((r, idx) => `x<sub>${idx + 1}</sub> = <b>${fmtClean(r)}</b>`).join(' | ')}</div><div class="ai-ans">✅ S = { ${uniq.map(fmtClean).join('; ')} }</div>`
+      };
+    }
+
+    if (Math.abs(c4) > 1e-12 || Math.abs(c3) > 1e-12) return null;
+
+    // Linear equation
+    if (Math.abs(c2) < 1e-12) {
+      if (Math.abs(c1) < 1e-12) {
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • PT bậc nhất (Lớp 7–8)</span><br><div class="ai-ans">${Math.abs(c0) < 1e-12 ? '✅ Phương trình có vô số nghiệm (x ∈ ℝ)' : '⚠️ Phương trình vô nghiệm'}</div>` };
+      }
+      const x = -c0 / c1;
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • PT bậc nhất (Lớp 7–8)</span><br><strong>📐 Giải phương trình bậc nhất:</strong><div class="ai-math">1) Chuyển vế: ${fmtClean(c1)}x = ${fmtClean(-c0)}<br>2) Chia cho ${fmtClean(c1)}: x = <b>${fmtClean(x)}</b></div><div class="ai-ans">✅ Nghiệm: x = ${fmtClean(x)}</div>`
+      };
+    }
+
+    // Quadratic equation + Vi-ét
+    const a = c2, b = c1, c = c0;
+    const delta = b * b - 4 * a * c;
+    let body = `• Đưa về dạng chuẩn: (${fmtClean(a)})x² + (${fmtClean(b)})x + (${fmtClean(c)}) = 0<br>` +
+      `• Tính Δ = b² − 4ac = (${fmtClean(b)})² − 4·(${fmtClean(a)})·(${fmtClean(c)}) = <b>${fmtClean(delta)}</b><br>`;
+    let ans = '';
+    if (delta < -1e-12) {
+      body += `• Vì Δ &lt; 0 nên phương trình <b>vô nghiệm thực</b>.`;
+      ans = '⚠️ Phương trình vô nghiệm (x ∈ ∅)';
+    } else if (Math.abs(delta) <= 1e-12) {
+      const x = -b / (2 * a);
+      body += `• Vì Δ = 0 ⇒ nghiệm kép x₁ = x₂ = −b/(2a) = <b>${fmtClean(x)}</b>`;
+      ans = `✅ Nghiệm kép: x = ${fmtClean(x)}`;
+    } else {
+      const sq = Math.sqrt(delta);
+      const x1 = (-b + sq) / (2 * a), x2 = (-b - sq) / (2 * a);
+      body += `• Vì Δ &gt; 0 (√Δ ≈ ${fmtClean(sq)}) ⇒ 2 nghiệm phân biệt:<br>` +
+        `&nbsp;&nbsp;x₁ = <b>${fmtClean(x1)}</b> | x₂ = <b>${fmtClean(x2)}</b><br>` +
+        `• Hệ thức Vi-ét: S = x₁ + x₂ = <b>${fmtClean(-b / a)}</b> | P = x₁·x₂ = <b>${fmtClean(c / a)}</b>`;
+      ans = `✅ x₁ = ${fmtClean(x1)} | x₂ = ${fmtClean(x2)}`;
+    }
+
+    return {
+      matched: true,
+      html: `<span class="ai-src-tag">⚡ David • PT bậc hai & Vi-ét (Lớp 9–10)</span><br><strong>📐 Giải phương trình bậc hai:</strong><div class="ai-math">${body}</div><div class="ai-ans">${ans}</div>`,
+      followups: ['y = x^2 - 5x + 6', 'x^2 - 5x + 6 <= 0']
+    };
+  }
+
+  /* ==================== M. GENERAL ARITHMETIC & SCIENTIFIC EVALUATOR (LỚP 1–10) ==================== */
   function evalMathExpression(raw) {
     let s = raw.trim();
     const useRad = /\b(rad|radian|pi)\b|π/i.test(s) && !/°|độ/i.test(s);
 
-    // Strip natural Vietnamese question wrappers around a calculation
     s = s.replace(/^(hãy\s+|giúp\s+(mình|tôi|em)\s+)?(tính(\s+nhanh|\s+giá\s+trị|\s+biểu\s+thức)?|cho\s+hỏi|kết\s+quả(\s+của)?|đáp\s+án(\s+của)?)\s*:?\s*/i, '');
     s = s.replace(/\s*[?=]+\s*$/g, '').replace(/\s*(bằng\s*(mấy|bao\s*nhiêu)|là\s*(mấy|bao\s*nhiêu)|ra\s*(mấy|bao\s*nhiêu))\s*$/gi, '').replace(/\s*[?=]+\s*$/g, '');
     s = s.trim();
     if (!s) return null;
 
-    // Handle "X% của Y" / "X% of Y"
     s = s.replace(/(\d+(?:[.,]\d+)?)\s*%\s*(?:của|of)\s*(\d+(?:[.,]\d+)?)/gi, '(($1)/100*($2))');
 
-    // Convert Vietnamese math words & symbols to standard math tokens
     s = s
       .replace(/(\d),(\d)/g, '$1.$2')
       .replace(/[−–—]/g, '-')
@@ -5555,6 +6691,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       .replace(/²/g, '^2')
       .replace(/³/g, '^3')
       .replace(/π/g, 'pi')
+      .replace(/căn\s*bậc\s*ba\s*(?:của\s*)?/gi, 'cbrt ')
       .replace(/căn\s*bậc\s*hai\s*(?:của\s*)?/gi, 'sqrt ')
       .replace(/căn\s*(?:của\s*)?/gi, 'sqrt ')
       .replace(/√\s*\(/g, 'sqrt(')
@@ -5567,12 +6704,11 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       .replace(/(^|[^a-zA-ZÀ-ỹ])bình\s*phương(?=$|[^a-zA-ZÀ-ỹ])/gi, '$1^2')
       .replace(/(^|[^a-zA-ZÀ-ỹ])lập\s*phương(?=$|[^a-zA-ZÀ-ỹ])/gi, '$1^3')
       .replace(/(^|[^a-zA-ZÀ-ỹ])độ(?=$|[^a-zA-ZÀ-ỹ])/gi, '$1°')
-      .replace(/(\d|\))\s*[xX]\s*(\d|\(|sqrt|sin|cos|tan|cot|pi)/g, '$1*$2');
+      .replace(/(\d|\))\s*[xX]\s*(\d|\(|sqrt|cbrt|sin|cos|tan|cot|pi)/g, '$1*$2');
 
-    // Tokenize strictly (reject if any unknown letters/words exist)
     const tokens = [];
     let i = 0;
-    const FUNCS = new Set(['sin', 'cos', 'tan', 'cot', 'sqrt', 'abs', 'log', 'ln']);
+    const FUNCS = new Set(['sin', 'cos', 'tan', 'cot', 'sqrt', 'cbrt', 'abs', 'log', 'ln']);
     while (i < s.length) {
       const ch = s[i];
       if (/\s/.test(ch)) { i++; continue; }
@@ -5591,7 +6727,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         if (id === 'pi') tokens.push({ t: 'num', v: Math.PI });
         else if (id === 'e') tokens.push({ t: 'num', v: Math.E });
         else if (FUNCS.has(id)) tokens.push({ t: 'fn', v: id });
-        else return null; // Unknown word -> not a pure arithmetic expression
+        else return null;
         i = j; continue;
       }
       if ('+-*/^()!%°'.includes(ch)) {
@@ -5602,11 +6738,9 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     }
 
     if (!tokens.length) return null;
-    // Must contain at least one operator or function (so a bare number like "10" isn't treated as a calculation)
     const hasOpOrFn = tokens.some((tk) => tk.t === 'fn' || (tk.t === 'op' && !'()'.includes(tk.v)));
     if (!hasOpOrFn) return null;
 
-    // Insert implicit multiplication: e.g. 2(3+4), 2sqrt(9), (1+2)(3+4), 3!2
     const expanded = [];
     for (let k = 0; k < tokens.length; k++) {
       const cur = tokens[k], prev = expanded[expanded.length - 1];
@@ -5625,18 +6759,15 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     function parseExpr() {
       let val = parseTerm();
       while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
-        const op = take().v;
-        const rhs = parseTerm();
+        const op = take().v, rhs = parseTerm();
         val = op === '+' ? val + rhs : val - rhs;
       }
       return val;
     }
-
     function parseTerm() {
       let val = parsePower();
       while (peek() && peek().t === 'op' && (peek().v === '*' || peek().v === '/')) {
-        const op = take().v;
-        const rhs = parsePower();
+        const op = take().v, rhs = parsePower();
         if (op === '/') {
           if (Math.abs(rhs) < 1e-15) throw new Error('DIV0');
           val /= rhs;
@@ -5644,26 +6775,21 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       }
       return val;
     }
-
     function parsePower() {
       let val = parseUnary();
       if (peek() && peek().t === 'op' && peek().v === '^') {
         take();
-        const exp = parsePower();
-        val = Math.pow(val, exp);
+        val = Math.pow(val, parsePower());
       }
       return val;
     }
-
     function parseUnary() {
       if (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
-        const op = take().v;
-        const v = parseUnary();
+        const op = take().v, v = parseUnary();
         return op === '-' ? -v : v;
       }
       return parsePostfix();
     }
-
     function parsePostfix() {
       let val = parsePrimary();
       while (peek() && peek().t === 'op' && '!%°'.includes(peek().v)) {
@@ -5673,16 +6799,10 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
           let f = 1;
           for (let n = 2; n <= val; n++) f *= n;
           val = f;
-        } else if (op === '%') {
-          val = val / 100;
-        } else if (op === '°') {
-          // Marker already handled for trig; standalone degree stays numeric
-          val = val;
-        }
+        } else if (op === '%') val /= 100;
       }
       return val;
     }
-
     function parsePrimary() {
       const tk = peek();
       if (!tk) throw new Error('EOF');
@@ -5691,14 +6811,12 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         const fn = take().v;
         let arg;
         if (peek() && peek().t === 'op' && peek().v === '(') {
-          take();
-          arg = parseExpr();
+          take(); arg = parseExpr();
           if (!peek() || peek().t !== 'op' || peek().v !== ')') throw new Error('PAREN');
           take();
-        } else {
-          arg = parseUnary();
-        }
+        } else arg = parseUnary();
         if (fn === 'sqrt') { if (arg < 0) throw new Error('SQRT_NEG'); return Math.sqrt(arg); }
+        if (fn === 'cbrt') return Math.cbrt(arg);
         if (fn === 'abs') return Math.abs(arg);
         if (fn === 'log') { if (arg <= 0) throw new Error('LOG'); return Math.log10(arg); }
         if (fn === 'ln') { if (arg <= 0) throw new Error('LOG'); return Math.log(arg); }
@@ -5706,21 +6824,13 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         const rad = useRad ? arg : arg * D;
         if (fn === 'sin') return Math.sin(rad);
         if (fn === 'cos') return Math.cos(rad);
-        if (fn === 'tan') {
-          if (Math.abs(Math.cos(rad)) < 1e-12) throw new Error('UNDEF');
-          return Math.tan(rad);
-        }
-        if (fn === 'cot') {
-          if (Math.abs(Math.sin(rad)) < 1e-12) throw new Error('UNDEF');
-          return Math.cos(rad) / Math.sin(rad);
-        }
+        if (fn === 'tan') { if (Math.abs(Math.cos(rad)) < 1e-12) throw new Error('UNDEF'); return Math.tan(rad); }
+        if (fn === 'cot') { if (Math.abs(Math.sin(rad)) < 1e-12) throw new Error('UNDEF'); return Math.cos(rad) / Math.sin(rad); }
       }
       if (tk.t === 'op' && tk.v === '(') {
-        take();
-        const v = parseExpr();
+        take(); const v = parseExpr();
         if (!peek() || peek().t !== 'op' || peek().v !== ')') throw new Error('PAREN');
-        take();
-        return v;
+        take(); return v;
       }
       throw new Error('BAD');
     }
@@ -5737,106 +6847,10 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     }
   }
 
-  /* ==================== 2. LINEAR & QUADRATIC EQUATION SOLVER ==================== */
-  function trySolveEquation(raw) {
-    if (!/=/.test(raw) || !/[xX]/.test(raw)) return null;
-    if (/(sin|cos|tan|cot|\b[abcABC]\s*=)/i.test(raw)) return null;
-
-    let eq = raw
-      .replace(/^(giải\s*(phương\s*trình|pt)?|tìm\s*x\s*(biết)?|tìm\s*nghiệm\s*(của)?)\s*:?\s*/i, '')
-      .replace(/\?+$/g, '')
-      .replace(/,/g, '.')
-      .replace(/[−–—]/g, '-')
-      .replace(/²/g, '^2')
-      .replace(/\s+/g, '');
-
-    const sides = eq.split('=');
-    if (sides.length !== 2 || !sides[0] || !sides[1]) return null;
-
-    function parsePolySide(sideStr) {
-      let A = 0, B = 0, C = 0;
-      const norm = sideStr.replace(/^\+/, '').replace(/-/g, '+-');
-      const terms = norm.split('+').filter(Boolean);
-      for (const term of terms) {
-        let m;
-        if ((m = term.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?x\^2$/i))) {
-          const c = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
-          if (!Number.isFinite(c)) return null;
-          A += c;
-        } else if ((m = term.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?x$/i))) {
-          const c = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : parseFloat(m[1]);
-          if (!Number.isFinite(c)) return null;
-          B += c;
-        } else if ((m = term.match(/^([+-]?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?$/))) {
-          const v = m[2] ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(m[1]);
-          if (!Number.isFinite(v)) return null;
-          C += v;
-        } else {
-          return null;
-        }
-      }
-      return { A, B, C };
-    }
-
-    const L = parsePolySide(sides[0]), R = parsePolySide(sides[1]);
-    if (!L || !R) return null;
-    const a = L.A - R.A, b = L.B - R.B, c = L.C - R.C;
-
-    if (Math.abs(a) < 1e-12) {
-      if (Math.abs(b) < 1e-12) {
-        return {
-          matched: true,
-          html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>📐 Phương trình bậc nhất:</strong><div class="ai-ans">${Math.abs(c) < 1e-12 ? '✅ Phương trình có vô số nghiệm (đúng với mọi x).' : '⚠️ Phương trình vô nghiệm.'}</div>`
-        };
-      }
-      const x = -c / b;
-      return {
-        matched: true,
-        html: `
-          <span class="ai-src-tag">⚡ David tự giải</span><br>
-          <strong>📐 Giải phương trình bậc nhất:</strong>
-          <div class="ai-math">
-            1) Chuyển vế: ${fmtClean(b)}x = ${fmtClean(-c)}<br>
-            2) Chia hai vế cho ${fmtClean(b)}: x = ${fmtClean(-c)} / ${fmtClean(b)} = <b>${fmtClean(x)}</b>
-          </div>
-          <div class="ai-ans">✅ Nghiệm: x = ${fmtClean(x)}</div>
-        `,
-        followups: ['x^2 - 5x + 6 = 0', 'Cho tôi 1 bài nâng cao']
-      };
-    }
-
-    // Quadratic equation a*x^2 + b*x + c = 0
-    const delta = b * b - 4 * a * c;
-    let body = `• Đưa về dạng chuẩn: (${fmtClean(a)})x² + (${fmtClean(b)})x + (${fmtClean(c)}) = 0<br>` +
-      `• Tính Δ = b² − 4ac = (${fmtClean(b)})² − 4·(${fmtClean(a)})·(${fmtClean(c)}) = <b>${fmtClean(delta)}</b><br>`;
-    let ans = '';
-    if (delta < -1e-12) {
-      body += `• Vì Δ &lt; 0 nên phương trình <b>vô nghiệm thực</b>.`;
-      ans = '⚠️ Phương trình vô nghiệm (x ∈ ∅)';
-    } else if (Math.abs(delta) <= 1e-12) {
-      const x = -b / (2 * a);
-      body += `• Vì Δ = 0 ⇒ nghiệm kép x₁ = x₂ = −b/(2a) = <b>${fmtClean(x)}</b>`;
-      ans = `✅ Nghiệm kép: x = ${fmtClean(x)}`;
-    } else {
-      const sq = Math.sqrt(delta);
-      const x1 = (-b + sq) / (2 * a), x2 = (-b - sq) / (2 * a);
-      body += `• Vì Δ &gt; 0 (√Δ ≈ ${fmtClean(sq)}) ⇒ có 2 nghiệm phân biệt:<br>` +
-        `&nbsp;&nbsp;x₁ = (${fmtClean(-b)} + ${fmtClean(sq)}) / ${fmtClean(2 * a)} = <b>${fmtClean(x1)}</b><br>` +
-        `&nbsp;&nbsp;x₂ = (${fmtClean(-b)} − ${fmtClean(sq)}) / ${fmtClean(2 * a)} = <b>${fmtClean(x2)}</b>`;
-      ans = `✅ x₁ = ${fmtClean(x1)} | x₂ = ${fmtClean(x2)}`;
-    }
-
-    return {
-      matched: true,
-      html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>📐 Giải phương trình bậc hai:</strong><div class="ai-math">${body}</div><div class="ai-ans">${ans}</div>`,
-      followups: ['b=5, c=8, A=60° tính a', 'Cho tôi 1 bài nâng cao']
-    };
-  }
-
-  /* ==================== 3. GRADE 10 VECTORS, STATS, ANGLES, PYTHAGORAS ==================== */
+  /* ==================== N. VECTORS, STATS (WITH Q1/Q2/Q3), ANGLES, PYTHAGORAS (LỚP 9–10) ==================== */
   function trySolveVectors(raw) {
     const vecs = [...raw.matchAll(/\(\s*([+-]?\d+(?:[.,]\d+)?)\s*[,;]\s*([+-]?\d+(?:[.,]\d+)?)\s*\)/g)];
-    if (vecs.length < 2 || !/(vecto|vectơ|vector|tích vô hướng|góc giữa|u\s*=|v\s*=|a\s*=|b\s*=)/i.test(raw)) return null;
+    if (vecs.length < 2 || !/(vecto|vectơ|vector|tích vô hướng|góc giữa|\bu\s*=|\bv\s*=)/i.test(raw)) return null;
     const x1 = parseFloat(vecs[0][1].replace(',', '.')), y1 = parseFloat(vecs[0][2].replace(',', '.'));
     const x2 = parseFloat(vecs[1][1].replace(',', '.')), y2 = parseFloat(vecs[1][2].replace(',', '.'));
     const dot = x1 * x2 + y1 * y2;
@@ -5846,111 +6860,116 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     return {
       matched: true,
       html: `
-        <span class="ai-src-tag">⚡ David • Vectơ 10</span><br>
+        <span class="ai-src-tag">⚡ David • Vectơ (Lớp 10)</span><br>
         <strong>🧭 Phép toán với u = (${fmtClean(x1)}; ${fmtClean(y1)}) và v = (${fmtClean(x2)}; ${fmtClean(y2)}):</strong>
         <div class="ai-math">
           • u + v = (<b>${fmtClean(x1 + x2)}; ${fmtClean(y1 + y2)}</b>) | u − v = (${fmtClean(x1 - x2)}; ${fmtClean(y1 - y2)})<br>
           • Độ dài: |u| ≈ ${fmt(m1)} | |v| ≈ ${fmt(m2)}<br>
-          • Tích vô hướng: u·v = ${fmtClean(x1)}·${fmtClean(x2)} + ${fmtClean(y1)}·${fmtClean(y2)} = <b>${fmtClean(dot)}</b><br>
+          • Tích vô hướng: u·v = ${fmtClean(x1)}·${fmtClean(x2)} + ${fmtClean(y1)}·${fmtClean(y2)} = <b>${fmtClean(dot)}</b>${Math.abs(dot) < 1e-12 ? ' (Vuông góc!)' : ''}<br>
           ${Number.isFinite(ang) ? `• Góc giữa 2 vectơ: cos(u,v) ≈ ${fmt(cosT, 4)} ⇒ <b>${fmt(ang)}°</b>` : ''}
         </div>
-        <div class="ai-ans">✅ Tích vô hướng u·v = ${fmtClean(dot)}${Number.isFinite(ang) ? ` | Góc ≈ ${fmt(ang)}°` : ''}</div>
+        <div class="ai-ans">✅ u·v = ${fmtClean(dot)}${Number.isFinite(ang) ? ` | Góc ≈ ${fmt(ang)}°` : ''}</div>
       `
     };
   }
 
   function trySolveStats(raw) {
-    if (!/(trung bình|trung vị|phương sai|độ lệch chuẩn|mẫu số liệu|thống kê)/i.test(raw)) return null;
-    const nums = [...raw.matchAll(/[+-]?\d+(?:\.\d+)?/g)].map((m) => parseFloat(m[0])).filter(Number.isFinite);
+    if (!/(trung bình|trung vị|tứ phân vị|phương sai|độ lệch chuẩn|mẫu số liệu|thống kê|mốt)/i.test(raw)) return null;
+    const nums = extractNums(raw);
     if (nums.length < 3) return null;
     const sorted = [...nums].sort((a, b) => a - b);
     const n = sorted.length;
+    const getMed = (arr) => (arr.length % 2 === 1 ? arr[(arr.length - 1) / 2] : (arr[arr.length / 2 - 1] + arr[arr.length / 2]) / 2);
     const mean = sorted.reduce((s, v) => s + v, 0) / n;
-    const median = n % 2 === 1 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+    const q2 = getMed(sorted);
+    const lower = sorted.slice(0, Math.floor(n / 2));
+    const upper = sorted.slice(Math.ceil(n / 2));
+    const q1 = getMed(lower), q3 = getMed(upper), iqr = q3 - q1;
     const variance = sorted.reduce((s, v) => s + (v - mean) ** 2, 0) / n;
     const sd = Math.sqrt(variance);
+    // Mode
+    const freq = new Map();
+    sorted.forEach((v) => freq.set(v, (freq.get(v) || 0) + 1));
+    const maxF = Math.max(...freq.values());
+    const modes = maxF > 1 ? [...freq.entries()].filter(([, f]) => f === maxF).map(([k]) => k).join(', ') : 'Không có';
     return {
       matched: true,
       html: `
-        <span class="ai-src-tag">⚡ David • Thống kê 10</span><br>
-        <strong>📊 Kết quả thống kê (n = ${n}):</strong>
+        <span class="ai-src-tag">⚡ David • Thống kê (Lớp 7–10)</span><br>
+        <strong>📊 Phân tích mẫu số liệu (n = ${n}):</strong>
         <div class="ai-math">
-          • Sắp xếp: ${sorted.join(', ')}<br>
-          • Số trung bình (x̄): <b>${fmt(mean)}</b> | Trung vị (Mₑ): <b>${fmt(median)}</b><br>
-          • Khoảng biến thiên R = ${fmt(sorted[n - 1] - sorted[0])}<br>
+          • Sắp xếp: ${sorted.join('; ')}<br>
+          • Trung bình (x̄): <b>${fmt(mean)}</b> | Mốt (M₀): ${modes}<br>
+          • Tứ phân vị: Q₁ = <b>${fmt(q1)}</b> | Q₂ (Trung vị) = <b>${fmt(q2)}</b> | Q₃ = <b>${fmt(q3)}</b><br>
+          • Khoảng biến thiên R = ${fmt(sorted[n - 1] - sorted[0])} | Δ<sub>Q</sub> = Q₃ − Q₁ = <b>${fmt(iqr)}</b><br>
           • Phương sai s² ≈ <b>${fmt(variance)}</b> | Độ lệch chuẩn s ≈ <b>${fmt(sd)}</b>
         </div>
-        <div class="ai-ans">✅ Trung bình ≈ ${fmt(mean)} | Trung vị = ${fmt(median)} | Độ lệch chuẩn ≈ ${fmt(sd)}</div>
+        <div class="ai-ans">✅ x̄ ≈ ${fmt(mean)} | Q₁=${fmt(q1)}, Q₂=${fmt(q2)}, Q₃=${fmt(q3)} | s ≈ ${fmt(sd)}</div>
       `
     };
   }
 
   function tryConvertAngle(raw) {
     const low = raw.toLowerCase();
-    // Degrees to radians
     const mDeg = low.match(/(\d+(?:[.,]\d+)?)\s*(?:°|độ)\s*(?:đổi\s*)?(?:ra|sang|=|to)\s*(?:rad|radian)/i);
     if (mDeg) {
       const deg = parseFloat(mDeg[1].replace(',', '.'));
       const g = gcd(deg * 10, 1800);
       const num = Math.round(deg * 10) / g, den = 1800 / g;
       const frac = den === 1 ? `${num}π` : num === 1 ? `π/${den}` : `${num}π/${den}`;
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>🔄 Đổi ${fmtClean(deg)}° sang Radian:</strong><div class="ai-math">${fmtClean(deg)}° = ${fmtClean(deg)} · π / 180 = <b>${frac}</b> ≈ ${fmt(deg * D, 4)} rad</div><div class="ai-ans">✅ ${fmtClean(deg)}° = ${frac} rad</div>`
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Đổi góc</span><br><strong>🔄 Đổi ${fmtClean(deg)}° sang Radian:</strong><div class="ai-math">${fmtClean(deg)}° = ${fmtClean(deg)} · π / 180 = <b>${frac}</b> ≈ ${fmt(deg * D, 4)} rad</div><div class="ai-ans">✅ ${fmtClean(deg)}° = ${frac} rad</div>` };
     }
-    // Radians (with pi) to degrees
     const mRad = low.match(/(\d*(?:[.,]\d+)?)?\s*(?:pi|π)\s*(?:\/\s*(\d+(?:[.,]\d+)?))?\s*(?:rad|radian)?\s*(?:đổi\s*)?(?:ra|sang|=|to)\s*(?:độ|°|deg)/i);
     if (mRad) {
       const num = mRad[1] ? parseFloat(mRad[1].replace(',', '.')) : 1;
       const den = mRad[2] ? parseFloat(mRad[2].replace(',', '.')) : 1;
       const deg = (num * 180) / den;
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>🔄 Đổi Radian sang Độ:</strong><div class="ai-math">Thay π = 180° ⇒ (${fmtClean(num)} · 180°) / ${fmtClean(den)} = <b>${fmtClean(deg)}°</b></div><div class="ai-ans">✅ Kết quả: ${fmtClean(deg)}°</div>`
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Đổi góc</span><br><strong>🔄 Đổi Radian sang Độ:</strong><div class="ai-math">Thay π = 180° ⇒ (${fmtClean(num)} · 180°) / ${fmtClean(den)} = <b>${fmtClean(deg)}°</b></div><div class="ai-ans">✅ Kết quả: ${fmtClean(deg)}°</div>` };
     }
     return null;
   }
 
-  function trySolvePythagoras(raw) {
+  function trySolveRightTriangle(raw) {
     if (!/(pythagor|pitago|tam giác vuông|cạnh huyền)/i.test(raw)) return null;
-    const nums = [...raw.matchAll(/\b\d+(?:[.,]\d+)?\b/g)].map((m) => parseFloat(m[0].replace(',', '.'))).filter((v) => v > 0);
+    const nums = extractPositiveNums(raw);
     if (nums.length !== 2) return null;
     const low = raw.toLowerCase();
+    let b, c, a;
     if (/(tính|tìm).{0,18}cạnh huyền|2 cạnh góc vuông|hai cạnh góc vuông/i.test(low)) {
-      const [x, y] = nums, h = Math.hypot(x, y);
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>📐 Định lý Pythagore (tìm cạnh huyền):</strong><div class="ai-math">c = √(${fmtClean(x)}² + ${fmtClean(y)}²) = √${fmtClean(x * x + y * y)} ≈ <b>${fmtClean(h)}</b></div><div class="ai-ans">✅ Cạnh huyền ≈ ${fmtClean(h)}</div>`
-      };
-    }
-    if (/cạnh huyền.{0,12}\d/i.test(low)) {
-      const hyp = Math.max(nums[0], nums[1]), leg = Math.min(nums[0], nums[1]);
-      if (hyp <= leg) return null;
-      const other = Math.sqrt(hyp * hyp - leg * leg);
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>📐 Định lý Pythagore (tìm cạnh góc vuông):</strong><div class="ai-math">b = √(${fmtClean(hyp)}² − ${fmtClean(leg)}²) = √${fmtClean(hyp * hyp - leg * leg)} ≈ <b>${fmtClean(other)}</b></div><div class="ai-ans">✅ Cạnh góc vuông còn lại ≈ ${fmtClean(other)}</div>`
-      };
-    }
-    return null;
+      [b, c] = nums; a = Math.hypot(b, c);
+    } else if (/cạnh huyền.{0,12}\d/i.test(low)) {
+      a = Math.max(nums[0], nums[1]); b = Math.min(nums[0], nums[1]);
+      if (a <= b) return null;
+      c = Math.sqrt(a * a - b * b);
+    } else return null;
+
+    const h = (b * c) / a, bp = (b * b) / a, cp = (c * c) / a, S = (b * c) / 2;
+    const B = Math.asin(b / a) / D, C = 90 - B;
+    return {
+      matched: true,
+      html: `
+        <span class="ai-src-tag">⚡ David • Hệ thức lượng Δ vuông (Lớp 7–9)</span><br>
+        <strong>📐 Tam giác vuông (cạnh góc vuông ${fmtClean(b)}, ${fmtClean(c)} | huyền ${fmtClean(a)}):</strong>
+        <div class="ai-math">
+          • Pythagore: a² = b² + c² ⇒ Cạnh huyền a ≈ <b>${fmtClean(a)}</b><br>
+          • Đường cao ứng cạnh huyền: h = bc/a ≈ <b>${fmt(h)}</b><br>
+          • Hình chiếu 2 cạnh góc vuông: b' ≈ ${fmt(bp)} | c' ≈ ${fmt(cp)}<br>
+          • Diện tích S = <b>${fmtClean(S)}</b> | 2 góc nhọn: <b>${fmt(B)}°</b> và <b>${fmt(C)}°</b>
+        </div>
+        <div class="ai-ans">✅ Huyền ≈ ${fmtClean(a)} | h ≈ ${fmt(h)} | S = ${fmtClean(S)}</div>
+      `
+    };
   }
 
-  /* ==================== NUMERIC EXPRESSION PARSER FOR TRIANGLE PARAMS ==================== */
+  /* ==================== O. TRIANGLE TRIGONOMETRY ENGINE (LỚP 10 — CORE) ==================== */
   function parseMathVal(raw) {
     if (raw === undefined || raw === null) return NaN;
     const s = String(raw).trim()
-      .replace(/,/g, '.')
-      .replace(/[−–—]/g, '-')
+      .replace(/,/g, '.').replace(/[−–—]/g, '-')
       .replace(/căn\s*bậc\s*hai\s*(của\s*)?/gi, '√')
-      .replace(/căn\s*/gi, '√')
-      .replace(/can\s*/gi, '√')
-      .replace(/sqrt\s*\(([^)]+)\)/gi, '√$1')
-      .replace(/sqrt\s*/gi, '√')
-      .replace(/×|·|\*/g, '*')
-      .replace(/\s+/g, '');
-
+      .replace(/căn\s*/gi, '√').replace(/can\s*/gi, '√')
+      .replace(/sqrt\s*\(([^)]+)\)/gi, '√$1').replace(/sqrt\s*/gi, '√')
+      .replace(/×|·|\*/g, '*').replace(/\s+/g, '');
     const parts = s.split('/');
     if (parts.length === 2) {
       const n1 = parseTerm(parts[0]), n2 = parseTerm(parts[1]);
@@ -5984,7 +7003,6 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     return null;
   }
 
-  /* ==================== CONCISE & CLEAR TRIANGLE REPORT ==================== */
   function buildConciseTriangleReport(a, b, c, A, B, C, title, coreSteps, rawQuery) {
     const low = (rawQuery || '').toLowerCase();
     const p = (a + b + c) / 2;
@@ -5998,50 +7016,30 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
 
     const maxAng = Math.max(A, B, C);
     const triType = Math.abs(maxAng - 90) < 0.08 ? 'Tam giác vuông' : maxAng > 90 ? 'Tam giác tù' : 'Tam giác nhọn';
-
     lastSolvedEnglish = `In triangle ABC: a ≈ ${fmt(a)}, b ≈ ${fmt(b)}, c ≈ ${fmt(c)}; angles A ≈ ${fmt(A)}°, B ≈ ${fmt(B)}°, C ≈ ${fmt(C)}°. Area S ≈ ${fmt(S)}, R ≈ ${fmt(R)}, r ≈ ${fmt(r)}.`;
 
-    const extraSteps = [];
-    const highlights = [];
+    const extraSteps = [], highlights = [];
     const askS = /(diện tích|\bs\b|area)/i.test(rawQuery);
-    const askR = /(\bR\b|ngoại tiếp|bán kính)/i.test(rawQuery);
-    const askr = /(\br\b|nội tiếp)/.test(rawQuery);
     const askM = /(trung tuyến|m_?[abc]|m[ₐᵦ꜀])/i.test(low);
     const askH = /(đường cao|h_?[abc])/i.test(low);
     const askAng = /(góc|angle)/i.test(low);
 
-    if (askS || askR || askr || askH) {
+    if (askS || /\bR\b|ngoại tiếp|bán kính|\br\b|nội tiếp/.test(rawQuery) || askH) {
       extraSteps.push(`• Diện tích (Hê-rông, p = ${fmt(p)}): <b>S ≈ ${fmt(S)}</b>`);
       if (askS) highlights.push(`S ≈ ${fmt(S)}`);
     }
-    if (/\bR\b|ngoại tiếp/.test(rawQuery)) {
-      extraSteps.push(`• Bán kính ngoại tiếp: R = abc/(4S) ≈ <b>${fmt(R)}</b>`);
-      highlights.push(`R ≈ ${fmt(R)}`);
-    }
-    if (/\br\b|nội tiếp/.test(rawQuery)) {
-      extraSteps.push(`• Bán kính nội tiếp: r = S/p ≈ <b>${fmt(r)}</b>`);
-      highlights.push(`r ≈ ${fmt(r)}`);
-    }
-    if (askM) {
-      extraSteps.push(`• Trung tuyến: m<sub>a</sub> ≈ <b>${fmt(ma)}</b>, m<sub>b</sub> ≈ ${fmt(mb)}, m<sub>c</sub> ≈ ${fmt(mc)}`);
-      highlights.push(`mₐ ≈ ${fmt(ma)}`);
-    }
-    if (askH) {
-      extraSteps.push(`• Đường cao: h<sub>a</sub> = 2S/a ≈ <b>${fmt(ha)}</b>`);
-      highlights.push(`hₐ ≈ ${fmt(ha)}`);
-    }
-    if (askAng && !highlights.length) {
-      highlights.push(`A ≈ ${fmt(A)}°`, `B ≈ ${fmt(B)}°`, `C ≈ ${fmt(C)}°`);
-    }
+    if (/\bR\b|ngoại tiếp/.test(rawQuery)) { extraSteps.push(`• Bán kính ngoại tiếp: R = abc/(4S) ≈ <b>${fmt(R)}</b>`); highlights.push(`R ≈ ${fmt(R)}`); }
+    if (/\br\b|nội tiếp/.test(rawQuery)) { extraSteps.push(`• Bán kính nội tiếp: r = S/p ≈ <b>${fmt(r)}</b>`); highlights.push(`r ≈ ${fmt(r)}`); }
+    if (askM) { extraSteps.push(`• Trung tuyến: m<sub>a</sub> ≈ <b>${fmt(ma)}</b>, m<sub>b</sub> ≈ ${fmt(mb)}, m<sub>c</sub> ≈ ${fmt(mc)}`); highlights.push(`mₐ ≈ ${fmt(ma)}`); }
+    if (askH) { extraSteps.push(`• Đường cao: h<sub>a</sub> = 2S/a ≈ <b>${fmt(ha)}</b>`); highlights.push(`hₐ ≈ ${fmt(ha)}`); }
+    if (askAng && !highlights.length) highlights.push(`A ≈ ${fmt(A)}°`, `B ≈ ${fmt(B)}°`, `C ≈ ${fmt(C)}°`);
 
-    const ansSummary = highlights.length
-      ? highlights.join(' | ')
-      : `a ≈ ${fmt(a)}, b ≈ ${fmt(b)}, c ≈ ${fmt(c)} | S ≈ ${fmt(S)} | R ≈ ${fmt(R)}`;
+    const ansSummary = highlights.length ? highlights.join(' | ') : `a ≈ ${fmt(a)}, b ≈ ${fmt(b)}, c ≈ ${fmt(c)} | S ≈ ${fmt(S)} | R ≈ ${fmt(R)}`;
 
     return {
       matched: true,
       html: `
-        <span class="ai-src-tag">⚡ David tự giải</span><br>
+        <span class="ai-src-tag">⚡ David • Hệ thức lượng (Lớp 10)</span><br>
         <strong>📐 ${title}</strong>
         <div class="ai-math">${[...coreSteps, ...extraSteps].join('<br>')}</div>
         <div class="ai-ans">✅ Đáp số: ${ansSummary} <span style="font-weight:500;font-size:.82rem">(${triType})</span></div>
@@ -6060,103 +7058,43 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     };
   }
 
-  /* ==================== GENERATE ADVANCED CHALLENGE ==================== */
   function generateHardChallenge() {
     const kind = rnd(0, 4);
     if (kind === 0) {
-      const b = rnd(5, 10), c = rnd(6, 12);
-      const obtuse = rnd(0, 1) === 1;
-      const A = obtuse ? 120 : 60;
-      const S = 0.5 * b * c * Math.sin(A * D);
-      const a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D));
-      const R = a / (2 * Math.sin(A * D));
+      const b = rnd(5, 10), c = rnd(6, 12), obtuse = rnd(0, 1) === 1, A = obtuse ? 120 : 60;
+      const S = 0.5 * b * c * Math.sin(A * D), a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D)), R = a / (2 * Math.sin(A * D));
       lastGenerated = {
         q: `Cho ΔABC có b = ${b}, c = ${c}, diện tích S = ${fmt(S)} và góc A ${obtuse ? 'TÙ' : 'NHỌN'}. Tính cạnh a và bán kính R.`,
-        sol: `
-          <span class="ai-src-tag">⚡ David giải nhanh</span><br>
-          <strong>📖 Bài toán ngược biết diện tích S:</strong>
-          <div class="ai-math">
-            1) sin A = 2S/(bc) ≈ ${(2 * S / (b * c)).toFixed(4)} ⇒ A = ${A}° (vì góc ${obtuse ? 'tù' : 'nhọn'})<br>
-            2) Cosin: a = √(${b}² + ${c}² − 2·${b}·${c}·cos ${A}°) ≈ <b>${fmt(a)}</b><br>
-            3) Sin: R = a/(2·sin ${A}°) ≈ <b>${fmt(R)}</b>
-          </div>
-          <div class="ai-ans">✅ Đáp số: a ≈ ${fmt(a)} | R ≈ ${fmt(R)}</div>
-        `
+        sol: `<span class="ai-src-tag">⚡ David giải nhanh</span><br><strong>📖 Bài toán ngược biết diện tích S:</strong><div class="ai-math">1) sin A = 2S/(bc) ≈ ${(2 * S / (b * c)).toFixed(4)} ⇒ A = ${A}°<br>2) Cosin: a ≈ <b>${fmt(a)}</b> | Sin: R ≈ <b>${fmt(R)}</b></div><div class="ai-ans">✅ a ≈ ${fmt(a)} | R ≈ ${fmt(R)}</div>`
       };
     } else if (kind === 1) {
       const [a, b, c] = [[13, 14, 15], [7, 8, 9], [10, 11, 13], [8, 10, 12]][rnd(0, 3)];
-      const p = (a + b + c) / 2;
-      const S = Math.sqrt(p * (p - a) * (p - b) * (p - c));
-      const R = (a * b * c) / (4 * S), r = S / p;
-      const ma = Math.sqrt((b * b + c * c) / 2 - (a * a) / 4);
+      const p = (a + b + c) / 2, S = Math.sqrt(p * (p - a) * (p - b) * (p - c)), R = (a * b * c) / (4 * S), r = S / p, ma = Math.sqrt((b * b + c * c) / 2 - (a * a) / 4);
       lastGenerated = {
-        q: `Cho ΔABC có a = ${a}, b = ${b}, c = ${c}. Tính diện tích S, bán kính R, r và trung tuyến mₐ.`,
-        sol: `
-          <span class="ai-src-tag">⚡ David giải nhanh</span><br>
-          <strong>📖 Chuỗi công thức Hê-rông → R, r, mₐ:</strong>
-          <div class="ai-math">
-            1) p = ${fmt(p)} ⇒ S = √[${fmt(p)}·${fmt(p - a)}·${fmt(p - b)}·${fmt(p - c)}] ≈ <b>${fmt(S)}</b><br>
-            2) R = abc/(4S) ≈ <b>${fmt(R)}</b> | r = S/p ≈ <b>${fmt(r)}</b><br>
-            3) mₐ = √[(${b}² + ${c}²)/2 − ${a}²/4] ≈ <b>${fmt(ma)}</b>
-          </div>
-          <div class="ai-ans">✅ S ≈ ${fmt(S)} | R ≈ ${fmt(R)} | r ≈ ${fmt(r)} | mₐ ≈ ${fmt(ma)}</div>
-        `
+        q: `Cho ΔABC có a = ${a}, b = ${b}, c = ${c}. Tính S, R, r và trung tuyến mₐ.`,
+        sol: `<span class="ai-src-tag">⚡ David giải nhanh</span><br><strong>📖 Chuỗi công thức Hê-rông → R, r, mₐ:</strong><div class="ai-math">1) p = ${fmt(p)} ⇒ S ≈ <b>${fmt(S)}</b><br>2) R ≈ <b>${fmt(R)}</b> | r ≈ <b>${fmt(r)}</b> | mₐ ≈ <b>${fmt(ma)}</b></div><div class="ai-ans">✅ S ≈ ${fmt(S)} | R ≈ ${fmt(R)} | r ≈ ${fmt(r)} | mₐ ≈ ${fmt(ma)}</div>`
       };
     } else if (kind === 2) {
-      const d = rnd(25, 60);
-      const [a1, a2] = [[30, 60], [25, 45], [30, 50], [35, 55]][rnd(0, 3)];
-      const m2t = d * Math.sin(a1 * D) / Math.sin((a2 - a1) * D);
-      const H = m2t * Math.sin(a2 * D) + 1.6;
+      const d = rnd(25, 60), [a1, a2] = [[30, 60], [25, 45], [30, 50], [35, 55]][rnd(0, 3)];
+      const m2t = d * Math.sin(a1 * D) / Math.sin((a2 - a1) * D), H = m2t * Math.sin(a2 * D) + 1.6;
       lastGenerated = {
         q: `Từ 2 điểm cách nhau ${d} m thẳng hàng chân tháp, đo góc nâng ${a1}° và ${a2}° (tầm mắt 1,6 m). Tính chiều cao H.`,
-        sol: `
-          <span class="ai-src-tag">⚡ David giải nhanh</span><br>
-          <strong>📖 Đo chiều cao 2 điểm (Định lý Sin):</strong>
-          <div class="ai-math">
-            1) Góc đỉnh T = ${a2}° − ${a1}° = ${a2 - a1}°<br>
-            2) M₂T = ${d}·sin ${a1}° / sin ${a2 - a1}° ≈ ${fmt(m2t)} m<br>
-            3) H = M₂T·sin ${a2}° + 1,6 ≈ <b>${fmt(H)} m</b>
-          </div>
-          <div class="ai-ans">✅ Chiều cao tháp H ≈ ${fmt(H)} m</div>
-        `
+        sol: `<span class="ai-src-tag">⚡ David giải nhanh</span><br><strong>📖 Đo chiều cao 2 điểm (Định lý Sin):</strong><div class="ai-math">1) Góc đỉnh T = ${a2 - a1}°<br>2) M₂T ≈ ${fmt(m2t)} m ⇒ H ≈ <b>${fmt(H)} m</b></div><div class="ai-ans">✅ Chiều cao tháp H ≈ ${fmt(H)} m</div>`
       };
     } else if (kind === 3) {
-      const [expr, cosStr, degStr] = [
-        ['b² + c² − a² = bc', '1/2', '60°'],
-        ['b² + c² − a² = −bc', '−1/2', '120°'],
-        ['a² = b² + c² − √2·bc', '√2/2', '45°'],
-        ['a² = b² + c² + √3·bc', '−√3/2', '150°']
-      ][rnd(0, 3)];
+      const [expr, cosStr, degStr] = [['b² + c² − a² = bc', '1/2', '60°'], ['b² + c² − a² = −bc', '−1/2', '120°'], ['a² = b² + c² − √2·bc', '√2/2', '45°'], ['a² = b² + c² + √3·bc', '−√3/2', '150°']][rnd(0, 3)];
       lastGenerated = {
         q: `Cho ΔABC thỏa mãn ${expr}. Tìm số đo chính xác của góc A.`,
-        sol: `
-          <span class="ai-src-tag">⚡ David giải nhanh</span><br>
-          <strong>📖 Biến đổi nhanh về Hệ quả Cosin:</strong>
-          <div class="ai-math">
-            1) Chuyển vế rồi chia cho 2bc: cos A = (b² + c² − a²)/(2bc) = <b>${cosStr}</b><br>
-            2) Suy ra góc <b>A = ${degStr}</b>
-          </div>
-          <div class="ai-ans">✅ Góc A = ${degStr}</div>
-        `
+        sol: `<span class="ai-src-tag">⚡ David giải nhanh</span><br><strong>📖 Biến đổi nhanh về Hệ quả Cosin:</strong><div class="ai-math">cos A = (b² + c² − a²)/(2bc) = <b>${cosStr}</b> ⇒ <b>A = ${degStr}</b></div><div class="ai-ans">✅ Góc A = ${degStr}</div>`
       };
     } else {
       const b = rnd(5, 10), c = rnd(5, 10), A = [60, 120][rnd(0, 1)];
-      const a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D));
-      const S = 0.5 * b * c * Math.sin(A * D), ha = (2 * S) / a;
+      const a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D)), S = 0.5 * b * c * Math.sin(A * D), ha = (2 * S) / a;
       lastGenerated = {
         q: `Cho ΔABC có b = ${b}, c = ${c}, góc A = ${A}°. Tính đường cao hₐ kẻ từ đỉnh A.`,
-        sol: `
-          <span class="ai-src-tag">⚡ David giải nhanh</span><br>
-          <strong>📖 Kết hợp Cosin + 2 công thức Diện tích:</strong>
-          <div class="ai-math">
-            1) Cosin: a = √(${b}² + ${c}² − 2·${b}·${c}·cos ${A}°) ≈ ${fmt(a)}<br>
-            2) S = ½·${b}·${c}·sin ${A}° ≈ ${fmt(S)} ⇒ hₐ = 2S/a ≈ <b>${fmt(ha)}</b>
-          </div>
-          <div class="ai-ans">✅ Đường cao hₐ ≈ ${fmt(ha)}</div>
-        `
+        sol: `<span class="ai-src-tag">⚡ David giải nhanh</span><br><strong>📖 Kết hợp Cosin + Diện tích:</strong><div class="ai-math">1) a ≈ ${fmt(a)}<br>2) S ≈ ${fmt(S)} ⇒ hₐ = 2S/a ≈ <b>${fmt(ha)}</b></div><div class="ai-ans">✅ Đường cao hₐ ≈ ${fmt(ha)}</div>`
       };
     }
-
     return {
       matched: true,
       html: `<span class="ai-src-tag">⚡ David ra đề</span><br><strong>🔥 Bài vận dụng cao cho bạn:</strong><div class="ai-math">${lastGenerated.q}</div><p style="font-size:.84rem;color:var(--text-muted)">Thử tính nháp rồi bấm nút bên dưới để xem lời giải ngắn gọn nhé!</p>`,
@@ -6164,54 +7102,74 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     };
   }
 
-  /* ==================== DAVID LOCAL-FIRST KNOWLEDGE & SOLVER ==================== */
+  /* ==================== MAIN DISPATCHER: GRADE 1 -> GRADE 10 ==================== */
   function solveOfflineAI(rawText) {
     const text = rawText.trim();
     const low = text.toLowerCase();
 
-    // 0. Greetings, Thanks, Banter
-    if (/^(chào|xin chào|hello|hi|hey|david|david ơi|bạn là ai|mày là ai|bạn tên gì|giúp gì được|làm được gì)/i.test(low) && low.length < 48) {
+    // 0. Menu / Help / Greetings
+    if (/^(menu|hướng dẫn|làm được gì|toán 1|chương trình toán|danh sách)/i.test(low) || /menu toán 1/i.test(low)) {
       return {
         matched: true,
-        html: `<span class="ai-src-tag">⚡ David</span><br><strong>👋 Chào bạn! Mình là David — trợ lý Toán 10.</strong><p>Mình giải nhanh từ phép tính cơ bản (<i>1+1, 2^10, √144</i>), <b>phương trình bậc 1/bậc 2</b>, <b>vectơ, thống kê</b> đến toàn bộ <b>Hệ thức lượng trong tam giác</b>. Câu nào ngoài khả năng mình sẽ chuyển sang <b>Gemini</b> hỗ trợ bạn!</p>`,
-        followups: ['1+1', 'x^2 - 5x + 6 = 0', 'b=8, c=10, S=20√3 góc A tù tính a']
+        html: `
+          <span class="ai-src-tag">📚 David • Toán Lớp 1 → Lớp 10</span><br>
+          <strong>🎯 Mình giải được ngay tất cả các mảng sau (Offline 100%):</strong>
+          <ul>
+            <li><b>Lớp 1–5:</b> Cộng trừ nhân chia, chia có dư, phân số tối giản, đổi đơn vị đo, Tổng–Hiệu, Tổng–Tỉ, Hiệu–Tỉ, chuyển động (s-v-t), phần trăm, chu vi &amp; diện tích các hình.</li>
+            <li><b>Lớp 6–8:</b> Số nguyên tố, phân tích thừa số, ƯCLN/BCNN, tìm ước, hằng đẳng thức, phân tích nhân tử, PT &amp; BPT bậc nhất, PT chứa dấu | |.</li>
+            <li><b>Lớp 9:</b> Hệ PT 2 ẩn, PT bậc 2 + Vi-ét, PT trùng phương/bậc 3, Hệ thức lượng Δ vuông, Hình trụ / nón / cầu.</li>
+            <li><b>Lớp 10:</b> Tập hợp, khảo sát Parabol y=ax²+bx+c, BPT bậc 2, <b>Hệ thức lượng trong tam giác</b>, Vectơ &amp; Tọa độ Oxy (đường thẳng, đường tròn, khoảng cách), Tổ hợp/Chỉnh hợp/Hoán vị/Nhị thức Newton, Thống kê (Q₁, Q₂, Q₃, s², s).</li>
+          </ul>
+        `,
+        followups: ['Tổng hai số là 20, hiệu là 4', '2x + y = 5 và x - y = 1', 'y = x^2 - 4x + 3', 'A(1,2), B(4,6), C(5,0)']
+      };
+    }
+    if (/^(chào|xin chào|hello|hi|hey|david|david ơi|bạn là ai|mày là ai|bạn tên gì)/i.test(low) && low.length < 48) {
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Toán 1 → 10</span><br><strong>👋 Chào bạn! Mình là David — giải Toán từ Lớp 1 đến Lớp 10.</strong><p>Bạn cứ gõ thẳng phép tính, phân số, phương trình, hệ phương trình, hình học hay bài Toán 10 bất kỳ — mình giải liền từng bước!</p>`,
+        followups: ['Menu Toán 1 đến 10', '2/3 + 1/4', '2x + y = 5 và x - y = 1']
       };
     }
     if (/^(cảm ơn|cám ơn|thank|thanks|ok|hay quá|giỏi quá|đỉnh quá|tốt quá)/i.test(low) && low.length < 40) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David</span><br><strong>😄 Không có gì đâu!</strong> Cứ gửi tiếp bài toán hoặc công thức bạn cần nhé.`,
-        followups: ['Cho tôi 1 bài nâng cao', 'Mẹo bấm Casio']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David</span><br><strong>😄 Không có gì đâu!</strong> Cứ gửi tiếp bài toán bạn cần giải nhé.`, followups: ['Menu Toán 1 đến 10', 'Cho tôi 1 bài nâng cao'] };
     }
     if (/(ngu|gà|dốt|kém|ngáo)/i.test(low) && low.length < 50) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David</span><br><strong>😅 Hihi mình đã nâng cấp bộ não rồi nha!</strong> Giờ từ <i>1+1</i>, phương trình bậc 2 cho tới Hệ thức lượng vận dụng cao mình cân hết — thử đố lại đi!`,
-        followups: ['1+1', '2x^2 - 5x + 2 = 0', 'Cho tôi 1 bài nâng cao']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Toán 1 → 10</span><br><strong>😎 Mình đã nâng cấp trọn bộ Toán Lớp 1 → Lớp 10 rồi nha!</strong> Thử đố từ <i>1+1</i>, <i>2/3 + 1/4</i> đến <i>Hệ PT, Parabol, Oxy, Nhị thức Newton</i> xem nào!`, followups: ['1+1', '2x + y = 5 và x - y = 1', 'khai triển (x + 2)^4'] };
     }
 
-    // 1. Follow-up: Show solution of generated problem or English CLIL summary
+    // 1. Follow-ups & Generate Challenge
     if (lastGenerated && /^(xem lời giải|lời giải|giải|đáp án|giải đi|solution)/i.test(low)) {
-      const sol = lastGenerated.sol;
-      lastGenerated = null;
+      const sol = lastGenerated.sol; lastGenerated = null;
       return { matched: true, html: sol, followups: ['Cho tôi 1 bài nâng cao khác', 'Mẹo bấm Casio'] };
     }
     if (lastSolvedEnglish && /(tiếng anh|english|clil|thuyết trình)/i.test(low) && low.length < 65) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David • CLIL</span><br><strong>🗣️ Câu thuyết trình tiếng Anh cho bài vừa giải:</strong><div class="ai-math">“${lastSolvedEnglish}”</div>`,
-        followups: ['Cho tôi 1 bài nâng cao khác']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • CLIL</span><br><strong>🗣️ Câu thuyết trình tiếng Anh:</strong><div class="ai-math">“${lastSolvedEnglish}”</div>`, followups: ['Cho tôi 1 bài nâng cao khác'] };
     }
-
-    // 2. Generate advanced problem
     if (/(cho.*bài|tạo.*bài|tạo.*đề|bài.*nâng cao|vận dụng cao|bài.*khó|đổi bài|thử thách)/i.test(low) && !/[=:]\s*\d/.test(low)) {
       return generateHardChallenge();
     }
 
-    // 3. Algebraic Cosine Recognition (b^2 + c^2 - a^2 = k*bc)
+    // 2. Specialized Grade 1–10 Modules
+    let res;
+    if ((res = tryConvertAngle(text))) return res;
+    if ((res = tryUnitConvert(text))) return res;
+    if ((res = tryNumberTheory(text))) return res;
+    if ((res = tryElementaryWordProblems(text))) return res;
+    if ((res = tryBasicGeometry(text))) return res;
+    if ((res = tryCombinatorics(text))) return res;
+    if ((res = trySets(text))) return res;
+    if ((res = tryOxyGeometry(text))) return res;
+    if ((res = trySolveVectors(text))) return res;
+    if ((res = trySolveSystem2(text))) return res;
+    if ((res = tryAnalyzeQuadraticFunc(text))) return res;
+    if ((res = trySolveInequality(text))) return res;
+    if ((res = trySolveEquation(text))) return res;
+    if ((res = trySolveStats(text))) return res;
+    if ((res = trySolveRightTriangle(text))) return res;
+
+    // 3. Triangle Trigonometry (Grade 10 Core)
+    // 3a. Algebraic Cosine Recognition
     if (/(b\^?2|b²).*(c\^?2|c²).*(a\^?2|a²)|(a\^?2|a²).*(b\^?2|b²).*(c\^?2|c²)/i.test(low)) {
       let cosA = null;
       const clean = low.replace(/\s+/g, '').replace(/²/g, '^2').replace(/[−–]/g, '-');
@@ -6226,24 +7184,11 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       }
       if (cosA !== null && Math.abs(cosA) <= 1) {
         const deg = Math.acos(clamp(cosA, -1, 1)) / D;
-        return {
-          matched: true,
-          html: `
-            <span class="ai-src-tag">⚡ David tự giải</span><br>
-            <strong>🧠 Biến đổi nhanh về Hệ quả Cosin:</strong>
-            <div class="ai-math">
-              1) Hệ quả Cosin: cos A = (b² + c² − a²) / (2bc)<br>
-              2) Thay đề bài vào ta rút gọn: cos A = <b>${fmt(cosA, 4)}</b><br>
-              3) Bấm SHIFT + cos ⇒ <b>∠A = ${fmt(deg)}°</b>
-            </div>
-            <div class="ai-ans">✅ Góc A = ${fmt(deg)}° (${deg < 90 ? 'Góc nhọn' : deg > 90 ? 'Góc tù' : 'Góc vuông'})</div>
-          `,
-          followups: ['Cho tôi 1 bài nâng cao tương tự']
-        };
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Hệ thức lượng</span><br><strong>🧠 Biến đổi nhanh về Hệ quả Cosin:</strong><div class="ai-math">1) cos A = (b² + c² − a²)/(2bc) = <b>${fmt(cosA, 4)}</b><br>2) Bấm SHIFT + cos ⇒ <b>∠A = ${fmt(deg)}°</b></div><div class="ai-ans">✅ Góc A = ${fmt(deg)}°</div>`, followups: ['Cho tôi 1 bài nâng cao tương tự'] };
       }
     }
 
-    // 4. 2-Point Elevation Height Problem
+    // 3b. 2-Point Elevation Height
     if (/(tháp|tòa nhà|cột cờ|hải đăng|góc nâng|2 điểm|hai điểm|hai vị trí)/i.test(low)) {
       const angs = [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:°|độ|deg)/gi)].map((m) => parseMathVal(m[1]));
       const dists = [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:m\b|mét|met)/gi)].map((m) => parseMathVal(m[1]));
@@ -6253,144 +7198,49 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
         const eye = eyeM ? parseMathVal(eyeM[1]) : 0;
         const d = dists.find((v) => Math.abs(v - eye) > 1e-6) || dists[0];
         if (a2 > a1 && a1 > 0 && a2 < 90 && d > 0) {
-          const apex = a2 - a1;
-          const m2t = d * Math.sin(a1 * D) / Math.sin(apex * D);
-          const h = m2t * Math.sin(a2 * D);
-          const H = h + eye;
-          return {
-            matched: true,
-            html: `
-              <span class="ai-src-tag">⚡ David tự giải</span><br>
-              <strong>🗼 Đo chiều cao từ 2 điểm (3 bước gọn):</strong>
-              <div class="ai-math">
-                1) Góc đỉnh T = ${fmt(a2)}° − ${fmt(a1)}° = <b>${fmt(apex)}°</b> (góc ngoài)<br>
-                2) Định lý Sin: M₂T = ${fmt(d)}·sin ${fmt(a1)}° / sin ${fmt(apex)}° ≈ <b>${fmt(m2t)} m</b><br>
-                3) Chiều cao: H = M₂T·sin ${fmt(a2)}°${eye > 0 ? ` + ${fmt(eye)}` : ''} ≈ <b>${fmt(H)} m</b>
-              </div>
-              <div class="ai-ans">✅ Chiều cao H ≈ ${fmt(H)} m</div>
-            `,
-            followups: ['Cho tôi 1 bài nâng cao khác']
-          };
+          const apex = a2 - a1, m2t = d * Math.sin(a1 * D) / Math.sin(apex * D), H = m2t * Math.sin(a2 * D) + eye;
+          return { matched: true, html: `<span class="ai-src-tag">⚡ David • Hệ thức lượng</span><br><strong>🗼 Đo chiều cao từ 2 điểm:</strong><div class="ai-math">1) Góc đỉnh T = ${fmt(apex)}°<br>2) M₂T = ${fmt(d)}·sin ${fmt(a1)}° / sin ${fmt(apex)}° ≈ <b>${fmt(m2t)} m</b><br>3) H = M₂T·sin ${fmt(a2)}°${eye > 0 ? ` + ${fmt(eye)}` : ''} ≈ <b>${fmt(H)} m</b></div><div class="ai-ans">✅ Chiều cao H ≈ ${fmt(H)} m</div>` };
         }
       }
     }
 
-    // 5. River Width Triangulation
+    // 3c. River Width
     if (/(sông|bờ sông|chiều rộng|khúc sông)/i.test(low)) {
       const angs = [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:°|độ|deg)/gi)].map((m) => parseMathVal(m[1]));
-      const cVal = extractNamedValue(text, ['AB', 'c', 'đoạn chuẩn', 'cách nhau']) ||
-        ([...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:m\b|mét)/gi)].map((m) => parseMathVal(m[1]))[0] || null);
+      const cVal = extractNamedValue(text, ['AB', 'c', 'đoạn chuẩn', 'cách nhau']) || ([...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:m\b|mét)/gi)].map((m) => parseMathVal(m[1]))[0] || null);
       if (angs.length >= 2 && cVal && angs[0] + angs[1] < 180) {
-        const [al, be] = angs, ga = 180 - al - be;
-        const ac = cVal * Math.sin(be * D) / Math.sin(ga * D);
-        const h = ac * Math.sin(al * D);
-        return {
-          matched: true,
-          html: `
-            <span class="ai-src-tag">⚡ David tự giải</span><br>
-            <strong>🌊 Đo chiều rộng khúc sông:</strong>
-            <div class="ai-math">
-              1) ∠C = 180° − (${fmt(al)}° + ${fmt(be)}°) = <b>${fmt(ga)}°</b><br>
-              2) Định lý Sin: AC = ${fmt(cVal)}·sin ${fmt(be)}° / sin ${fmt(ga)}° ≈ ${fmt(ac)} m<br>
-              3) Chiều rộng: h = AC·sin ${fmt(al)}° ≈ <b>${fmt(h)} m</b>
-            </div>
-            <div class="ai-ans">✅ Chiều rộng khúc sông h ≈ ${fmt(h)} m</div>
-          `,
-          followups: ['Cho tôi 1 bài nâng cao khác']
-        };
+        const [al, be] = angs, ga = 180 - al - be, ac = cVal * Math.sin(be * D) / Math.sin(ga * D), h = ac * Math.sin(al * D);
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Hệ thức lượng</span><br><strong>🌊 Đo chiều rộng khúc sông:</strong><div class="ai-math">1) ∠C = ${fmt(ga)}° | AC ≈ ${fmt(ac)} m<br>2) h = AC·sin ${fmt(al)}° ≈ <b>${fmt(h)} m</b></div><div class="ai-ans">✅ Chiều rộng sông h ≈ ${fmt(h)} m</div>` };
       }
     }
 
-    // 6. Given trig ratio (cos A = -3/5, sin A = 0.6, tan A = ...)
+    // 3d. Given trig ratio
     const trigGiven = text.match(/\b(sin|cos|tan|cot)\s*[a-zA-Zαβ]?\s*=\s*([+-]?\d*(?:[.,]\d+)?(?:\s*\*?\s*(?:√|căn\s*|can\s*)\d+(?:[.,]\d+)?)?(?:\s*\/\s*(?:(?:√|căn\s*|can\s*)?\d+(?:[.,]\d+)?))?)/i);
     if (trigGiven && !/\b[abc]\s*=/.test(low)) {
-      const fn = trigGiven[1].toLowerCase();
-      const val = parseMathVal(trigGiven[2]);
+      const fn = trigGiven[1].toLowerCase(), val = parseMathVal(trigGiven[2]);
       if (Number.isFinite(val)) {
         if (fn === 'cos' && Math.abs(val) <= 1) {
-          const sinV = Math.sqrt(Math.max(0, 1 - val * val));
-          const deg = Math.acos(clamp(val, -1, 1)) / D;
+          const sinV = Math.sqrt(Math.max(0, 1 - val * val)), deg = Math.acos(clamp(val, -1, 1)) / D;
           const tanV = Math.abs(val) < 1e-9 ? 'Không xác định' : fmt(sinV / val, 4);
-          const cotV = Math.abs(sinV) < 1e-9 ? 'Không xác định' : fmt(val / sinV, 4);
-          return {
-            matched: true,
-            html: `
-              <span class="ai-src-tag">⚡ David tự giải</span><br>
-              <strong>🧮 Từ cos α = ${fmt(val, 4)} tính các giá trị còn lại:</strong>
-              <div class="ai-math">
-                1) Vì 0° ≤ α ≤ 180° nên sin α ≥ 0:<br>
-                   sin α = √(1 − cos²α) = <b>${fmt(sinV, 4)}</b><br>
-                2) tan α = sin/cos ≈ <b>${tanV}</b> | cot α = cos/sin ≈ <b>${cotV}</b><br>
-                3) Góc α ≈ <b>${fmt(deg)}°</b> (${deg > 90 ? 'Góc tù' : deg < 90 ? 'Góc nhọn' : 'Góc vuông'})
-              </div>
-              <div class="ai-ans">✅ sin α ≈ ${fmt(sinV, 4)} | tan α ≈ ${tanV} | α ≈ ${fmt(deg)}°</div>
-            `,
-            followups: ['Quy tắc Sin bù là gì?', 'Cho tôi 1 bài nâng cao']
-          };
+          return { matched: true, html: `<span class="ai-src-tag">⚡ David • Lượng giác 10</span><br><strong>🧮 Từ cos α = ${fmt(val, 4)}:</strong><div class="ai-math">• sin α = √(1 − cos²α) = <b>${fmt(sinV, 4)}</b><br>• tan α ≈ <b>${tanV}</b> | α ≈ <b>${fmt(deg)}°</b></div><div class="ai-ans">✅ sin α ≈ ${fmt(sinV, 4)} | tan α ≈ ${tanV} | α ≈ ${fmt(deg)}°</div>` };
         }
         if (fn === 'sin' && val >= 0 && val <= 1) {
-          const isObtuse = /(tù|obtuse|> ?90)/i.test(low), isAcute = /(nhọn|acute|< ?90)/i.test(low);
-          const cosAbs = Math.sqrt(Math.max(0, 1 - val * val));
-          const a1 = Math.asin(clamp(val, 0, 1)) / D, a2 = 180 - a1;
-          const line2 = isObtuse ? `Góc tù ⇒ cos α = <b>−${fmt(cosAbs, 4)}</b> (α ≈ ${fmt(a2)}°)`
-            : isAcute ? `Góc nhọn ⇒ cos α = <b>+${fmt(cosAbs, 4)}</b> (α ≈ ${fmt(a1)}°)`
-            : `2 trường hợp: Nhọn (+${fmt(cosAbs, 4)}, ${fmt(a1)}°) hoặc Tù (−${fmt(cosAbs, 4)}, ${fmt(a2)}°)`;
-          return {
-            matched: true,
-            html: `
-              <span class="ai-src-tag">⚡ David tự giải</span><br>
-              <strong>🧮 Từ sin α = ${fmt(val, 4)} tính cos α:</strong>
-              <div class="ai-math">
-                1) |cos α| = √(1 − sin²α) ≈ <b>${fmt(cosAbs, 4)}</b><br>
-                2) ${line2}
-              </div>
-              <div class="ai-ans">✅ |cos α| ≈ ${fmt(cosAbs, 4)} (Nhớ xét dấu nhọn/tù!)</div>
-            `,
-            followups: ['Giải thích bẫy sin⁻¹']
-          };
+          const cosAbs = Math.sqrt(Math.max(0, 1 - val * val)), a1 = Math.asin(clamp(val, 0, 1)) / D, a2 = 180 - a1;
+          const line2 = /(tù|obtuse)/i.test(low) ? `Góc tù ⇒ cos α = <b>−${fmt(cosAbs, 4)}</b> (α ≈ ${fmt(a2)}°)` : /(nhọn|acute)/i.test(low) ? `Góc nhọn ⇒ cos α = <b>+${fmt(cosAbs, 4)}</b> (α ≈ ${fmt(a1)}°)` : `Nhọn (+${fmt(cosAbs, 4)}, ${fmt(a1)}°) hoặc Tù (−${fmt(cosAbs, 4)}, ${fmt(a2)}°)`;
+          return { matched: true, html: `<span class="ai-src-tag">⚡ David • Lượng giác 10</span><br><strong>🧮 Từ sin α = ${fmt(val, 4)}:</strong><div class="ai-math">• |cos α| ≈ ${fmt(cosAbs, 4)} ⇒ ${line2}</div><div class="ai-ans">✅ |cos α| ≈ ${fmt(cosAbs, 4)}</div>` };
         }
         if (fn === 'tan' || fn === 'cot') {
           const tanV = fn === 'tan' ? val : (val !== 0 ? 1 / val : NaN);
           if (Number.isFinite(tanV)) {
-            const cosAbs = 1 / Math.sqrt(1 + tanV * tanV);
-            const cosV = tanV < 0 ? -cosAbs : cosAbs;
-            const sinV = Math.abs(tanV) * cosAbs;
-            let deg = Math.atan(tanV) / D;
-            if (deg < 0) deg += 180;
-            return {
-              matched: true,
-              html: `
-                <span class="ai-src-tag">⚡ David tự giải</span><br>
-                <strong>🧮 Từ ${fn} α = ${fmt(val, 4)} tìm sin, cos, góc α:</strong>
-                <div class="ai-math">
-                  1) Dùng 1 + tan²α = 1/cos²α ⇒ |cos α| ≈ ${fmt(cosAbs, 4)}<br>
-                  2) Vì tan α ${tanV < 0 ? '< 0 (góc tù) ⇒ cos α < 0' : '≥ 0 (góc nhọn) ⇒ cos α ≥ 0'} ⇒ cos α ≈ <b>${fmt(cosV, 4)}</b><br>
-                  3) sin α ≈ <b>${fmt(sinV, 4)}</b> | α ≈ <b>${fmt(deg)}°</b>
-                </div>
-                <div class="ai-ans">✅ sin α ≈ ${fmt(sinV, 4)} | cos α ≈ ${fmt(cosV, 4)} | α ≈ ${fmt(deg)}°</div>
-              `,
-              followups: ['Cho tôi 1 bài nâng cao']
-            };
+            const cosAbs = 1 / Math.sqrt(1 + tanV * tanV), cosV = tanV < 0 ? -cosAbs : cosAbs, sinV = Math.abs(tanV) * cosAbs;
+            let deg = Math.atan(tanV) / D; if (deg < 0) deg += 180;
+            return { matched: true, html: `<span class="ai-src-tag">⚡ David • Lượng giác 10</span><br><strong>🧮 Từ ${fn} α = ${fmt(val, 4)}:</strong><div class="ai-math">• cos α ≈ <b>${fmt(cosV, 4)}</b> | sin α ≈ <b>${fmt(sinV, 4)}</b> | α ≈ <b>${fmt(deg)}°</b></div><div class="ai-ans">✅ sin α ≈ ${fmt(sinV, 4)} | cos α ≈ ${fmt(cosV, 4)} | α ≈ ${fmt(deg)}°</div>` };
           }
         }
       }
     }
 
-    // 7. Vectors, Statistics, Angle Conversions, Pythagoras
-    const vecRes = trySolveVectors(text);
-    if (vecRes) return vecRes;
-    const statRes = trySolveStats(text);
-    if (statRes) return statRes;
-    const angConv = tryConvertAngle(text);
-    if (angConv) return angConv;
-    const pythRes = trySolvePythagoras(text);
-    if (pythRes) return pythRes;
-
-    // 8. Linear & Quadratic Equations (with x)
-    const eqRes = trySolveEquation(text);
-    if (eqRes) return eqRes;
-
-    // 9. Triangle Equations: Extract sides, angles, S, R
+    // 3e. Triangle sides/angles/S/R
     let a = extractNamedValue(text, ['\\ba\\b', '\\bBC\\b']);
     let b = extractNamedValue(text, ['\\bb\\b', '\\bAC\\b', '\\bOA\\b']);
     let c = extractNamedValue(text, ['\\bc\\b', '\\bAB\\b', '\\bOB\\b']);
@@ -6400,258 +7250,142 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     const S_given = extractNamedValue(text, ['diện tích\\s*S?', '\\bS\\b']);
     const R_given = extractNamedValue(text, ['bán kính ngoại tiếp\\s*R?', '\\bR\\b(?=\\s*=)']);
 
-    // 9a. Reverse Area: S + 2 sides
     if (S_given && S_given > 0) {
-      const pairs = [
-        { s1: b, s2: c, s1n: 'b', s2n: 'c', outn: 'a', angn: 'A' },
-        { s1: a, s2: c, s1n: 'a', s2n: 'c', outn: 'b', angn: 'B' },
-        { s1: a, s2: b, s1n: 'a', s2n: 'b', outn: 'c', angn: 'C' }
-      ];
-      const hit = pairs.find((p) => p.s1 > 0 && p.s2 > 0);
+      const hit = [{ s1: b, s2: c, s1n: 'b', s2n: 'c', outn: 'a', angn: 'A' }, { s1: a, s2: c, s1n: 'a', s2n: 'c', outn: 'b', angn: 'B' }, { s1: a, s2: b, s1n: 'a', s2n: 'b', outn: 'c', angn: 'C' }].find((p) => p.s1 > 0 && p.s2 > 0);
       if (hit) {
         const sinAng = (2 * S_given) / (hit.s1 * hit.s2);
-        if (sinAng > 1 + 1e-6) {
-          return { matched: true, html: `<span class="ai-src-tag">⚡ David kiểm tra</span><br><strong>⚠️ Vô nghiệm!</strong><p>Tính ra sin ${hit.angn} ≈ ${fmt(sinAng, 3)} &gt; 1 nên không tồn tại tam giác.</p>` };
-        }
+        if (sinAng > 1 + 1e-6) return { matched: true, html: `<span class="ai-src-tag">⚡ David kiểm tra</span><br><strong>⚠️ Vô nghiệm!</strong> (sin ${hit.angn} &gt; 1)` };
         const aAc = Math.asin(clamp(sinAng, 0, 1)) / D, aOb = 180 - aAc;
-        const wantOb = /(tù|obtuse|> ?90)/i.test(low), wantAc = /(nhọn|acute|< ?90)/i.test(low);
         const calcCase = (deg, lbl) => {
           const opp = Math.sqrt(hit.s1 * hit.s1 + hit.s2 * hit.s2 - 2 * hit.s1 * hit.s2 * Math.cos(deg * D));
-          const R = opp / (2 * Math.sin(deg * D));
-          const r = S_given / ((opp + hit.s1 + hit.s2) / 2);
-          return `<b>${lbl} (${hit.angn} ≈ ${fmt(deg)}°):</b> ${hit.outn} ≈ <b>${fmt(opp)}</b> | R ≈ <b>${fmt(R)}</b> | r ≈ <b>${fmt(r)}</b>`;
+          return `<b>${lbl} (${hit.angn} ≈ ${fmt(deg)}°):</b> ${hit.outn} ≈ <b>${fmt(opp)}</b> | R ≈ <b>${fmt(opp / (2 * Math.sin(deg * D)))}</b>`;
         };
-        let body = `1) sin ${hit.angn} = 2S/(${hit.s1n}${hit.s2n}) = 2·${fmt(S_given)}/(${fmt(hit.s1)}·${fmt(hit.s2)}) ≈ <b>${fmt(sinAng, 4)}</b><br>`;
-        if (wantOb) body += `2) Vì góc ${hit.angn} <b>TÙ</b> ⇒ ${hit.angn} = 180° − ${fmt(aAc)}° ≈ ${fmt(aOb)}°<br>3) ` + calcCase(aOb, 'Kết quả');
-        else if (wantAc) body += `2) Vì góc ${hit.angn} <b>NHỌN</b> ⇒ ${hit.angn} ≈ ${fmt(aAc)}°<br>3) ` + calcCase(aAc, 'Kết quả');
-        else body += `2) Xét đủ 2 trường hợp (vì "Sin bù"):<br>• ` + calcCase(aAc, 'TH1 Nhọn') + '<br>• ' + calcCase(aOb, 'TH2 Tù');
-        return {
-          matched: true,
-          html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>🔥 Bài toán ngược biết diện tích S:</strong><div class="ai-math">${body}</div>`,
-          followups: ['Cho tôi 1 bài nâng cao tương tự', 'Tại sao sin A ra 2 góc?']
-        };
+        let body = `1) sin ${hit.angn} = 2S/(${hit.s1n}${hit.s2n}) ≈ <b>${fmt(sinAng, 4)}</b><br>`;
+        if (/(tù|obtuse)/i.test(low)) body += `2) Góc ${hit.angn} TÙ ⇒ ${calcCase(aOb, 'Kết quả')}`;
+        else if (/(nhọn|acute)/i.test(low)) body += `2) Góc ${hit.angn} NHỌN ⇒ ${calcCase(aAc, 'Kết quả')}`;
+        else body += `2) Xét 2 trường hợp:<br>• ${calcCase(aAc, 'TH1 Nhọn')}<br>• ${calcCase(aOb, 'TH2 Tù')}`;
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Hệ thức lượng</span><br><strong>🔥 Bài toán ngược biết diện tích S:</strong><div class="ai-math">${body}</div>` };
       }
     }
 
-    // 9b. 1 side + opposite angle -> R, or R + angle -> side
     const knownSidesCnt = [a, b, c].filter((x) => x > 0).length;
     const knownAngsCnt = [A, B, C].filter((x) => x > 0 && x < 180).length;
     if (knownSidesCnt === 1 && knownAngsCnt === 1) {
       const hit = [[a, A, 'a', 'A'], [b, B, 'b', 'B'], [c, C, 'c', 'C']].find(([s, ang]) => s > 0 && ang > 0 && ang < 180);
       if (hit) {
-        const [sv, av, sn, an] = hit;
-        const R = sv / (2 * Math.sin(av * D));
-        return {
-          matched: true,
-          html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>📐 Định lý Sin tìm bán kính R:</strong><div class="ai-math">R = ${sn}/(2·sin ${an}) = ${fmt(sv)}/(2·sin ${fmt(av)}°) ≈ <b>${fmt(R)}</b></div><div class="ai-ans">✅ Bán kính ngoại tiếp R ≈ ${fmt(R)}</div>`,
-          followups: ['Cho tôi 1 bài nâng cao']
-        };
+        const [sv, av, sn, an] = hit, R = sv / (2 * Math.sin(av * D));
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Định lý Sin</span><br><div class="ai-math">R = ${sn}/(2·sin ${an}) ≈ <b>${fmt(R)}</b></div><div class="ai-ans">✅ Bán kính ngoại tiếp R ≈ ${fmt(R)}</div>` };
       }
     }
     if (R_given > 0 && knownAngsCnt >= 1 && knownSidesCnt === 0) {
       const hit = [[A, 'a', 'A'], [B, 'b', 'B'], [C, 'c', 'C']].find(([ang]) => ang > 0 && ang < 180);
       if (hit) {
         const [av, sn, an] = hit, sv = 2 * R_given * Math.sin(av * D);
-        return {
-          matched: true,
-          html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>📐 Định lý Sin từ bán kính R:</strong><div class="ai-math">${sn} = 2R·sin ${an} = 2·${fmt(R_given)}·sin ${fmt(av)}° ≈ <b>${fmt(sv)}</b></div><div class="ai-ans">✅ Cạnh ${sn} ≈ ${fmt(sv)}</div>`,
-          followups: ['Cho tôi 1 bài nâng cao']
-        };
+        return { matched: true, html: `<span class="ai-src-tag">⚡ David • Định lý Sin</span><br><div class="ai-math">${sn} = 2R·sin ${an} ≈ <b>${fmt(sv)}</b></div><div class="ai-ans">✅ Cạnh ${sn} ≈ ${fmt(sv)}</div>` };
       }
     }
 
-    // Bare 3 sides (e.g., "tam giác 5 6 7")
     if (knownSidesCnt === 0 && knownAngsCnt === 0 && /(cạnh|tam giác|sss)/i.test(low)) {
-      const nums = [...text.matchAll(/\b\d+(?:[.,]\d+)?\b/g)].map((m) => parseMathVal(m[0])).filter((v) => v > 0);
-      if (nums.length === 3) { [a, b, c] = nums; }
+      const nums = extractPositiveNums(text);
+      if (nums.length === 3) [a, b, c] = nums;
     }
 
-    // 9c. SSS
     if (a > 0 && b > 0 && c > 0) {
-      if (a + b <= c || a + c <= b || b + c <= a) {
-        return { matched: true, html: `<span class="ai-src-tag">⚡ David kiểm tra</span><br><strong>⚠️ Không tồn tại tam giác!</strong><p>Ba cạnh ${fmt(a)}, ${fmt(b)}, ${fmt(c)} vi phạm bất đẳng thức tam giác (tổng 2 cạnh phải lớn hơn cạnh còn lại).</p>` };
-      }
-      const cosA = clamp((b * b + c * c - a * a) / (2 * b * c), -1, 1);
-      const cosB = clamp((a * a + c * c - b * b) / (2 * a * c), -1, 1);
-      const A_ = Math.acos(cosA) / D, B_ = Math.acos(cosB) / D, C_ = 180 - A_ - B_;
-      return buildConciseTriangleReport(a, b, c, A_, B_, C_, 'Giải tam giác biết 3 cạnh (SSS)', [
-        `1) cos A = (${fmt(b)}²+${fmt(c)}²−${fmt(a)}²)/(2·${fmt(b)}·${fmt(c)}) = ${fmt(cosA, 4)} ⇒ <b>A ≈ ${fmt(A_)}°</b>`,
-        `2) cos B = ${fmt(cosB, 4)} ⇒ <b>B ≈ ${fmt(B_)}°</b>, <b>C ≈ ${fmt(C_)}°</b>`
-      ], text);
+      if (a + b <= c || a + c <= b || b + c <= a) return { matched: true, html: `<span class="ai-src-tag">⚡ David kiểm tra</span><br><strong>⚠️ Không tồn tại tam giác!</strong> (vi phạm bất đẳng thức tam giác)` };
+      const cosA = clamp((b * b + c * c - a * a) / (2 * b * c), -1, 1), cosB = clamp((a * a + c * c - b * b) / (2 * a * c), -1, 1);
+      const A_ = Math.acos(cosA) / D, B_ = Math.acos(cosB) / D;
+      return buildConciseTriangleReport(a, b, c, A_, B_, 180 - A_ - B_, 'Giải tam giác biết 3 cạnh (SSS)', [`1) cos A = ${fmt(cosA, 4)} ⇒ <b>A ≈ ${fmt(A_)}°</b>`, `2) B ≈ ${fmt(B_)}°, C ≈ ${fmt(180 - A_ - B_)}°`], text);
     }
 
-    // 9d. SAS
-    const sasCases = [
-      { ok: b > 0 && c > 0 && A > 0 && A < 180, run: () => {
-        const a_ = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D));
-        const B_ = Math.acos(clamp((a_ * a_ + c * c - b * b) / (2 * a_ * c), -1, 1)) / D;
-        return buildConciseTriangleReport(a_, b, c, A, B_, 180 - A - B_, 'Giải tam giác SAS (Định lý Cosin)', [
-          `1) a² = ${fmt(b)}² + ${fmt(c)}² − 2·${fmt(b)}·${fmt(c)}·cos ${fmt(A)}° = ${fmt(a_ * a_)} ⇒ <b>a ≈ ${fmt(a_)}</b>`,
-          `2) Suy ra B ≈ ${fmt(B_)}°, C ≈ ${fmt(180 - A - B_)}°`
-        ], text);
-      }},
-      { ok: a > 0 && c > 0 && B > 0 && B < 180, run: () => {
-        const b_ = Math.sqrt(a * a + c * c - 2 * a * c * Math.cos(B * D));
-        const A_ = Math.acos(clamp((b_ * b_ + c * c - a * a) / (2 * b_ * c), -1, 1)) / D;
-        return buildConciseTriangleReport(a, b_, c, A_, B, 180 - A_ - B, 'Giải tam giác SAS (Định lý Cosin)', [
-          `1) b² = ${fmt(a)}² + ${fmt(c)}² − 2·${fmt(a)}·${fmt(c)}·cos ${fmt(B)}° = ${fmt(b_ * b_)} ⇒ <b>b ≈ ${fmt(b_)}</b>`,
-          `2) Suy ra A ≈ ${fmt(A_)}°, C ≈ ${fmt(180 - A_ - B)}°`
-        ], text);
-      }},
-      { ok: a > 0 && b > 0 && C > 0 && C < 180, run: () => {
-        const c_ = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(C * D));
-        const A_ = Math.acos(clamp((b * b + c_ * c_ - a * a) / (2 * b * c_), -1, 1)) / D;
-        return buildConciseTriangleReport(a, b, c_, A_, 180 - A_ - C, C, 'Giải tam giác SAS (Định lý Cosin)', [
-          `1) c² = ${fmt(a)}² + ${fmt(b)}² − 2·${fmt(a)}·${fmt(b)}·cos ${fmt(C)}° = ${fmt(c_ * c_)} ⇒ <b>c ≈ ${fmt(c_)}</b>`,
-          `2) Suy ra A ≈ ${fmt(A_)}°, B ≈ ${fmt(180 - A_ - C)}°`
-        ], text);
-      }}
-    ];
-    const sasHit = sasCases.find((x) => x.ok);
+    const sasHit = [
+      { ok: b > 0 && c > 0 && A > 0 && A < 180, run: () => { const a_ = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * D)), B_ = Math.acos(clamp((a_ * a_ + c * c - b * b) / (2 * a_ * c), -1, 1)) / D; return buildConciseTriangleReport(a_, b, c, A, B_, 180 - A - B_, 'Giải tam giác SAS (Cosin)', [`1) a² = ${fmt(b)}²+${fmt(c)}²−2·${fmt(b)}·${fmt(c)}·cos ${fmt(A)}° ⇒ <b>a ≈ ${fmt(a_)}</b>`], text); } },
+      { ok: a > 0 && c > 0 && B > 0 && B < 180, run: () => { const b_ = Math.sqrt(a * a + c * c - 2 * a * c * Math.cos(B * D)), A_ = Math.acos(clamp((b_ * b_ + c * c - a * a) / (2 * b_ * c), -1, 1)) / D; return buildConciseTriangleReport(a, b_, c, A_, B, 180 - A_ - B, 'Giải tam giác SAS (Cosin)', [`1) b² = ${fmt(a)}²+${fmt(c)}²−2·${fmt(a)}·${fmt(c)}·cos ${fmt(B)}° ⇒ <b>b ≈ ${fmt(b_)}</b>`], text); } },
+      { ok: a > 0 && b > 0 && C > 0 && C < 180, run: () => { const c_ = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(C * D)), A_ = Math.acos(clamp((b * b + c_ * c_ - a * a) / (2 * b * c_), -1, 1)) / D; return buildConciseTriangleReport(a, b, c_, A_, 180 - A_ - C, C, 'Giải tam giác SAS (Cosin)', [`1) c² = ${fmt(a)}²+${fmt(b)}²−2·${fmt(a)}·${fmt(b)}·cos ${fmt(C)}° ⇒ <b>c ≈ ${fmt(c_)}</b>`], text); } }
+    ].find((x) => x.ok);
     if (sasHit) return sasHit.run();
 
-    // 9e. SSA
     if (knownSidesCnt === 2 && knownAngsCnt === 1) {
       const sArr = [a, b, c], gArr = [A, B, C], sN = ['a', 'b', 'c'], gN = ['A', 'B', 'C'];
-      const k = gArr.findIndex((x) => x > 0 && x < 180);
-      const j = sArr.findIndex((x, idx) => idx !== k && x > 0);
-      const m = 3 - k - j;
+      const k = gArr.findIndex((x) => x > 0 && x < 180), j = sArr.findIndex((x, idx) => idx !== k && x > 0), m = 3 - k - j;
       if (sArr[k] > 0 && sArr[j] > 0) {
         const sinJ = (sArr[j] * Math.sin(gArr[k] * D)) / sArr[k];
-        if (sinJ > 1 + 1e-6) {
-          return { matched: true, html: `<span class="ai-src-tag">⚡ David kiểm tra</span><br><strong>⚠️ Vô nghiệm!</strong><p>Tính được sin ${gN[j]} ≈ ${fmt(sinJ, 3)} &gt; 1 nên không có tam giác thỏa mãn.</p>` };
-        }
+        if (sinJ > 1 + 1e-6) return { matched: true, html: `<span class="ai-src-tag">⚡ David kiểm tra</span><br><strong>⚠️ Vô nghiệm!</strong>` };
         const j1 = Math.asin(clamp(sinJ, 0, 1)) / D;
         const cands = Math.abs(j1 - 90) < 0.05 ? [j1] : [j1, 180 - j1].filter((ang) => gArr[k] + ang < 179.95);
         if (cands.length === 1) {
-          const ang = [...gArr], sd = [...sArr];
-          ang[j] = cands[0]; ang[m] = 180 - ang[k] - ang[j];
-          sd[m] = sd[k] * Math.sin(ang[m] * D) / Math.sin(ang[k] * D);
-          return buildConciseTriangleReport(sd[0], sd[1], sd[2], ang[0], ang[1], ang[2], 'Giải tam giác SSA (Định lý Sin)', [
-            `1) sin ${gN[j]} = ${sN[j]}·sin ${gN[k]}/${sN[k]} ≈ ${fmt(sinJ, 4)} ⇒ <b>${gN[j]} ≈ ${fmt(ang[j])}°</b>`,
-            `2) ${gN[m]} ≈ ${fmt(ang[m])}° ⇒ <b>${sN[m]} ≈ ${fmt(sd[m])}</b>`
-          ], text);
+          const ang = [...gArr], sd = [...sArr]; ang[j] = cands[0]; ang[m] = 180 - ang[k] - ang[j]; sd[m] = sd[k] * Math.sin(ang[m] * D) / Math.sin(ang[k] * D);
+          return buildConciseTriangleReport(sd[0], sd[1], sd[2], ang[0], ang[1], ang[2], 'Giải tam giác SSA (Định lý Sin)', [`1) ${gN[j]} ≈ ${fmt(ang[j])}°, ${gN[m]} ≈ ${fmt(ang[m])}°, ${sN[m]} ≈ <b>${fmt(sd[m])}</b>`], text);
         } else if (cands.length === 2) {
-          const rows = cands.map((jv, idx) => {
-            const mv = 180 - gArr[k] - jv;
-            const sm = sArr[k] * Math.sin(mv * D) / Math.sin(gArr[k] * D);
-            return `• <b>Nghiệm ${idx + 1}:</b> ${gN[j]} ≈ ${fmt(jv)}°, ${gN[m]} ≈ ${fmt(mv)}°, ${sN[m]} ≈ <b>${fmt(sm)}</b>`;
-          });
-          return {
-            matched: true,
-            html: `<span class="ai-src-tag">⚡ David tự giải</span><br><strong>📐 Trường hợp 2 nghiệm (SSA — Định lý Sin):</strong><div class="ai-math">sin ${gN[j]} ≈ ${fmt(sinJ, 4)} cho 2 góc bù nhau hợp lệ:<br>${rows.join('<br>')}</div>`,
-            followups: ['Giải thích bẫy sin⁻¹']
-          };
+          const rows = cands.map((jv, idx) => `• <b>TH${idx + 1}:</b> ${gN[j]} ≈ ${fmt(jv)}°, ${gN[m]} ≈ ${fmt(180 - gArr[k] - jv)}°, ${sN[m]} ≈ <b>${fmt(sArr[k] * Math.sin((180 - gArr[k] - jv) * D) / Math.sin(gArr[k] * D))}</b>`);
+          return { matched: true, html: `<span class="ai-src-tag">⚡ David • SSA (2 nghiệm)</span><br><div class="ai-math">${rows.join('<br>')}</div>` };
         }
       }
     }
 
-    // 9f. ASA / AAS
     if (knownSidesCnt === 1 && knownAngsCnt === 2) {
       let A_ = A, B_ = B, C_ = C;
-      if (!A_) A_ = 180 - B_ - C_;
-      if (!B_) B_ = 180 - A_ - C_;
-      if (!C_) C_ = 180 - A_ - B_;
-      if (A_ <= 0 || B_ <= 0 || C_ <= 0) {
-        return { matched: true, html: `<span class="ai-src-tag">⚡ David kiểm tra</span><br><strong>⚠️ Tổng 2 góc ≥ 180°!</strong><p>Hãy kiểm tra lại số đo các góc đã nhập.</p>` };
-      }
+      if (!A_) A_ = 180 - B_ - C_; if (!B_) B_ = 180 - A_ - C_; if (!C_) C_ = 180 - A_ - B_;
+      if (A_ <= 0 || B_ <= 0 || C_ <= 0) return { matched: true, html: `<span class="ai-src-tag">⚡ David kiểm tra</span><br><strong>⚠️ Tổng 2 góc ≥ 180°!</strong>` };
       const twoR = a > 0 ? a / Math.sin(A_ * D) : b > 0 ? b / Math.sin(B_ * D) : c / Math.sin(C_ * D);
-      return buildConciseTriangleReport(
-        twoR * Math.sin(A_ * D), twoR * Math.sin(B_ * D), twoR * Math.sin(C_ * D),
-        A_, B_, C_, 'Giải tam giác ASA/AAS (Định lý Sin)', [
-          `1) Góc còn lại = 180° − tổng 2 góc ⇒ A = ${fmt(A_)}°, B = ${fmt(B_)}°, C = ${fmt(C_)}°`,
-          `2) Định lý Sin (2R ≈ ${fmt(twoR)}) ⇒ tìm được các cạnh còn lại`
-        ], text
-      );
+      return buildConciseTriangleReport(twoR * Math.sin(A_ * D), twoR * Math.sin(B_ * D), twoR * Math.sin(C_ * D), A_, B_, C_, 'Giải tam giác ASA/AAS (Định lý Sin)', [`1) 3 góc: ${fmt(A_)}°, ${fmt(B_)}°, ${fmt(C_)}° | 2R ≈ ${fmt(twoR)}`], text);
     }
 
-    // 10. General Arithmetic & Scientific Calculator (1+1, 2*3+5, √144, sin(30°)+cos(60°), 2^10, 5!, 30% của 500...)
+    // 4. Exact Fraction Arithmetic -> General Arithmetic & Scientific Calculator
+    if ((res = tryExactFractionExpr(text))) return res;
+
     const arith = evalMathExpression(text);
     if (arith) {
-      if (arith.err) {
-        return { matched: true, html: `<span class="ai-src-tag">⚡ David kiểm tra</span><br><strong>⚠️ ${arith.err}</strong>` };
-      }
+      if (arith.err) return { matched: true, html: `<span class="ai-src-tag">⚡ David kiểm tra</span><br><strong>⚠️ ${arith.err}</strong>` };
       return {
         matched: true,
-        html: `
-          <span class="ai-src-tag">⚡ David tính nhanh</span><br>
-          <div class="ai-math">${escHtml(arith.cleanExpr)} = <b>${fmtClean(arith.value)}</b>${arith.usedTrig ? ` <span style="opacity:.7">(${arith.useRad ? 'radian' : 'độ'})</span>` : ''}</div>
-          <div class="ai-ans">✅ Kết quả: ${fmtClean(arith.value)}</div>
-        `
+        html: `<span class="ai-src-tag">⚡ David tính nhanh</span><br><div class="ai-math">${escHtml(arith.cleanExpr)} = <b>${fmtClean(arith.value)}</b>${arith.usedTrig ? ` <span style="opacity:.7">(${arith.useRad ? 'radian' : 'độ'})</span>` : ''}</div><div class="ai-ans">✅ Kết quả: ${fmtClean(arith.value)}</div>`
       };
     }
 
-    // 11. Concise Conceptual Q&A Knowledge Base
+    // 5. Grade 1–10 Formula & Concept Reference Library
+    if (/(hằng đẳng thức|7 hằng đẳng thức|bảy hằng đẳng thức)/i.test(low)) {
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Đại số Lớp 8</span><br><strong>📘 7 Hằng đẳng thức đáng nhớ:</strong><div class="ai-math">1) (A + B)² = A² + 2AB + B²<br>2) (A − B)² = A² − 2AB + B²<br>3) A² − B² = (A − B)(A + B)<br>4) (A + B)³ = A³ + 3A²B + 3AB² + B³<br>5) (A − B)³ = A³ − 3A²B + 3AB² − B³<br>6) A³ + B³ = (A + B)(A² − AB + B²)<br>7) A³ − B³ = (A − B)(A² + AB + B²)</div>`,
+        followups: ['khai triển (x + 2)^4', 'phân tích x^2 - 5x + 6 thành nhân tử']
+      };
+    }
+    if (/(vi-?ét|viet|định lý vi)/i.test(low)) {
+      return {
+        matched: true,
+        html: `<span class="ai-src-tag">⚡ David • Đại số Lớp 9</span><br><strong>📘 Hệ thức Vi-ét (ax² + bx + c = 0, Δ ≥ 0):</strong><div class="ai-math">• S = x₁ + x₂ = <b>−b / a</b><br>• P = x₁ · x₂ = <b>c / a</b><br>• Mẹo nhẩm nhanh: a+b+c = 0 ⇒ x₁=1, x₂=c/a | a−b+c = 0 ⇒ x₁=−1, x₂=−c/a</div>`,
+        followups: ['x^2 - 5x + 6 = 0']
+      };
+    }
     if (/(định lý cosin|định lí cosin|công thức cosin)/i.test(low) && !/(sin|khi nào|phân biệt)/i.test(low)) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David giải thích</span><br><strong>📐 Định lý Cosin (Dễ nhớ trong 10 giây):</strong><div class="ai-math">• Tìm cạnh: <b>a² = b² + c² − 2bc·cos A</b><br>• Tìm góc: <b>cos A = (b² + c² − a²) / (2bc)</b></div><p>👉 Dùng khi biết <b>2 cạnh + góc xen giữa</b> hoặc biết đủ <b>3 cạnh</b>. Nhớ <b>dấu trừ</b> trước 2bc·cos A!</p>`,
-        followups: ['Khi nào dùng Cosin hay Sin?', 'b=5, c=8, A=60° tính a']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Toán 10</span><br><strong>📐 Định lý Cosin:</strong><div class="ai-math">• Tìm cạnh: <b>a² = b² + c² − 2bc·cos A</b><br>• Tìm góc: <b>cos A = (b² + c² − a²) / (2bc)</b></div>`, followups: ['Khi nào dùng Cosin hay Sin?', 'b=5, c=8, A=60° tính a'] };
     }
-
     if (/(định lý sin|định lí sin|công thức sin)/i.test(low) && !/(cosin|khi nào|phân biệt)/i.test(low)) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David giải thích</span><br><strong>📐 Định lý Sin:</strong><div class="ai-math"><b>a / sin A = b / sin B = c / sin C = 2R</b></div><p>👉 R là bán kính đường tròn ngoại tiếp. Dùng khi biết <b>1 cạnh + 2 góc</b> hoặc cần tìm nhanh <b>R = a/(2·sin A)</b> (đừng quên số 2!).</p>`,
-        followups: ['Giải thích bẫy sin⁻¹', 'a=10, A=30° tính R']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Toán 10</span><br><strong>📐 Định lý Sin:</strong><div class="ai-math"><b>a / sin A = b / sin B = c / sin C = 2R</b></div>`, followups: ['a=10, A=30° tính R'] };
     }
-
     if (/(heron|hê-?rông|công thức diện tích)/i.test(low)) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David giải thích</span><br><strong>📐 5 Công thức Diện tích tam giác (chọn nhanh):</strong><div class="ai-math">1) S = ½·a·h<sub>a</sub> &nbsp;|&nbsp; 2) S = ½·bc·sin A<br>3) S = abc/(4R) &nbsp;|&nbsp; 4) S = p·r<br>5) Hê-rông: S = √[p(p−a)(p−b)(p−c)] với p = (a+b+c)/2</div>`,
-        followups: ['a=13, b=14, c=15 tính S, R, r']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Toán 10</span><br><strong>📐 5 Công thức Diện tích tam giác:</strong><div class="ai-math">1) S = ½ah<sub>a</sub> | 2) S = ½bc·sin A | 3) S = abc/(4R)<br>4) S = p·r | 5) Hê-rông: S = √[p(p−a)(p−b)(p−c)]</div>`, followups: ['a=13, b=14, c=15 tính S, R, r'] };
     }
-
     if (/(trung tuyến|m_?[abc])/i.test(low) && low.length < 60) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David giải thích</span><br><strong>📐 Công thức độ dài đường trung tuyến:</strong><div class="ai-math"><b>m<sub>a</sub>² = (b² + c²)/2 − a²/4</b></div><p>👉 Muốn nhớ nhanh: cộng bình phương 2 cạnh kề chia 2, rồi <b>trừ bình phương cạnh mà trung tuyến cắt chia 4</b>.</p>`,
-        followups: ['a=10, b=6, c=8 tính m_a']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Toán 10</span><br><strong>📐 Công thức trung tuyến:</strong><div class="ai-math"><b>m<sub>a</sub>² = (b² + c²)/2 − a²/4</b></div>`, followups: ['a=10, b=6, c=8 tính m_a'] };
     }
-
     if (/(bẫy|sin\^-1|arcsin|tại sao.*2 góc|vì sao.*cos)/i.test(low)) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David giải thích</span><br><strong>💡 Tránh "Bẫy sin⁻¹" cực dễ hiểu:</strong><div class="ai-math">sin(180° − α) = sin α ⇒ sin 30° = sin 150° = 0.5</div><p>Phím <b>SHIFT + sin</b> trên Casio chỉ trả ra góc nhọn (≤ 90°), nên dễ bỏ sót góc tù. <b>Mẹo:</b> luôn dùng <b>SHIFT + cos</b> cho cạnh lớn nhất trước (cos âm ⇒ chắc chắn góc tù!).</p>`,
-        followups: ['b=8, c=10, S=20√3 góc A tù tính a']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Toán 10</span><br><strong>💡 Tránh "Bẫy sin⁻¹":</strong><div class="ai-math">sin(180° − α) = sin α ⇒ SHIFT + sin chỉ trả góc nhọn (≤ 90°).</div><p>Luôn dùng <b>SHIFT + cos</b> cho cạnh lớn nhất trước (cos âm ⇒ chắc chắn góc tù).</p>` };
     }
-
     if (/(khi nào.*cosin|khi nào.*sin|phân biệt|chọn công thức)/i.test(low)) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David giải thích</span><br><strong>🧭 Chọn công thức trong 3 giây:</strong><ul><li><b>2 cạnh + góc xen giữa (SAS)</b> → Định lý Cosin.</li><li><b>3 cạnh (SSS)</b> → Hệ quả Cosin (tìm góc) &amp; Hê-rông (tìm S).</li><li><b>1 cạnh + 2 góc</b> hoặc <b>tìm R</b> → Định lý Sin.</li><li><b>Tìm r</b> → Tính S rồi lấy <b>r = S/p</b>.</li></ul>`,
-        followups: ['Cho tôi 1 bài nâng cao', 'Mẹo bấm Casio']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Toán 10</span><br><strong>🧭 Chọn công thức trong 3 giây:</strong><ul><li><b>2 cạnh + góc xen giữa (SAS)</b> → Cosin.</li><li><b>3 cạnh (SSS)</b> → Hệ quả Cosin &amp; Hê-rông.</li><li><b>1 cạnh + 2 góc</b> hoặc <b>tìm R</b> → Định lý Sin.</li><li><b>Tìm r</b> → S/p.</li></ul>` };
     }
-
     if (/(casio|bấm máy|580|570)/i.test(low)) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David giải thích</span><br><strong>🧮 4 Mẹo bấm Casio fx-570 / fx-580 chuẩn:</strong><ul><li><b>Chữ D (Độ):</b> fx-580 bấm <i>SHIFT → MENU → 2 → 1</i>.</li><li><b>Đổi ° ' ":</b> Bấm <i>SHIFT + cos</i> xong bấm thêm phím <b>° ' "</b>.</li><li><b>Bấm Hê-rông:</b> Lưu p vào biến nhớ A (<b>STO → A</b>) rồi bấm <i>√(A(A−a)(A−b)(A−c))</i>.</li><li><b>Góc lớn nhất:</b> Dùng <i>SHIFT + cos</i> để không sót góc tù.</li></ul>`,
-        followups: ['Cho tôi 1 bài nâng cao']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Mẹo Casio</span><br><strong>🧮 4 Mẹo bấm Casio fx-570 / fx-580:</strong><ul><li><b>Độ (D):</b> fx-580 bấm <i>SHIFT → MENU → 2 → 1</i>.</li><li><b>Giải PT bậc 2 / Hệ PT:</b> <i>MENU → 9</i> (fx-580) hoặc <i>MODE → 5</i> (fx-570).</li><li><b>Bấm Hê-rông:</b> Lưu p vào A (<b>STO → A</b>) rồi bấm <i>√(A(A−a)(A−b)(A−c))</i>.</li><li><b>Đổi ° ' ":</b> Bấm thêm phím <b>° ' "</b> sau kết quả góc.</li></ul>` };
     }
-
     if (/(sin bù|góc bù|góc phụ)/i.test(low)) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David giải thích</span><br><strong>📐 Quy tắc "Sin bù" (0° ≤ α ≤ 180°):</strong><div class="ai-math">sin(180°−α) = +sin α<br>cos, tan, cot (180°−α) đều đổi dấu ÂM (−)</div><p>Chỉ có <b>sin</b> giữ nguyên dấu dương khi sang góc tù!</p>`,
-        followups: ['Cho cos A = -3/5 tính sin A, tan A']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Lượng giác</span><br><strong>📐 Quy tắc "Sin bù":</strong><div class="ai-math">sin(180°−α) = +sin α | cos, tan, cot (180°−α) đổi dấu (−)</div>` };
     }
-
+    if (/(công thức.*tổ hợp|xác suất|chỉnh hợp|hoán vị)/i.test(low) && low.length < 75) {
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • Tổ hợp – Xác suất (Lớp 10)</span><br><strong>🎲 Công thức trọng tâm:</strong><div class="ai-math">• Hoán vị: P<sub>n</sub> = n!<br>• Chỉnh hợp (có thứ tự): A<sub>n</sub><sup>k</sup> = n! / (n−k)!<br>• Tổ hợp (không thứ tự): C<sub>n</sub><sup>k</sup> = n! / [k!(n−k)!]<br>• Xác suất: P(A) = n(A) / n(Ω)</div>`, followups: ['C(10, 3)', 'A(5, 2)', 'khai triển (x + 2)^4'] };
+    }
     if (/(phát âm|đọc.*tiếng anh|cosine)/i.test(low) && low.length < 60) {
-      return {
-        matched: true,
-        html: `<span class="ai-src-tag">⚡ David • CLIL</span><br><strong>🎙️ Mẹo phát âm nhanh:</strong><ul><li><b>Cosine</b> /ˈkoʊ.saɪn/ → đọc <i>"KÔU-sai-n"</i>.</li><li><b>Law of Cosines</b> → nhớ âm /z/ cuối.</li><li><b>Hypotenuse</b> /haɪˈpɒt.ən.juːz/ → cạnh huyền.</li></ul><p>Mở <b>📖 Cuốn từ điển → 🎙️ Pronunciation</b> để kiểm tra giọng đọc trực tiếp!</p>`,
-        followups: ['Cho tôi 1 bài nâng cao']
-      };
+      return { matched: true, html: `<span class="ai-src-tag">⚡ David • CLIL</span><br><strong>🎙️ Mẹo phát âm nhanh:</strong><ul><li><b>Cosine</b> /ˈkoʊ.saɪn/ → <i>"KÔU-sai-n"</i>.</li><li><b>Hypotenuse</b> /haɪˈpɒt.ən.juːz/ → cạnh huyền.</li></ul><p>Mở <b>📖 Cuốn từ điển → 🎙️ Pronunciation</b> để luyện micro trực tiếp!</p>` };
     }
 
     // Not matched -> Escalate to Gemini!
@@ -6673,27 +7407,15 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     const apiKey = getApiKey();
     const model = getModel();
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-    const contents = [
-      ...chatHistory.slice(-8),
-      { role: 'user', parts: [{ text: userText }] }
-    ];
-
+    const contents = [...chatHistory.slice(-8), { role: 'user', parts: [{ text: userText }] }];
     const payload = {
       system_instruction: {
-        parts: [{
-          text: 'Bạn là trợ lý Gemini hỗ trợ cho David trong web học Toán 10 (Hệ thức lượng trong tam giác). Hãy giải thích NGẮN GỌN, DỄ HIỂU, đi thẳng vào từng bước cốt lõi và kết luận đáp số rõ ràng bằng tiếng Việt (thêm thuật ngữ tiếng Anh ngắn gọn nếu phù hợp). Dùng ký hiệu Unicode sạch đẹp (², √, °, ∠, ·, −, ≈, ⇒), KHÔNG dùng dấu $ hay mã LaTeX thô.'
-        }]
+        parts: [{ text: 'Bạn là trợ lý Gemini hỗ trợ cho David giải Toán từ Lớp 1 đến Lớp 10. Hãy giải NGẮN GỌN, DỄ HIỂU, đi thẳng vào các bước cốt lõi và kết luận đáp số rõ ràng bằng tiếng Việt. Dùng ký hiệu Unicode sạch đẹp (², √, °, ∠, ·, −, ≈, ⇒), KHÔNG dùng dấu $ hay mã LaTeX thô.' }]
       },
       contents,
       generationConfig: { temperature: 0.4, maxOutputTokens: 900 }
     };
-
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     if (!res.ok) {
       const errData = await res.json().catch(() => ({}));
       throw new Error(errData?.error?.message || `HTTP ${res.status}`);
@@ -6710,23 +7432,19 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     pendingGeminiQuery = queryText;
     const div = appendMsg('bot', `
       <span class="ai-src-tag gem">✨ Cần hỗ trợ từ Gemini</span><br>
-      <strong>🤔 Câu này nằm ngoài bộ giải nhanh của David!</strong>
+      <strong>🤔 Câu tự luận này cần Gemini giải chi tiết giúp bạn!</strong>
       <p style="margin-top:4px;font-size:.84rem;color:var(--text-muted)">
-        ${errorReason ? `Lỗi kết nối Gemini API (${escHtml(errorReason)}). ` : ''}Bạn có thể nhờ <b>Gemini</b> giải chi tiết câu này bằng 1 trong 2 cách ngay dưới đây:
+        ${errorReason ? `Lỗi kết nối Gemini API (${escHtml(errorReason)}). ` : ''}Chọn 1 trong 2 cách ngay dưới đây:
       </p>
       <div class="ai-handoff">
         <button type="button" class="ai-gbtn pri" data-act="open-gem">✨ Copy câu hỏi &amp; Mở Gemini ↗</button>
         <button type="button" class="ai-gbtn sec" data-act="cfg-gem">⚙️ Gắn API Key để trả lời ngay tại đây</button>
       </div>
     `);
-
     const openBtn = div.querySelector('[data-act="open-gem"]');
     const cfgBtn = div.querySelector('[data-act="cfg-gem"]');
     openBtn.addEventListener('click', () => {
-      const promptToCopy = `Giải ngắn gọn, dễ hiểu câu hỏi sau:\n${queryText}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(promptToCopy).catch(() => {});
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(`Giải ngắn gọn, dễ hiểu bài toán sau:\n${queryText}`).catch(() => {});
       openBtn.textContent = '✅ Đã copy! Đang mở Gemini...';
       window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
     });
@@ -6738,22 +7456,12 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   }
 
   async function escalateToGemini(queryText) {
-    const apiKey = getApiKey();
-    if (!apiKey) {
-      showGeminiHandoffCard(queryText);
-      return;
-    }
-
-    const waitEl = appendMsg('bot',
-      `<span class="ai-src-tag gem">✨ Đang nhờ Gemini hỗ trợ...</span><div class="ai-typing"><span></span><span></span><span></span></div>`
-    );
+    if (!getApiKey()) { showGeminiHandoffCard(queryText); return; }
+    const waitEl = appendMsg('bot', `<span class="ai-src-tag gem">✨ Đang nhờ Gemini hỗ trợ...</span><div class="ai-typing"><span></span><span></span><span></span></div>`);
     try {
       const reply = await askGeminiLive(queryText);
       waitEl.remove();
-      appendMsg('bot',
-        `<span class="ai-src-tag gem">✨ Hỗ trợ bởi Gemini</span><br>` + formatMarkdownLite(reply),
-        ['Giải thích dễ hiểu hơn nữa', 'Cho tôi 1 bài tương tự']
-      );
+      appendMsg('bot', `<span class="ai-src-tag gem">✨ Hỗ trợ bởi Gemini</span><br>` + formatMarkdownLite(reply), ['Giải thích dễ hiểu hơn nữa', 'Cho tôi 1 bài tương tự']);
     } catch (err) {
       waitEl.remove();
       showGeminiHandoffCard(queryText, err.message);
@@ -6767,31 +7475,21 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     div.innerHTML = html;
 
     const chips = [...(followups || [])];
-    if (role === 'bot' && allowGeminiExtra && lastUserQuery) {
-      chips.push('✨ Hỏi sâu hơn với Gemini');
-    }
-
+    if (role === 'bot' && allowGeminiExtra && lastUserQuery) chips.push('✨ Hỏi sâu hơn với Gemini');
     if (role === 'bot' && chips.length) {
       const fwrap = document.createElement('div');
       fwrap.className = 'ai-followups';
       chips.forEach((txt) => {
         const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'ai-fbtn';
-        b.textContent = txt;
+        b.type = 'button'; b.className = 'ai-fbtn'; b.textContent = txt;
         b.addEventListener('click', () => {
-          if (txt === '✨ Hỏi sâu hơn với Gemini') {
-            appendMsg('user', '✨ Nhờ Gemini giải thích sâu hơn câu vừa rồi');
-            escalateToGemini(lastUserQuery);
-          } else {
-            handleSend(txt);
-          }
+          if (txt === '✨ Hỏi sâu hơn với Gemini') { appendMsg('user', '✨ Nhờ Gemini giải thích sâu hơn câu vừa rồi'); escalateToGemini(lastUserQuery); }
+          else handleSend(txt);
         });
         fwrap.appendChild(b);
       });
       div.appendChild(fwrap);
     }
-
     msgsEl.appendChild(div);
     msgsEl.scrollTop = msgsEl.scrollHeight;
     return div;
@@ -6803,40 +7501,29 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     lastGenerated = null;
     pendingGeminiQuery = '';
     appendMsg('bot',
-      `<span class="ai-src-tag">⚡ David • Tự giải trước</span><br>
-      <strong>👋 Chào bạn! Mình là David — trợ lý Toán 10.</strong><br>
-      Mình tự tính nhanh (<i>1+1, 2^10, √144, sin 30°</i>), giải phương trình, vectơ, thống kê và toàn bộ <b>Hệ thức lượng trong tam giác</b>. Câu nào ngoài khả năng, mình sẽ nhờ <b>Gemini</b> hỗ trợ ngay!`,
-      ['b=8, c=10, S=20√3 góc A tù tính a', 'x^2 - 5x + 6 = 0', 'Cho tôi 1 bài nâng cao']
+      `<span class="ai-src-tag">⚡ David • Toán Lớp 1 → Lớp 10</span><br>
+      <strong>👋 Chào bạn! Mình là David — giải Toán từ Lớp 1 đến Lớp 10.</strong><br>
+      Từ <i>1+1</i>, phân số, đổi đơn vị, ƯCLN/BCNN, Tổng–Hiệu, hình học phẳng/không gian, đến <b>Hệ PT, Parabol, BPT bậc 2, Hệ thức lượng, Tọa độ Oxy, Tổ hợp &amp; Thống kê</b> — mình tự giải offline ngay! Câu tự luận khó quá sẽ tự chuyển <b>Gemini</b> hỗ trợ.`,
+      ['Menu Toán 1 đến 10', '2/3 + 1/4', '2x + y = 5 và x - y = 1', 'y = x^2 - 4x + 3']
     );
   }
 
   async function handleSend(customText) {
     const text = (customText !== undefined ? customText : inputEl.value).trim();
     if (!text) return;
-    if (customText === undefined) {
-      inputEl.value = '';
-      inputEl.style.height = 'auto';
-    }
-
+    if (customText === undefined) { inputEl.value = ''; inputEl.style.height = 'auto'; }
     lastUserQuery = text;
     appendMsg('user', escHtml(text).replace(/\n/g, '<br>'));
 
-    // STEP 1: David ALWAYS tries to solve locally first (fast, concise, offline)
     const local = solveOfflineAI(text);
     if (local.matched) {
       const typingEl = appendMsg('bot', `<div class="ai-typing"><span></span><span></span><span></span></div>`);
-      setTimeout(() => {
-        typingEl.remove();
-        appendMsg('bot', local.html, local.followups, true);
-      }, 220);
+      setTimeout(() => { typingEl.remove(); appendMsg('bot', local.html, local.followups, true); }, 200);
       return;
     }
-
-    // STEP 2: Only if David doesn't know -> Escalate to Gemini
     await escalateToGemini(text);
   }
 
-  /* ==================== PANEL OPEN / CLOSE / VOICE / SETTINGS ==================== */
   function togglePanel(forceOpen) {
     const open = forceOpen !== undefined ? forceOpen : !panel.classList.contains('open');
     panel.classList.toggle('open', open);
@@ -6859,16 +7546,9 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     } catch (e) {}
     updateModeUI();
     if (getApiKey()) {
-      cfgMsg.textContent = '✅ Đã bật Gemini dự phòng! David vẫn tự giải trước, khi không biết sẽ tự gọi Gemini.';
-      if (pendingGeminiQuery) {
-        const q = pendingGeminiQuery;
-        pendingGeminiQuery = '';
-        cfgBox.hidden = true;
-        escalateToGemini(q);
-      }
-    } else {
-      cfgMsg.textContent = '⚠️ Bạn chưa dán Gemini API Key.';
-    }
+      cfgMsg.textContent = '✅ Đã bật Gemini dự phòng! David tự giải Toán 1–10 trước, câu quá khó sẽ tự gọi Gemini.';
+      if (pendingGeminiQuery) { const q = pendingGeminiQuery; pendingGeminiQuery = ''; cfgBox.hidden = true; escalateToGemini(q); }
+    } else cfgMsg.textContent = '⚠️ Bạn chưa dán Gemini API Key.';
   });
 
   $('aiDelKey').addEventListener('click', () => {
@@ -6882,33 +7562,18 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   });
 
   sendBtn.addEventListener('click', () => handleSend());
-  inputEl.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
-    }
-  });
-  inputEl.addEventListener('input', () => {
-    inputEl.style.height = 'auto';
-    inputEl.style.height = Math.min(110, inputEl.scrollHeight) + 'px';
-  });
+  inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } });
+  inputEl.addEventListener('input', () => { inputEl.style.height = 'auto'; inputEl.style.height = Math.min(110, inputEl.scrollHeight) + 'px'; });
 
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   let aiRec = null;
-  if (!SR) {
-    voiceBtn.style.display = 'none';
-  } else {
+  if (!SR) voiceBtn.style.display = 'none';
+  else {
     voiceBtn.addEventListener('click', () => {
       if (aiRec) { try { aiRec.stop(); } catch (e) {} aiRec = null; voiceBtn.classList.remove('rec'); return; }
-      aiRec = new SR();
-      aiRec.lang = 'vi-VN';
-      aiRec.interimResults = false;
+      aiRec = new SR(); aiRec.lang = 'vi-VN'; aiRec.interimResults = false;
       voiceBtn.classList.add('rec');
-      aiRec.onresult = (e) => {
-        const txt = e.results[0][0].transcript;
-        inputEl.value = (inputEl.value ? inputEl.value + ' ' : '') + txt;
-        inputEl.focus();
-      };
+      aiRec.onresult = (e) => { inputEl.value = (inputEl.value ? inputEl.value + ' ' : '') + e.results[0][0].transcript; inputEl.focus(); };
       aiRec.onend = () => { voiceBtn.classList.remove('rec'); aiRec = null; };
       aiRec.onerror = () => { voiceBtn.classList.remove('rec'); aiRec = null; };
       try { aiRec.start(); } catch (e) { voiceBtn.classList.remove('rec'); aiRec = null; }
