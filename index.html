@@ -1346,6 +1346,82 @@
 .x-card{min-height:86px;padding:8px;border-radius:12px;border:2px solid var(--border-strong);background:var(--surface-soft);color:var(--text);font:700 .9rem inherit;cursor:pointer}
 .x-card.on{border-color:var(--accent);background:var(--accent-soft)}.x-card.ok{border-color:var(--teal);opacity:.45}
 .x-wrap{overflow-x:auto}.x-wrap table{width:100%;border-collapse:collapse;font-size:.85rem}.x-wrap td{border:1px solid var(--border);padding:6px;vertical-align:top}
+
+/* ==================== LEARNING & PRACTICE ROADMAP (rm-) ==================== */
+.rm-dash{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-md);margin-bottom:22px}
+.rm-stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rm-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--border);font-weight:800;font-size:.86rem}
+.rm-pill.xp{color:var(--primary);border-color:rgba(2,132,199,.32);background:var(--primary-soft)}
+.rm-pill.rank{color:var(--teal);border-color:rgba(13,148,136,.32);background:var(--teal-soft)}
+.rm-pill.stars{color:var(--accent);border-color:rgba(249,115,22,.32);background:var(--accent-soft)}
+.rm-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rm-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 14px;border-radius:11px;font-weight:700;font-size:.84rem;border:1.5px solid var(--border-strong);background:var(--surface-soft);color:var(--text);transition:.18s;line-height:1.25}
+.rm-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
+.rm-btn.active{background:linear-gradient(135deg,#0284C7,#0D9488);color:#fff;border-color:transparent;box-shadow:0 8px 18px -6px rgba(2,132,199,.45)}
+.rm-btn.active .vi{color:rgba(255,255,255,.88)}
+.rm-btn.warn{border-color:rgba(249,115,22,.45);background:var(--accent-soft);color:var(--accent)}
+.rm-btn.warn:hover{background:var(--accent);color:#fff}
+.rm-btn.warn:hover .vi{color:#fff}
+.rm-bar-wrap{width:100%;margin-top:4px}
+.rm-bar-top{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--text-muted);margin-bottom:5px}
+.rm-bar{height:8px;border-radius:999px;background:var(--surface-soft);overflow:hidden}
+.rm-bar-fill{height:100%;width:0;background:linear-gradient(90deg,#0284C7,#0D9488,#F97316);border-radius:999px;transition:width .35s ease}
+
+.rm-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:22px;align-items:start}
+@media(max-width:920px){.rm-grid{grid-template-columns:1fr}}
+
+.rm-path{display:flex;flex-direction:column;gap:12px;position:relative}
+.rm-node{width:100%;text-align:left;padding:15px 16px;border-radius:16px;border:2px solid var(--border);background:var(--surface);display:flex;align-items:center;gap:14px;transition:.2s;box-shadow:var(--shadow-sm);position:relative}
+.rm-node:hover:not(.locked){border-color:var(--primary);transform:translateY(-2px)}
+.rm-node.active{border-color:var(--primary);background:linear-gradient(135deg,var(--primary-soft),var(--surface) 68%);box-shadow:var(--shadow-md)}
+.rm-node.done{border-color:rgba(13,148,136,.48)}
+.rm-node.boss{border-color:rgba(249,115,22,.45)}
+.rm-node.locked{opacity:.58;cursor:not-allowed;background:var(--surface-soft)}
+.rm-num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:var(--font-mono);font-size:1.05rem;font-weight:800;flex-shrink:0;background:var(--surface-soft);color:var(--primary);border:1.5px solid var(--border-strong)}
+.rm-node.done .rm-num{background:var(--teal);color:#fff;border-color:var(--teal)}
+.rm-node.active .rm-num{background:var(--primary);color:#fff;border-color:var(--primary)}
+.rm-node.boss:not(.locked) .rm-num{background:linear-gradient(135deg,#F97316,#DC2626);color:#fff;border-color:transparent}
+.rm-info{flex:1;min-width:0}
+.rm-lvl{display:inline-block;font-family:var(--font-mono);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--surface-soft);color:var(--text-soft);margin-bottom:4px}
+.rm-node.boss .rm-lvl{background:var(--accent-soft);color:var(--accent)}
+.rm-node-title{font-weight:800;font-size:.96rem;color:var(--text);line-height:1.3}
+.rm-stars{font-size:.92rem;letter-spacing:1px;flex-shrink:0;color:var(--accent)}
+
+.rm-work{position:sticky;top:86px;min-width:0}
+@media(max-width:920px){.rm-work{position:static}}
+.rm-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.rm-seg{display:inline-flex;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:4px;gap:4px}
+.rm-seg button{padding:7px 14px;border-radius:9px;font-weight:700;font-size:.84rem;color:var(--text-muted);line-height:1.2}
+.rm-seg button.on{background:var(--primary);color:#fff}
+.rm-seg button.on .vi{color:rgba(255,255,255,.88)}
+
+.rm-box{padding:15px 16px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--border);margin-bottom:14px}
+.rm-box h4{font-size:.9rem;font-weight:800;color:var(--primary);margin-bottom:8px}
+.rm-bullets{padding-left:18px;display:grid;gap:8px;font-size:.92rem}
+.rm-pitfall{padding:14px 16px;border-radius:14px;background:var(--accent-soft);border:1px solid rgba(249,115,22,.35);margin-bottom:14px;font-size:.9rem}
+.rm-step{padding:10px 12px;border-radius:10px;background:var(--surface);border:1px dashed var(--border-strong);margin-top:8px;font-size:.9rem}
+.rm-step b{color:var(--primary)}
+.rm-step .eq{font-family:var(--font-mono);font-weight:700;color:var(--text);display:block;margin-top:3px}
+
+.rm-qmeta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:.84rem;font-weight:700;color:var(--text-muted);margin-bottom:8px}
+.rm-qtxt{font-size:1.08rem;font-weight:800;line-height:1.45;margin-bottom:14px}
+.rm-opts{display:grid;gap:9px}
+.rm-opt{width:100%;text-align:left;padding:12px 14px;border-radius:13px;border:1.5px solid var(--border-strong);background:var(--surface-soft);font-weight:600;font-size:.93rem;display:flex;align-items:center;gap:11px;transition:.16s}
+.rm-opt:hover:not(:disabled){border-color:var(--primary);background:var(--primary-soft)}
+.rm-opt:disabled{cursor:default}
+.rm-opt.ok{border-color:var(--success);background:var(--success-soft)}
+.rm-opt.bad{border-color:var(--danger);background:var(--danger-soft)}
+.rm-num-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rm-num-row .field{flex:1;min-width:160px;font-family:var(--font-mono);font-weight:700}
+.rm-hints{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rm-hint-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:var(--primary-soft);border:1px solid rgba(2,132,199,.28);font-size:.88rem}
+.rm-fb{margin-top:14px;padding:13px 15px;border-radius:13px;font-size:.9rem}
+.rm-fb.ok{background:var(--success-soft);border:1px solid rgba(22,163,74,.35)}
+.rm-fb.bad{background:var(--danger-soft);border:1px solid rgba(220,38,38,.35)}
+.rm-diag{margin-top:6px;padding:8px 10px;border-radius:9px;background:var(--surface);border-left:4px solid var(--accent);font-size:.86rem}
+.rm-summary{text-align:center;padding:18px 10px}
+.rm-adv-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+
   </style>
 </head>
 <body>
@@ -1366,7 +1442,7 @@
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="Điều hướng chính"><a href="#geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam">STEAM<small class="vi">Dự án</small></a><a href="#calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas">Formulas<small class="vi">Công thức</small></a><a href="#practice">Practice<small class="vi">Luyện tập</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển</small></a><a href="#x-labs">Labs<small class="vi">Thực hành</small></a><a href="#quiz">Quiz<small class="vi">Trắc nghiệm</small></a></nav>
+      <nav class="nav-links" aria-label="Điều hướng chính"><a href="#geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam">STEAM<small class="vi">Dự án</small></a><a href="#calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas">Formulas<small class="vi">Công thức</small></a><a href="#roadmap">Roadmap<small class="vi">Lộ trình học</small></a><a href="#practice">Practice<small class="vi">Luyện tập</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển</small></a><a href="#x-labs">Labs<small class="vi">Thực hành</small></a><a href="#quiz">Quiz<small class="vi">Trắc nghiệm</small></a></nav>
 
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối">
@@ -1396,7 +1472,7 @@
       </div>
     </div>
 
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động"><a href="#geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam">STEAM<small class="vi">Dự án</small></a><a href="#calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas">Formulas<small class="vi">Công thức</small></a><a href="#practice">Practice<small class="vi">Luyện tập</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển</small></a><a href="#x-labs">Labs<small class="vi">Thực hành</small></a><a href="#quiz">Quiz<small class="vi">Trắc nghiệm</small></a></nav>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động"><a href="#geogebra">GeoGebra<small class="vi">Mô phỏng</small></a><a href="#steam">STEAM<small class="vi">Dự án</small></a><a href="#calculator">Calculator<small class="vi">Máy tính</small></a><a href="#formulas">Formulas<small class="vi">Công thức</small></a><a href="#roadmap">Roadmap<small class="vi">Lộ trình học</small></a><a href="#practice">Practice<small class="vi">Luyện tập</small></a><a href="#dictionary">Dictionary<small class="vi">Từ điển</small></a><a href="#x-labs">Labs<small class="vi">Thực hành</small></a><a href="#quiz">Quiz<small class="vi">Trắc nghiệm</small></a></nav>
   </header>
 
   <main id="top">
@@ -1483,7 +1559,7 @@
       </div>
     </section>
 
-    <nav class="container shortcuts" aria-label="Study tools"><a class="btn btn-secondary" href="#calculator"><span>1. 🧮 Sin Cos Tan Cot<small class="vi">Máy tính góc và tam giác</small></span></a><a class="btn btn-secondary" href="#formulas"><span>2. 📐 Formulas<small class="vi">Tổng hợp công thức</small></span></a><a class="btn btn-secondary" href="#practice"><span>3. ✏️ Practice<small class="vi">Luyện tập</small></span></a><a class="btn btn-secondary" href="#dictionary"><span>4. 📖 Dictionary<small class="vi">Từ điển toán</small></span></a><a class="btn btn-secondary" href="#speaking"><span>5. 🗣️ Speaking<small class="vi">Cách đọc, thuyết trình</small></span></a></nav>
+    <nav class="container shortcuts" aria-label="Study tools"><a class="btn btn-primary" href="#roadmap"><span>🗺️ Learning Path<small class="vi">Lộ trình học &amp; Nâng cao</small></span></a><a class="btn btn-secondary" href="#calculator"><span>1. 🧮 Sin Cos Tan Cot<small class="vi">Máy tính góc và tam giác</small></span></a><a class="btn btn-secondary" href="#formulas"><span>2. 📐 Formulas<small class="vi">Tổng hợp công thức</small></span></a><a class="btn btn-secondary" href="#practice"><span>3. ✏️ Practice<small class="vi">Luyện tập</small></span></a><a class="btn btn-secondary" href="#dictionary"><span>4. 📖 Dictionary<small class="vi">Từ điển toán</small></span></a><a class="btn btn-secondary" href="#speaking"><span>5. 🗣️ Speaking<small class="vi">Cách đọc, thuyết trình</small></span></a></nav>
 <section class="section" id="remember"><div class="container"><div class="section-header"><h2 class="section-title">6 things to remember<small class="vi">6 điều cần nhớ</small></h2><p class="section-desc">Guess first, then tap a card to check.<small class="vi">Đoán trước, rồi bấm vào thẻ để kiểm tra.</small></p></div><div class="flips"><details class="flip"><summary>2 sides + included angle: third side?<small class="vi">Biết 2 cạnh và góc xen giữa</small></summary><div class="eq">a² = b² + c² <b class="k">− 2bc·cos A</b></div><p>⭐ Remember the MINUS sign<small class="vi">Nhớ dấu trừ</small></p></details><details class="flip"><summary>3 sides: an angle?<small class="vi">Biết 3 cạnh, tìm góc</small></summary><div class="eq">cos A = (b² + c² <b class="k">− a²</b>) / 2bc</div><p>⭐ Subtract the OPPOSITE side<small class="vi">Trừ bình phương cạnh đối</small></p></details><details class="flip"><summary>A side and its opposite angle?<small class="vi">Biết cạnh và góc đối</small></summary><div class="eq">a/sin A = b/sin B = c/sin C = <b class="k">2R</b></div><p>⭐ Match side with opposite angle<small class="vi">Cạnh nào đi với góc đối đó</small></p></details><details class="flip"><summary>2 sides + angle: area?<small class="vi">Tính diện tích</small></summary><div class="eq">S = <b class="k">½</b>·bc·<b class="k">sin A</b></div><p>⭐ Area uses SIN, not cos<small class="vi">Diện tích dùng sin</small></p></details><details class="flip"><summary>cos A is negative. What angle?<small class="vi">cos A âm là góc gì?</small></summary><div class="eq">cos A &lt; 0 ⇒ <b class="k">obtuse (góc tù)</b></div><p>⭐ Positive means acute<small class="vi">Dương là góc nhọn</small></p></details><details class="flip"><summary>Supplementary angles: who keeps the sign?<small class="vi">Góc bù: giá trị nào giữ dấu?</small></summary><div class="eq"><b class="k">sin</b>(180°−α) = sin α</div><p>⭐ cos, tan, cot change sign<small class="vi">cos, tan, cot đổi dấu</small></p></details></div></div></section>
 <!-- ==================== SECTION 1: GEOGEBRA SIMULATION ==================== -->
     <section class="section" id="geogebra">
@@ -1845,6 +1921,49 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
 
         <div class="formula-panel wide" id="tab-values"><div class="formula-box table-wrap"><table class="trig" id="trigTable"></table></div></div><div class="formula-panel" id="tab-ident"><div class="formula-box"><span class="formula-name">Supplementary angles<small class="vi">Hai góc bù nhau</small></span><div class="formula-eq" style="display:block">sin(180°−α) = sin α<br>cos(180°−α) = −cos α<br>tan(180°−α) = −tan α<br>cot(180°−α) = −cot α</div></div><div class="formula-box"><span class="formula-name">Complementary angles<small class="vi">Hai góc phụ nhau</small></span><div class="formula-eq" style="display:block">sin(90°−α) = cos α<br>cos(90°−α) = sin α<br>tan(90°−α) = cot α<br>cot(90°−α) = tan α</div></div><div class="formula-box"><span class="formula-name">Basic identities<small class="vi">Hệ thức cơ bản</small></span><div class="formula-eq" style="display:block">sin²α + cos²α = 1<br>tan α = sin α / cos α<br>1 + tan²α = 1 / cos²α<br>1 + cot²α = 1 / sin²α</div></div></div><div class="formula-panel" id="tab-median"><div class="formula-box"><span class="formula-name">Median ma<small class="vi">Trung tuyến ứng với cạnh a</small></span><div class="formula-eq" style="display:block">ma² = (b² + c²)/2 − a²/4</div></div><div class="formula-box"><span class="formula-name">Median mb<small class="vi">Trung tuyến ứng với cạnh b</small></span><div class="formula-eq" style="display:block">mb² = (a² + c²)/2 − b²/4</div></div><div class="formula-box"><span class="formula-name">Median mc<small class="vi">Trung tuyến ứng với cạnh c</small></span><div class="formula-eq" style="display:block">mc² = (a² + b²)/2 − c²/4</div></div></div>
 </div></section>
+
+<!-- ==================== SECTION: GUIDED LEARNING & PRACTICE ROADMAP ==================== -->
+<section class="section" id="roadmap">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">
+        <span class="badge">Guided Learning Path<small class="vi">Lộ trình học &amp; luyện tập</small></span>
+        <span class="badge badge-accent">Foundation → Advanced<small class="vi">Cơ bản → Vận dụng cao</small></span>
+      </div>
+      <h2 class="section-title">Learn &amp; Practice Roadmap<small class="vi">Chế độ Học từng bước, Luyện tập theo lộ trình 6 chặng &amp; Chế độ Nâng cao</small></h2>
+      <p class="section-desc">Master each stage through a guided micro-lesson, worked examples, and smart practice drills with hints &amp; mistake diagnosis — then unlock the Boss Challenge and Endless Advanced Mode.<small class="vi">Học hiểu bản chất qua bài giảng ngắn và ví dụ mở từng bước, luyện tập có gợi ý 2 nấc &amp; chẩn đoán lỗi sai, tự lưu tiến độ và mở khóa thử thách nâng cao.</small></p>
+    </div>
+
+    <!-- Progress Dashboard -->
+    <div class="rm-dash" id="rmDash">
+      <div class="rm-stats">
+        <span class="rm-pill xp" id="rmXp">⚡ 0 XP</span>
+        <span class="rm-pill rank" id="rmRank">🌱 Novice</span>
+        <span class="rm-pill stars" id="rmStars">⭐ 0 / 18</span>
+      </div>
+      <div class="rm-tools">
+        <button type="button" class="rm-btn" id="rmAdvBtn">⚡ Advanced Endless<small class="vi">Nâng cao vô hạn</small></button>
+        <button type="button" class="rm-btn warn" id="rmMistakeBtn">🔁 Review Mistakes (0)<small class="vi">Ôn lại câu sai</small></button>
+        <button type="button" class="rm-btn" id="rmUnlockBtn">🔓 Free Access<small class="vi">Mở khóa tự do</small></button>
+        <button type="button" class="rm-btn" id="rmResetBtn" title="Reset progress">↺ Reset<small class="vi">Đặt lại</small></button>
+      </div>
+      <div class="rm-bar-wrap">
+        <div class="rm-bar-top">
+          <span id="rmProgLabel">Roadmap progress: 0 / 6 stages completed</span>
+          <span id="rmProgPct">0%</span>
+        </div>
+        <div class="rm-bar"><div class="rm-bar-fill" id="rmBarFill"></div></div>
+      </div>
+    </div>
+
+    <!-- Split Grid: Path (Left) + Learn/Practice Workspace (Right) -->
+    <div class="rm-grid">
+      <div class="rm-path" id="rmPath" role="list" aria-label="6-stage learning roadmap"></div>
+      <div class="card rm-work" id="rmWork" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="practice"><div class="container">
 <div class="section-header"><h2 class="section-title">Practice<small class="vi">Luyện tập: đề ngẫu nhiên, không giới hạn</small></h2></div>
 <div class="split"><div class="card"><p id="prQ" style="font-weight:700;margin-bottom:14px"></p>
@@ -3071,5 +3190,1199 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   deal();
 })();
 </script>
+
+<script>
+(() => {
+  'use strict';
+
+  const KEY = 'htl_roadmap_v1';
+  const D = Math.PI / 180;
+  const $ = (id) => document.getElementById(id);
+  const bi = (en, vi) => `${en}<small class="vi">${vi}</small>`;
+  const fmt = (x) => String(Number(Number(x).toFixed(2)));
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+  function celebrate() {
+    for (let i = 0; i < 20; i++) {
+      const e = document.createElement('span');
+      e.className = 'fx';
+      e.textContent = ['⭐', '🎉', '✨', '🏆'][i % 4];
+      e.style.left = Math.random() * 94 + 'vw';
+      e.style.animationDelay = Math.random() * 0.35 + 's';
+      document.body.appendChild(e);
+      setTimeout(() => e.remove(), 2100);
+    }
+  }
+
+  /* ==================== 6-STAGE STRUCTURED CURRICULUM ==================== */
+  const STAGES = [
+    {
+      id: 1,
+      levelEn: 'Stage 1 • Foundation',
+      levelVn: 'Chặng 1 • Cơ bản',
+      titleEn: 'Trig Ratios & Supplementary Angles',
+      titleVn: 'Giá trị lượng giác (0°–180°) & Quy tắc góc bù',
+      xpReward: 60,
+      lesson: {
+        bullets: [
+          ['For 0° ≤ α ≤ 180°, point M(x₀; y₀) on the unit semicircle gives <strong>cos α = x₀</strong> and <strong>sin α = y₀ ≥ 0</strong>.', 'Trên nửa đường tròn đơn vị: cos α là hoành độ, sin α là tung độ (luôn không âm).'],
+          ['<strong>Supplementary Rule ("Sin bù"):</strong> sin(180° − α) = +sin α, while <strong>cos, tan, cot flip to negative (−)</strong>.', 'Hai góc bù nhau có sin bằng nhau; còn cos, tan, cot đều đổi dấu sang âm.'],
+          ['<strong>Core identity:</strong> sin²α + cos²α = 1 — always lets you find sin α from cos α (and take the positive root!).', 'Hệ thức sin²α + cos²α = 1 giúp tính nhanh sin α khi biết cos α (luôn lấy căn dương).']
+        ],
+        pitfallEn: 'Many students think sin(120°) is negative! Remember: in a triangle (0° < α < 180°), ONLY cos, tan, cot become negative for obtuse angles; sin is ALWAYS positive.',
+        pitfallVn: 'Bẫy hay sai: Nhầm sin của góc tù bị âm. Trong tam giác (0° < α < 180°), sin luôn dương; chỉ cos, tan, cot mang dấu âm khi góc tù.',
+        example: {
+          qEn: 'Given cos α = −3/5 with 0° < α < 180°. Find sin α and tan α.',
+          qVn: 'Cho cos α = −3/5 với 0° < α < 180°. Tính sin α và tan α.',
+          steps: [
+            ['Use sin²α + cos²α = 1 to find sin²α.', 'Dùng hệ thức cơ bản tính sin²α.', 'sin²α = 1 − (−3/5)² = 1 − 9/25 = 16/25'],
+            ['Since 0° < α < 180°, sin α > 0, so take the positive square root.', 'Vì 0° < α < 180° nên sin α > 0, lấy căn bậc hai dương.', 'sin α = √(16/25) = 4/5 = 0.8'],
+            ['Compute tan α = sin α / cos α.', 'Tính tan α theo thương sin chia cos.', 'tan α = (4/5) / (−3/5) = −4/3 ≈ −1.33']
+          ]
+        }
+      },
+      questions: [
+        {
+          id: 's1q1', type: 'mcq',
+          qEn: 'What is the exact value of sin 150°?',
+          qVn: 'Giá trị đúng của sin 150° là bao nhiêu?',
+          opts: ['1/2', '−1/2', '√3/2', '−√3/2'],
+          ans: 0,
+          hint1: 'Use the supplementary angle rule: 150° = 180° − 30°.',
+          hint2: 'sin(180° − 30°) = +sin 30°.',
+          expEn: 'sin 150° = sin(180° − 30°) = sin 30° = 1/2.',
+          expVn: 'Hai góc bù nhau (150° và 30°) có sin bằng nhau nên sin 150° = 1/2.'
+        },
+        {
+          id: 's1q2', type: 'mcq',
+          qEn: 'What is the value of cos 120°?',
+          qVn: 'Tính giá trị cos 120°.',
+          opts: ['1/2', '−1/2', '−√3/2', '0'],
+          ans: 1,
+          hint1: '120° is an obtuse angle (120° = 180° − 60°).',
+          hint2: 'cos(180° − α) = −cos α, and cos 60° = 1/2.',
+          expEn: 'cos 120° = −cos 60° = −1/2.',
+          expVn: 'Góc tù có cos âm: cos 120° = −cos 60° = −1/2.'
+        },
+        {
+          id: 's1q3', type: 'num',
+          qEn: 'Given cos α = −0.6 (0° < α < 180°). Find sin α (enter decimal).',
+          qVn: 'Cho cos α = −0,6 (0° < α < 180°). Tính sin α (nhập số thập phân).',
+          ans: 0.8, tol: 0.02,
+          hint1: 'Use sin²α + cos²α = 1.',
+          hint2: 'sin α = √(1 − (−0.6)²) = √(1 − 0.36) = √0.64.',
+          traps: [
+            { val: -0.8, msg: 'Chú ý dấu! Với 0° < α < 180°, sin α luôn DƯƠNG (+0.8), không bao giờ âm.' },
+            { val: 0.64, msg: 'Bạn quên lấy căn bậc hai! 0.64 là sin²α, cần tính √0.64 = 0.8.' }
+          ],
+          expEn: 'sin α = √(1 − 0.36) = √0.64 = 0.8 (positive since 0° < α < 180°).',
+          expVn: 'sin²α = 0,64 ⇒ sin α = 0,8 (vì sin luôn dương với góc từ 0° đến 180°).'
+        },
+        {
+          id: 's1q4', type: 'num',
+          qEn: 'Calculate the value of P = tan 135° + cos 60°.',
+          qVn: 'Tính giá trị biểu thức P = tan 135° + cos 60°.',
+          ans: -0.5, tol: 0.02,
+          hint1: 'Find tan 135° = −tan 45° and cos 60° separately.',
+          hint2: 'tan 135° = −1 and cos 60° = 0.5.',
+          traps: [
+            { val: 1.5, msg: 'Bạn quên đổi dấu tan 135°! Vì 135° là góc tù nên tan 135° = −tan 45° = −1.' }
+          ],
+          expEn: 'P = −1 + 0.5 = −0.5.',
+          expVn: 'tan 135° = −1 và cos 60° = 0,5 nên P = −1 + 0,5 = −0,5.'
+        },
+        {
+          id: 's1q5', type: 'mcq',
+          qEn: 'Which expression equals 0?',
+          qVn: 'Biểu thức nào sau đây có giá trị bằng 0?',
+          opts: ['sin 30° + sin 150°', 'cos 30° + cos 150°', 'sin 45° + cos 45°', 'tan 45° − cot 45° + 1'],
+          ans: 1,
+          hint1: '30° and 150° are supplementary angles (30° + 150° = 180°).',
+          hint2: 'cos 150° = −cos 30°, so their sum cancels out.',
+          expEn: 'cos 30° + cos 150° = cos 30° − cos 30° = 0.',
+          expVn: 'Vì cos 150° = −cos 30° nên tổng của chúng triệt tiêu bằng 0.'
+        }
+      ]
+    },
+    {
+      id: 2,
+      levelEn: 'Stage 2 • Core',
+      levelVn: 'Chặng 2 • Trọng tâm',
+      titleEn: 'Law of Cosines & Angle Types',
+      titleVn: 'Định lý Cosin: Tìm cạnh & Xét góc nhọn/vuông/tù',
+      xpReward: 80,
+      lesson: {
+        bullets: [
+          ['<strong>Find the 3rd side (SAS):</strong> a² = b² + c² <b class="k">− 2bc·cos A</b>. Take the square root at the end!', 'Biết 2 cạnh và góc xen giữa: dùng a² = b² + c² − 2bc·cos A, cuối cùng nhớ khai căn.'],
+          ['<strong>Find an angle (SSS):</strong> cos A = (b² + c² <b class="k">− a²</b>) / (2bc). Always subtract the square of the <em>opposite</em> side.', 'Biết 3 cạnh tìm góc: luôn trừ bình phương cạnh đối diện với góc đang tìm.'],
+          ['<strong>Quick angle test:</strong> b² + c² > a² ⇒ acute; = a² ⇒ right; < a² ⇒ <strong>obtuse</strong> (cos A < 0).', 'So sánh tổng bình phương 2 cạnh nhỏ với bình phương cạnh lớn nhất để xét loại tam giác.']
+        ],
+        pitfallEn: 'When angle A is obtuse (e.g., 120°), cos A is negative, so subtracting a negative term (−2bc·cos A) turns into ADDITION! Never drop the negative sign.',
+        pitfallVn: 'Bẫy hay sai: Khi góc tù (VD 120°), cos 120° = −0.5 nên phép trừ (−2bc·cos 120°) trở thành dấu CỘNG. Quên dấu trừ của cos sẽ tính ra cạnh quá ngắn!',
+        example: {
+          qEn: 'In ΔABC, given b = 3, c = 5, and ∠A = 120°. Find side a.',
+          qVn: 'Trong ΔABC có b = 3, c = 5 và góc A = 120°. Tính độ dài cạnh a.',
+          steps: [
+            ['Write the Law of Cosines for side a.', 'Viết công thức Định lý Cosin tính cạnh a.', 'a² = b² + c² − 2bc·cos A'],
+            ['Substitute b = 3, c = 5, and cos 120° = −0.5 carefully.', 'Thay số cẩn thận với cos 120° = −0,5.', 'a² = 3² + 5² − 2·3·5·(−0.5) = 9 + 25 + 15 = 49'],
+            ['Take the square root to get side a.', 'Lấy căn bậc hai tìm a.', 'a = √49 = 7']
+          ]
+        }
+      },
+      questions: [
+        {
+          id: 's2q1', type: 'num',
+          qEn: 'In ΔABC, b = 5, c = 8, and ∠A = 60°. Find the exact length of side a.',
+          qVn: 'Trong ΔABC có b = 5, c = 8, góc A = 60°. Tính độ dài cạnh a.',
+          ans: 7, tol: 0.05,
+          hint1: 'Use a² = b² + c² − 2bc·cos A with cos 60° = 0.5.',
+          hint2: 'a² = 25 + 64 − 2·5·8·0.5 = 89 − 40 = 49.',
+          traps: [
+            { val: 49, msg: 'Bạn quên lấy căn bậc hai! 49 là a², nên a = √49 = 7.' },
+            { val: 11.36, msg: 'Bạn nhầm dấu cộng thay vì dấu trừ trong Định lý Cosin (25+64+40=129).' }
+          ],
+          expEn: 'a² = 25 + 64 − 40 = 49 ⇒ a = 7.',
+          expVn: 'a² = 5² + 8² − 2·5·8·0,5 = 49 ⇒ a = 7.'
+        },
+        {
+          id: 's2q2', type: 'num',
+          qEn: 'In ΔABC, b = 3, c = 5, and ∠A = 120°. Find side a.',
+          qVn: 'Trong ΔABC có b = 3, c = 5 và góc A = 120°. Tính cạnh a.',
+          ans: 7, tol: 0.05,
+          hint1: 'Remember cos 120° = −1/2.',
+          hint2: 'a² = 9 + 25 − 2·3·5·(−0.5) = 34 + 15 = 49.',
+          traps: [
+            { val: 4.36, msg: 'Cẩn thận dấu của cos 120°! cos 120° = −0.5 nên trừ đi số âm phải thành CỘNG (+15), không phải −15.' },
+            { val: 49, msg: '49 là a², bạn nhớ bấm căn bậc hai √49 = 7 nhé.' }
+          ],
+          expEn: 'a² = 9 + 25 + 15 = 49 ⇒ a = 7.',
+          expVn: 'Vì cos 120° = −0,5 nên a² = 9 + 25 + 15 = 49 ⇒ a = 7.'
+        },
+        {
+          id: 's2q3', type: 'num',
+          qEn: 'Triangle ABC has sides a = 7, b = 5, c = 3. Find angle A (in degrees).',
+          qVn: 'Tam giác ABC có 3 cạnh a = 7, b = 5, c = 3. Tính số đo góc A (độ).',
+          ans: 120, tol: 0.2,
+          hint1: 'Use cos A = (b² + c² − a²) / (2bc).',
+          hint2: 'cos A = (25 + 9 − 49) / 30 = −15 / 30 = −0.5.',
+          traps: [
+            { val: 60, msg: 'Chú ý dấu âm! cos A = −0.5 nên A là góc tù (120°), không phải 60°.' }
+          ],
+          expEn: 'cos A = (25 + 9 − 49) / 30 = −1/2 ⇒ A = 120°.',
+          expVn: 'cos A = −1/2 ⇒ A = 120°.'
+        },
+        {
+          id: 's2q4', type: 'mcq',
+          qEn: 'A triangle has sides 6, 8, and 11. What kind of triangle is it?',
+          qVn: 'Tam giác có ba cạnh 6, 8, 11 là tam giác gì?',
+          opts: ['Acute triangle (Tam giác nhọn)', 'Right triangle (Tam giác vuông)', 'Obtuse triangle (Tam giác tù)', 'Cannot form a triangle (Không tồn tại)'],
+          ans: 2,
+          hint1: 'Compare the sum of squares of the two shorter sides with the longest side squared.',
+          hint2: '6² + 8² = 36 + 64 = 100, while 11² = 121.',
+          expEn: '6² + 8² = 100 < 121 = 11² ⇒ cos(largest angle) < 0 ⇒ Obtuse triangle.',
+          expVn: 'Vì 6² + 8² = 100 < 11² = 121 nên góc đối diện cạnh 11 là góc tù.'
+        },
+        {
+          id: 's2q5', type: 'num',
+          qEn: 'In ΔABC, b = 4, c = 6, ∠A = 60°. Find side a (round to 2 decimals).',
+          qVn: 'Trong ΔABC có b = 4, c = 6, góc A = 60°. Tính cạnh a (làm tròn 2 chữ số thập phân).',
+          ans: 5.29, tol: 0.05,
+          hint1: 'a² = 4² + 6² − 2·4·6·cos 60°.',
+          hint2: 'a² = 16 + 36 − 24 = 28 ⇒ a = √28.',
+          traps: [
+            { val: 28, msg: '28 là a², cần lấy căn bậc hai √28 ≈ 5.29.' }
+          ],
+          expEn: 'a² = 16 + 36 − 24 = 28 ⇒ a = √28 ≈ 5.29.',
+          expVn: 'a = √28 ≈ 5,29.'
+        }
+      ]
+    },
+    {
+      id: 3,
+      levelEn: 'Stage 3 • Intermediate',
+      levelVn: 'Chặng 3 • Thông hiểu',
+      titleEn: 'Law of Sines & Circumradius (2R)',
+      titleVn: 'Định lý Sin & Bán kính đường tròn ngoại tiếp',
+      xpReward: 90,
+      lesson: {
+        bullets: [
+          ['<strong>Law of Sines:</strong> a / sin A = b / sin B = c / sin C = <b class="k">2R</b> (where R is the circumradius).', 'Tỉ số giữa mỗi cạnh và sin góc đối diện đều bằng đường kính đường tròn ngoại tiếp 2R.'],
+          ['<strong>When to use:</strong> You know 1 side and 2 angles (ASA / AAS), or need to find R from one opposite pair (a, A).', 'Dùng khi biết 1 cạnh và 2 góc, hoặc cần tính nhanh bán kính ngoại tiếp R.'],
+          ['<strong>Angle sum first:</strong> If two angles are given, immediately find the 3rd angle via 180° − (A + B).', 'Biết 2 góc thì bước đầu tiên luôn là tìm góc thứ 3 bằng 180° trừ tổng 2 góc kia.']
+        ],
+        pitfallEn: 'The most frequent error is writing a / sin A = R instead of 2R! Always divide by 2 when computing R = a / (2·sin A).',
+        pitfallVn: 'Bẫy hay sai: Quên số 2 trong 2R! Công thức đúng là R = a / (2·sin A), nếu quên chia 2 kết quả sẽ gấp đôi đáp án thật.',
+        example: {
+          qEn: 'In ΔABC, given c = 12, ∠A = 45°, ∠B = 105°. Find side a and circumradius R.',
+          qVn: 'Trong ΔABC có c = 12, góc A = 45°, góc B = 105°. Tính cạnh a và bán kính R.',
+          steps: [
+            ['Find the remaining angle C.', 'Tìm góc C còn lại.', 'C = 180° − (45° + 105°) = 30°'],
+            ['Find 2R = c / sin C, then divide by 2 to get R.', 'Tính 2R rồi chia 2 ra bán kính ngoại tiếp R.', '2R = 12 / sin 30° = 12 / 0.5 = 24 ⇒ R = 12'],
+            ['Calculate side a = 2R · sin A.', 'Tính cạnh a = 2R·sin A.', 'a = 24 · sin 45° = 12√2 ≈ 16.97']
+          ]
+        }
+      },
+      questions: [
+        {
+          id: 's3q1', type: 'num',
+          qEn: 'Given a = 10 and ∠A = 30°. Find the circumradius R.',
+          qVn: 'Cho cạnh a = 10 và góc A = 30°. Tính bán kính đường tròn ngoại tiếp R.',
+          ans: 10, tol: 0.05,
+          hint1: 'Use a / sin A = 2R ⇒ R = a / (2·sin A).',
+          hint2: 'R = 10 / (2 · 0.5) = 10 / 1.',
+          traps: [
+            { val: 20, msg: 'Bạn quên chia 2! 20 là đường kính 2R, còn bán kính ngoại tiếp R = 20 / 2 = 10.' }
+          ],
+          expEn: '2R = 10 / sin 30° = 20 ⇒ R = 10.',
+          expVn: '2R = 10 / 0,5 = 20 ⇒ R = 10.'
+        },
+        {
+          id: 's3q2', type: 'num',
+          qEn: 'In ΔABC, a = 8, ∠A = 30°, ∠B = 45°. Find side b (2 decimals).',
+          qVn: 'Trong ΔABC có a = 8, A = 30°, B = 45°. Tính cạnh b (làm tròn 2 chữ số).',
+          ans: 11.31, tol: 0.05,
+          hint1: 'b / sin B = a / sin A ⇒ b = a · sin B / sin A.',
+          hint2: 'b = 8 · (√2/2) / (1/2) = 8√2.',
+          expEn: 'b = 8 · sin 45° / sin 30° = 8√2 ≈ 11.31.',
+          expVn: 'b = 8·sin 45° / sin 30° = 8√2 ≈ 11,31.'
+        },
+        {
+          id: 's3q3', type: 'mcq',
+          qEn: 'If b = 6√3 and ∠B = 60°, what is the circumradius R?',
+          qVn: 'Nếu b = 6√3 và góc B = 60°, bán kính ngoại tiếp R bằng bao nhiêu?',
+          opts: ['R = 3', 'R = 6', 'R = 12', 'R = 6√3'],
+          ans: 1,
+          hint1: 'R = b / (2·sin B) with sin 60° = √3/2.',
+          hint2: '2·sin 60° = √3, so R = 6√3 / √3.',
+          expEn: 'R = 6√3 / (2 · √3/2) = 6√3 / √3 = 6.',
+          expVn: 'R = 6√3 / √3 = 6.'
+        },
+        {
+          id: 's3q4', type: 'num',
+          qEn: 'In ΔABC, c = 12, ∠A = 45°, ∠B = 105°. Find side a (2 decimals).',
+          qVn: 'Trong ΔABC có c = 12, A = 45°, B = 105°. Tính cạnh a (2 chữ số thập phân).',
+          ans: 16.97, tol: 0.06,
+          hint1: 'First find ∠C = 180° − 45° − 105° = 30°.',
+          hint2: 'a = c · sin A / sin C = 12 · sin 45° / sin 30° = 12√2.',
+          expEn: 'C = 30° ⇒ a = 12·sin 45° / sin 30° = 12√2 ≈ 16.97.',
+          expVn: 'Tính được C = 30°, suy ra a = 12√2 ≈ 16,97.'
+        },
+        {
+          id: 's3q5', type: 'num',
+          qEn: 'A triangle has circumradius R = 5 and ∠C = 150°. Find side c.',
+          qVn: 'Tam giác có bán kính ngoại tiếp R = 5 và góc C = 150°. Tính độ dài cạnh c.',
+          ans: 5, tol: 0.05,
+          hint1: 'From c / sin C = 2R, we get c = 2R · sin C.',
+          hint2: 'sin 150° = sin 30° = 0.5 ⇒ c = 2 · 5 · 0.5.',
+          expEn: 'c = 2·5·sin 150° = 10·0.5 = 5.',
+          expVn: 'c = 2R·sin 150° = 10·0,5 = 5.'
+        }
+      ]
+    },
+    {
+      id: 4,
+      levelEn: 'Stage 4 • Applied Core',
+      levelVn: 'Chặng 4 • Thông hiểu – Vận dụng',
+      titleEn: 'Area, Heron, Inradius (r) & Medians',
+      titleVn: 'Diện tích, Hê-rông, Bán kính nội tiếp & Trung tuyến',
+      xpReward: 100,
+      lesson: {
+        bullets: [
+          ['<strong>SAS Area:</strong> S = ½·b·c·sin A (uses <strong>sin</strong>, never cos!).', 'Diện tích theo 2 cạnh & góc xen giữa dùng sin.'],
+          ['<strong>Heron’s Formula (SSS):</strong> p = (a+b+c)/2, then S = √[p(p−a)(p−b)(p−c)].', 'Biết 3 cạnh: tính nửa chu vi p rồi áp dụng công thức Hê-rông.'],
+          ['<strong>Inradius &amp; Medians:</strong> r = S / p, and median length m<sub>a</sub>² = (b² + c²)/2 − a²/4.', 'Từ diện tích suy ra r = S/p và độ dài đường trung tuyến mₐ.']
+        ],
+        pitfallEn: 'In Heron’s formula, p is the SEMI-perimeter (half the perimeter), not the full perimeter! And in the median formula mₐ², subtract a²/4 (the side it lands on).',
+        pitfallVn: 'Bẫy hay sai: Quên chia đôi chu vi khi tính p trong Hê-rông, hoặc trừ nhầm cạnh trong công thức đường trung tuyến.',
+        example: {
+          qEn: 'A triangle has sides a = 13, b = 14, c = 15. Find its area S and inradius r.',
+          qVn: 'Tam giác có 3 cạnh a = 13, b = 14, c = 15. Tính diện tích S và bán kính nội tiếp r.',
+          steps: [
+            ['Compute the semi-perimeter p.', 'Tính nửa chu vi p.', 'p = (13 + 14 + 15) / 2 = 21'],
+            ['Apply Heron’s formula.', 'Áp dụng công thức Hê-rông.', 'S = √(21 · 8 · 7 · 6) = √7056 = 84'],
+            ['Divide area by p to find inradius r.', 'Tính bán kính nội tiếp r = S / p.', 'r = 84 / 21 = 4']
+          ]
+        }
+      },
+      questions: [
+        {
+          id: 's4q1', type: 'num',
+          qEn: 'Triangle ABC has b = 8, c = 10, and ∠A = 30°. Find its area S.',
+          qVn: 'Tam giác ABC có b = 8, c = 10, góc A = 30°. Tính diện tích S.',
+          ans: 20, tol: 0.05,
+          hint1: 'Use S = ½·b·c·sin A.',
+          hint2: 'S = 0.5 · 8 · 10 · sin 30° = 40 · 0.5.',
+          traps: [
+            { val: 40, msg: 'Bạn quên nhân với 1/2 (hoặc quên nhân sin 30° = 0.5)! S = ½·8·10·0.5 = 20.' },
+            { val: 34.64, msg: 'Bạn dùng nhầm cos 30° thay vì sin 30°! Công thức diện tích luôn dùng SIN.' }
+          ],
+          expEn: 'S = ½ · 8 · 10 · 0.5 = 20.',
+          expVn: 'S = ½·8·10·sin 30° = 20.'
+        },
+        {
+          id: 's4q2', type: 'num',
+          qEn: 'Use Heron’s formula to find the area S of a triangle with sides 13, 14, and 15.',
+          qVn: 'Dùng công thức Hê-rông tính diện tích tam giác có 3 cạnh 13, 14, 15.',
+          ans: 84, tol: 0.1,
+          hint1: 'First compute semi-perimeter p = (13 + 14 + 15)/2 = 21.',
+          hint2: 'S = √(21 · (21−13) · (21−14) · (21−15)) = √(21·8·7·6).',
+          expEn: 'p = 21 ⇒ S = √7056 = 84.',
+          expVn: 'p = 21 ⇒ S = √(21·8·7·6) = 84.'
+        },
+        {
+          id: 's4q3', type: 'num',
+          qEn: 'For the same triangle (sides 13, 14, 15 and area S = 84), find the inradius r.',
+          qVn: 'Với tam giác trên (3 cạnh 13, 14, 15 và diện tích S = 84), tính bán kính nội tiếp r.',
+          ans: 4, tol: 0.05,
+          hint1: 'Use S = p · r ⇒ r = S / p.',
+          hint2: 'p = 21 and S = 84, so r = 84 / 21.',
+          traps: [
+            { val: 2, msg: 'Bạn chia cho chu vi (42) thay vì nửa chu vi p = 21! r = 84 / 21 = 4.' }
+          ],
+          expEn: 'r = S / p = 84 / 21 = 4.',
+          expVn: 'r = S / p = 84 / 21 = 4.'
+        },
+        {
+          id: 's4q4', type: 'num',
+          qEn: 'In ΔABC, a = 10, b = 6, c = 8. Find the length of median mₐ (to side a).',
+          qVn: 'Trong ΔABC có a = 10, b = 6, c = 8. Tính độ dài đường trung tuyến mₐ ứng với cạnh a.',
+          ans: 5, tol: 0.05,
+          hint1: 'Use mₐ² = (b² + c²)/2 − a²/4 (or notice 6-8-10 is a right triangle!).',
+          hint2: 'mₐ² = (36 + 64)/2 − 100/4 = 50 − 25 = 25.',
+          traps: [
+            { val: 25, msg: '25 là mₐ², bạn nhớ lấy căn bậc hai √25 = 5!' }
+          ],
+          expEn: 'mₐ² = 50 − 25 = 25 ⇒ mₐ = 5 (half the hypotenuse of right triangle 6-8-10).',
+          expVn: 'mₐ² = 25 ⇒ mₐ = 5 (đúng bằng nửa cạnh huyền của tam giác vuông 6-8-10).'
+        },
+        {
+          id: 's4q5', type: 'num',
+          qEn: 'Find the area S of a triangle with sides 7, 8, and 9 (round to 2 decimals).',
+          qVn: 'Tính diện tích tam giác có 3 cạnh 7, 8, 9 (làm tròn 2 chữ số thập phân).',
+          ans: 26.83, tol: 0.06,
+          hint1: 'Semi-perimeter p = (7 + 8 + 9)/2 = 12.',
+          hint2: 'S = √(12 · 5 · 4 · 3) = √720.',
+          expEn: 'S = √720 ≈ 26.83.',
+          expVn: 'p = 12 ⇒ S = √(12·5·4·3) = √720 ≈ 26,83.'
+        }
+      ]
+    },
+    {
+      id: 5,
+      levelEn: 'Stage 5 • Real-World STEAM',
+      levelVn: 'Chặng 5 • Vận dụng thực tế',
+      titleEn: 'Surveying & Two-Step Field Problems',
+      titleVn: 'Đo đạc thực địa Phan Thiết & Bài toán 2 bước',
+      xpReward: 120,
+      lesson: {
+        bullets: [
+          ['<strong>Indirect Sea Distance:</strong> Measure two safe lines OA, OB and included angle ∠O → Law of Cosines gives AB.', 'Đo khoảng cách qua mặt biển: đo 2 đoạn an toàn và góc xen giữa → dùng Định lý Cosin.'],
+          ['<strong>Inaccessible Tower Height (2 points):</strong> Stand at M₁, M₂ separated by d; angles α₁ &lt; α₂. Apply Law of Sines in ΔM₁M₂T first, then h = M₂T·sin α₂.', 'Đo chiều cao công trình từ 2 điểm thẳng hàng: dùng Định lý Sin trong ΔM₁M₂T trước, sau đó nhân sin α₂.'],
+          ['<strong>Optimal Facility Placement:</strong> A tower equidistant from 3 towns sits at the circumcenter, with coverage radius R = abc/(4S).', 'Đặt trạm phát sóng/y tế cách đều 3 khu dân cư tại tâm ngoại tiếp với bán kính phủ sóng R.']
+        ],
+        pitfallEn: 'In 2-point height problems, angle ∠M₁TM₂ at the top equals α₂ − α₁ (exterior angle property), NOT 180° − α₁ − α₂!',
+        pitfallVn: 'Bẫy hay sai: Ở bài toán đo chiều cao từ 2 điểm cùng phía, góc đỉnh T bằng α₂ − α₁ (tính chất góc ngoài tam giác), không phải 180° − α₁ − α₂!',
+        example: {
+          qEn: 'From two ground points 40 m apart in line with a flagpole, the angles of elevation to the top are 30° and 60°. Find the flagpole height h.',
+          qVn: 'Từ 2 điểm cách nhau 40 m thẳng hàng với chân cột cờ, góc nâng lên đỉnh lần lượt là 30° và 60°. Tính chiều cao h.',
+          steps: [
+            ['Find the apex angle ∠M₁TM₂ using the exterior angle theorem.', 'Tìm góc đỉnh T bằng hiệu hai góc nâng.', '∠M₁TM₂ = 60° − 30° = 30°'],
+            ['Apply Law of Sines in ΔM₁M₂T to find M₂T.', 'Áp dụng Định lý Sin trong ΔM₁M₂T.', 'M₂T = 40 · sin 30° / sin 30° = 40 m'],
+            ['Find vertical height h in the right triangle at M₂.', 'Tính chiều cao h trong tam giác vuông tại chân cột.', 'h = 40 · sin 60° = 20√3 ≈ 34.64 m']
+          ]
+        }
+      },
+      questions: [
+        {
+          id: 's5q1', type: 'num',
+          qEn: 'Phan Thiết Coast: Boat C sees point A at 90 m and point B at 120 m with ∠ACB = 60°. Find AB (m, 2 decimals).',
+          qVn: 'Bờ biển Phan Thiết: Tàu C cách A 90 m, cách B 120 m, góc C = 60°. Tính AB (m).',
+          ans: 108.17, tol: 0.08,
+          hint1: 'Apply the Law of Cosines: AB² = 90² + 120² − 2·90·120·cos 60°.',
+          hint2: 'AB² = 8100 + 14400 − 10800 = 11700.',
+          expEn: 'AB = √11700 ≈ 108.17 m.',
+          expVn: 'AB = √11700 ≈ 108,17 m.'
+        },
+        {
+          id: 's5q2', type: 'num',
+          qEn: 'Two ground observers 40 m apart measure angles of elevation 30° and 60° to a tower top. Find tower height h (m, 2 decimals).',
+          qVn: 'Hai điểm trên mặt đất cách nhau 40 m nhìn lên đỉnh tháp dưới góc nâng 30° và 60°. Tính chiều cao h (m).',
+          ans: 34.64, tol: 0.08,
+          hint1: 'Apex angle = 60° − 30° = 30°, so ΔM₁M₂T is isosceles with M₂T = 40 m!',
+          hint2: 'h = M₂T · sin 60° = 40 · (√3/2) = 20√3.',
+          expEn: 'M₂T = 40 m ⇒ h = 40·sin 60° = 20√3 ≈ 34.64 m.',
+          expVn: 'Tam giác cân nên M₂T = 40 m ⇒ h = 40·sin 60° ≈ 34,64 m.'
+        },
+        {
+          id: 's5q3', type: 'num',
+          qEn: 'River Width: Baseline AB = 60 m along one bank; angles to tree C on the opposite bank are ∠A = 45° and ∠B = 75°. Find river width h (m, 2 decimals).',
+          qVn: 'Đo rộng khúc sông: AB = 60 m, góc A = 45°, góc B = 75°. Tính chiều rộng sông h (m).',
+          ans: 47.32, tol: 0.1,
+          hint1: '∠C = 180° − 45° − 75° = 60°. Find AC via Law of Sines.',
+          hint2: 'AC = 60·sin 75° / sin 60° ≈ 66.92 m, then h = AC·sin 45°.',
+          expEn: 'AC ≈ 66.92 m ⇒ h = AC·sin 45° ≈ 47.32 m.',
+          expVn: '∠C = 60° ⇒ AC ≈ 66,92 m ⇒ h = AC·sin 45° ≈ 47,32 m.'
+        },
+        {
+          id: 's5q4', type: 'num',
+          qEn: 'A triangular coastal park has sides 50 m, 60 m, and 70 m. Find its area (m², round to 2 decimals).',
+          qVn: 'Công viên ven biển hình tam giác có 3 cạnh 50 m, 60 m, 70 m. Tính diện tích (m²).',
+          ans: 1469.69, tol: 0.5,
+          hint1: 'Semi-perimeter p = (50 + 60 + 70)/2 = 90 m.',
+          hint2: 'S = √(90 · 40 · 30 · 20) = √2160000.',
+          expEn: 'S = √2160000 ≈ 1469.69 m².',
+          expVn: 'p = 90 ⇒ S = √(90·40·30·20) ≈ 1469,69 m².'
+        },
+        {
+          id: 's5q5', type: 'num',
+          qEn: 'Three coastal villages form a triangle with sides 6 km, 8 km, and 10 km. What minimum radius R (km) does one equidistant 5G station need?',
+          qVn: 'Ba khu dân cư tạo thành tam giác cạnh 6 km, 8 km, 10 km. Một trạm 5G đặt cách đều cả 3 khu cần bán kính phủ sóng R (km) tối thiểu bằng bao nhiêu?',
+          ans: 5, tol: 0.05,
+          hint1: 'Equidistant from all 3 vertices means the circumradius R = abc/(4S).',
+          hint2: 'Notice 6² + 8² = 10² (right triangle!), so R = hypotenuse / 2.',
+          expEn: 'Right triangle with hypotenuse 10 km ⇒ R = 10 / 2 = 5 km.',
+          expVn: 'Tam giác vuông cạnh huyền 10 km nên bán kính ngoại tiếp R = 10/2 = 5 km.'
+        }
+      ]
+    },
+    {
+      id: 6,
+      levelEn: 'Stage 6 • Boss Challenge',
+      levelVn: 'Chặng 6 • Vận dụng cao',
+      titleEn: 'Advanced Synthesis & Olympiad Drills',
+      titleVn: 'Tổng hợp nâng cao: Kết hợp đa công thức & Bài toán ngược',
+      xpReward: 160,
+      boss: true,
+      lesson: {
+        bullets: [
+          ['<strong>Chain Formulas (Multi-Step):</strong> Hard exams rarely stop at 1 formula. Typical chains: <em>SSS → Heron → R = abc/(4S)</em> or <em>SAS → Cosines → Sines → R</em>.', 'Bài vận dụng cao thường nối 2–3 công thức: Hê-rông → R, hoặc Cosin → Sin → R.'],
+          ['<strong>Reverse Area + Obtuse Trap:</strong> Given S, b, c and "A is obtuse": find sin A = 2S/(bc), then pick <strong>A = 180° − arcsin</strong> before applying Law of Cosines!', 'Bài toán ngược biết diện tích S và "góc A tù": tìm sin A rồi lấy góc bù 180° − arcsin trước khi tính cạnh a.'],
+          ['<strong>Algebraic Recognition:</strong> Expressions like b² + c² − a² = bc immediately simplify to cos A = (b² + c² − a²)/(2bc) = 1/2 ⇒ A = 60°.', 'Nhận diện nhanh cụm b² + c² − a² trong đề bài để chia cả 2 vế cho 2bc ra ngay cos A.']
+        ],
+        pitfallEn: 'In reverse-area problems, always read carefully whether angle A is specified as ACUTE or OBTUSE! Picking the wrong angle flips the sign of cos A and ruins side a.',
+        pitfallVn: 'Bẫy vận dụng cao: Đọc kỹ điều kiện góc A nhọn hay tù! Nếu đề cho góc A tù mà quên lấy 180° − arcsin, bước tính cạnh a sẽ sai hoàn toàn.',
+        example: {
+          qEn: 'In ΔABC, b = 8, c = 10, area S = 20√3, and ∠A is OBTUSE. Find side a.',
+          qVn: 'Trong ΔABC có b = 8, c = 10, diện tích S = 20√3 và góc A TÙ. Tính cạnh a.',
+          steps: [
+            ['Find sin A from S = ½bc·sin A.', 'Tìm sin A từ công thức diện tích.', 'sin A = 2S / (bc) = 40√3 / 80 = √3 / 2'],
+            ['Since A is OBTUSE, choose the obtuse angle with sin A = √3/2.', 'Vì góc A tù nên chọn góc bù của 60°.', 'A = 180° − 60° = 120° (so cos A = −1/2)'],
+            ['Apply the Law of Cosines to find side a.', 'Áp dụng Định lý Cosin tìm cạnh a.', 'a = √(64 + 100 − 2·8·10·(−0.5)) = √244 ≈ 15.62']
+          ]
+        }
+      },
+      questions: [
+        {
+          id: 's6q1', type: 'num',
+          qEn: 'A triangle has sides 13, 14, and 15. Find its circumradius R (round to 2 decimals).',
+          qVn: 'Tam giác có ba cạnh 13, 14, 15. Tính bán kính đường tròn ngoại tiếp R (2 chữ số thập phân).',
+          ans: 8.13, tol: 0.05,
+          hint1: 'First find S = 84 via Heron, then use R = abc / (4S).',
+          hint2: 'R = (13 · 14 · 15) / (4 · 84) = 2730 / 336 = 65/8.',
+          expEn: 'S = 84 ⇒ R = 2730 / 336 = 8.125 ≈ 8.13.',
+          expVn: 'S = 84 ⇒ R = (13·14·15)/(4·84) = 8,125 ≈ 8,13.'
+        },
+        {
+          id: 's6q2', type: 'num',
+          qEn: 'Given b = 8, c = 10, area S = 20√3, and ∠A is OBTUSE. Find side a (2 decimals).',
+          qVn: 'Cho b = 8, c = 10, diện tích S = 20√3 và góc A TÙ. Tính độ dài cạnh a (2 chữ số).',
+          ans: 15.62, tol: 0.06,
+          hint1: 'sin A = 2S/(bc) = √3/2. Because A is obtuse, A = 120°.',
+          hint2: 'a² = 8² + 10² − 2·8·10·cos 120° = 164 + 80 = 244.',
+          traps: [
+            { val: 9.17, msg: 'Bạn đã lấy nhầm góc A = 60° (nhọn)! Đề cho góc A TÙ (120°) nên cos A = −0.5 và a = √244 ≈ 15.62.' }
+          ],
+          expEn: 'A = 120° ⇒ a = √(64 + 100 + 80) = √244 ≈ 15.62.',
+          expVn: 'Vì A tù nên A = 120° ⇒ a = √244 ≈ 15,62.'
+        },
+        {
+          id: 's6q3', type: 'num',
+          qEn: 'In ΔABC, b = 5, c = 8, and ∠A = 60°. Find the circumradius R (2 decimals).',
+          qVn: 'Trong ΔABC có b = 5, c = 8, góc A = 60°. Tính bán kính đường tròn ngoại tiếp R (2 chữ số).',
+          ans: 4.04, tol: 0.05,
+          hint1: 'Step 1: Find side a via Law of Cosines (a = 7). Step 2: Use R = a / (2·sin A).',
+          hint2: 'R = 7 / (2 · sin 60°) = 7 / √3.',
+          traps: [
+            { val: 8.08, msg: '8.08 là đường kính 2R! Nhớ chia đôi: R = 7 / √3 ≈ 4.04.' }
+          ],
+          expEn: 'a = 7 ⇒ R = 7 / (2·sin 60°) = 7 / √3 ≈ 4.04.',
+          expVn: 'Tính được a = 7, sau đó R = 7 / (2·sin 60°) = 7/√3 ≈ 4,04.'
+        },
+        {
+          id: 's6q4', type: 'num',
+          qEn: 'In ΔABC, suppose b² + c² − a² = b·c. Find the exact measure of angle A (in degrees).',
+          qVn: 'Trong ΔABC thỏa mãn b² + c² − a² = b·c. Tìm số đo chính xác của góc A (độ).',
+          ans: 60, tol: 0.1,
+          hint1: 'Divide both sides by 2bc to form cos A.',
+          hint2: 'cos A = (b² + c² − a²) / (2bc) = bc / (2bc) = 1/2.',
+          expEn: 'cos A = 1/2 ⇒ A = 60°.',
+          expVn: 'Chia hai vế cho 2bc ta được cos A = 1/2 ⇒ A = 60°.'
+        },
+        {
+          id: 's6q5', type: 'num',
+          qEn: 'Triangle ABC has sides a = 4, b = 6, c = 8. Find the length of median m<sub>c</sub> to side c (2 decimals).',
+          qVn: 'Tam giác ABC có a = 4, b = 6, c = 8. Tính độ dài đường trung tuyến ứng với cạnh c (2 chữ số).',
+          ans: 3.16, tol: 0.05,
+          hint1: 'Use m_c² = (a² + b²)/2 − c²/4.',
+          hint2: 'm_c² = (16 + 36)/2 − 64/4 = 26 − 16 = 10 ⇒ m_c = √10.',
+          traps: [
+            { val: 10, msg: '10 là bình phương đường trung tuyến (m_c²), cần lấy √10 ≈ 3.16.' }
+          ],
+          expEn: 'm_c² = 26 − 16 = 10 ⇒ m_c = √10 ≈ 3.16.',
+          expVn: 'm_c² = (16+36)/2 − 64/4 = 10 ⇒ m_c = √10 ≈ 3,16.'
+        }
+      ]
+    }
+  ];
+
+  /* ==================== PERSISTENT STATE ==================== */
+  const defaultState = () => ({
+    xp: 0,
+    unlocked: 1,
+    freeAccess: false,
+    stars: {},      // { 1: 3, 2: 2, ... }
+    mistakes: []    // array of question ids e.g. ['s2q2', 's6q1']
+  });
+
+  function loadState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      return raw ? { ...defaultState(), ...raw, stars: raw.stars || {}, mistakes: raw.mistakes || [] } : defaultState();
+    } catch (e) { return defaultState(); }
+  }
+
+  let state = loadState();
+  const saveState = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  let view = 'stage'; // 'stage' | 'mistakes' | 'advanced'
+  let activeStageId = Math.min(state.unlocked, STAGES.length);
+  let stageTab = 'learn'; // 'learn' | 'drill'
+  let revealStep = 0;
+
+  // Drill session state
+  let drill = null;
+
+  // Advanced Endless Mode state
+  let advCat = 'all';
+  let advStreak = 0;
+  let advItem = null;
+
+  function findQuestionById(qid) {
+    for (const st of STAGES) {
+      for (const q of st.questions) {
+        if (q.id === qid) return { stage: st, q };
+      }
+    }
+    return null;
+  }
+
+  function rankOf(xp) {
+    if (xp >= 700) return ['👑 Grandmaster', 'Bậc thầy'];
+    if (xp >= 450) return ['🛡️ Tactician', 'Chiến thuật gia'];
+    if (xp >= 220) return ['🧭 Explorer', 'Nhà thám hiểm'];
+    if (xp >= 80) return ['📘 Learner', 'Học viên'];
+    return ['🌱 Novice', 'Người mới'];
+  }
+
+  /* ==================== RENDER DASHBOARD & PATH ==================== */
+  function renderDash() {
+    const completed = STAGES.filter((s) => (state.stars[s.id] || 0) >= 2).length;
+    const totalStars = Object.values(state.stars).reduce((a, b) => a + b, 0);
+    const pct = Math.round((completed / STAGES.length) * 100);
+    const [rEn, rVn] = rankOf(state.xp);
+
+    $('rmXp').textContent = `⚡ ${state.xp} XP`;
+    $('rmRank').innerHTML = `${rEn} <span style="opacity:.75;font-weight:600">(${rVn})</span>`;
+    $('rmStars').textContent = `⭐ ${totalStars} / ${STAGES.length * 3}`;
+    $('rmProgLabel').textContent = `Roadmap progress: ${completed} / ${STAGES.length} stages mastered`;
+    $('rmProgPct').textContent = `${pct}%`;
+    $('rmBarFill').style.width = `${pct}%`;
+
+    $('rmAdvBtn').classList.toggle('active', view === 'advanced');
+    $('rmMistakeBtn').classList.toggle('active', view === 'mistakes');
+    $('rmMistakeBtn').innerHTML = `🔁 Review Mistakes (${state.mistakes.length})<small class="vi">Ôn lại câu sai</small>`;
+    $('rmUnlockBtn').classList.toggle('active', state.freeAccess);
+    $('rmUnlockBtn').innerHTML = state.freeAccess
+      ? `🔓 Free Access: ON<small class="vi">Đang mở tất cả</small>`
+      : `🔒 Guided Order<small class="vi">Mở khóa từng chặng</small>`;
+  }
+
+  function isStageOpen(id) {
+    return state.freeAccess || id <= state.unlocked;
+  }
+
+  function renderPath() {
+    const path = $('rmPath');
+    path.innerHTML = STAGES.map((st) => {
+      const open = isStageOpen(st.id);
+      const stars = state.stars[st.id] || 0;
+      const done = stars >= 2;
+      const isAct = view === 'stage' && activeStageId === st.id;
+      const cls = ['rm-node', isAct ? 'active' : '', done ? 'done' : '', st.boss ? 'boss' : '', !open ? 'locked' : ''].join(' ');
+      const icon = !open ? '🔒' : done ? '✓' : st.boss ? '👑' : st.id;
+      const starStr = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+      return `
+        <button type="button" class="${cls}" data-st="${st.id}" ${!open ? 'disabled' : ''}>
+          <div class="rm-num">${icon}</div>
+          <div class="rm-info">
+            <span class="rm-lvl">${st.levelEn}</span>
+            <div class="rm-node-title">${st.titleEn}<small class="vi">${st.titleVn}</small></div>
+          </div>
+          <div class="rm-stars" aria-label="${stars} out of 3 stars">${starStr}</div>
+        </button>
+      `;
+    }).join('');
+
+    path.querySelectorAll('[data-st]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.st);
+        if (!isStageOpen(id)) return;
+        view = 'stage';
+        activeStageId = id;
+        stageTab = 'learn';
+        revealStep = 0;
+        drill = null;
+        renderAll();
+      });
+    });
+  }
+
+  /* ==================== RENDER STAGE WORKSPACE (LEARN / DRILL) ==================== */
+  function renderStageWork() {
+    const st = STAGES.find((s) => s.id === activeStageId) || STAGES[0];
+    const work = $('rmWork');
+
+    const headerHTML = `
+      <div class="rm-head">
+        <div>
+          <span class="badge ${st.boss ? 'badge-accent' : ''}">${st.levelEn}<small class="vi">${st.levelVn}</small></span>
+          <h3 style="margin-top:8px;font-size:1.2rem;font-weight:800">${st.titleEn}<small class="vi">${st.titleVn}</small></h3>
+        </div>
+        <div class="rm-seg" role="tablist">
+          <button type="button" id="rmTabLearn" class="${stageTab === 'learn' ? 'on' : ''}">📖 Learn<small class="vi">Chế độ Học</small></button>
+          <button type="button" id="rmTabDrill" class="${stageTab === 'drill' ? 'on' : ''}">🎯 Practice (${st.questions.length})<small class="vi">Luyện tập</small></button>
+        </div>
+      </div>
+    `;
+
+    if (stageTab === 'learn') {
+      const L = st.lesson;
+      const ex = L.example;
+      const stepsHTML = ex.steps.slice(0, revealStep).map((s, i) => `
+        <div class="rm-step">
+          <b>Step ${i + 1}:</b> ${s[0]}<small class="vi">${s[1]}</small>
+          <span class="eq">${s[2]}</span>
+        </div>
+      `).join('');
+
+      const moreSteps = revealStep < ex.steps.length;
+
+      work.innerHTML = headerHTML + `
+        <div class="rm-box">
+          <h4>Core Ideas to Master<small class="vi">Kiến thức cốt lõi của chặng</small></h4>
+          <ul class="rm-bullets">
+            ${L.bullets.map((b) => `<li>${b[0]}<small class="vi">${b[1]}</small></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="rm-box">
+          <h4>Guided Worked Example (Step-by-Step)<small class="vi">Ví dụ mẫu tương tác — Tự suy nghĩ rồi mở từng bước</small></h4>
+          <p style="font-weight:700">${ex.qEn}<small class="vi">${ex.qVn}</small></p>
+          ${stepsHTML}
+          <div class="row" style="margin-top:12px">
+            ${moreSteps
+              ? `<button type="button" class="btn btn-secondary" id="rmRevealBtn">👁️ Reveal Step ${revealStep + 1} / ${ex.steps.length}<small class="vi">Xem bước tiếp theo</small></button>`
+              : `<button type="button" class="btn btn-secondary" id="rmHideSteps">↺ Hide steps &amp; review<small class="vi">Ẩn các bước để tự nhẩm lại</small></button>`}
+          </div>
+        </div>
+
+        <div class="rm-pitfall">
+          <strong>⚠️ Common Pitfall:</strong> ${L.pitfallEn}<small class="vi">${L.pitfallVn}</small>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="rmStartDrill" style="width:100%">
+          Start Stage ${st.id} Practice →<small class="vi">Đã hiểu — Bắt đầu luyện tập chặng ${st.id}</small>
+        </button>
+      `;
+
+      $('rmTabLearn').addEventListener('click', () => { stageTab = 'learn'; renderStageWork(); });
+      $('rmTabDrill').addEventListener('click', () => startStageDrill(st));
+      $('rmStartDrill').addEventListener('click', () => startStageDrill(st));
+      if ($('rmRevealBtn')) $('rmRevealBtn').addEventListener('click', () => { revealStep++; renderStageWork(); });
+      if ($('rmHideSteps')) $('rmHideSteps').addEventListener('click', () => { revealStep = 0; renderStageWork(); });
+      return;
+    }
+
+    // Practice Drill View
+    if (!drill) startStageDrill(st);
+    else renderDrillUI(headerHTML);
+  }
+
+  function startStageDrill(st) {
+    stageTab = 'drill';
+    drill = {
+      mode: 'stage',
+      stageId: st.id,
+      xpReward: st.xpReward,
+      list: st.questions.map((q) => ({ q, stageId: st.id })),
+      idx: 0,
+      correct: 0,
+      hintsUsed: 0,
+      hintLevel: 0,
+      answered: false,
+      feedbackHTML: ''
+    };
+    renderStageWork();
+  }
+
+  function startMistakeReview() {
+    view = 'mistakes';
+    renderDash();
+    renderPath();
+    if (!state.mistakes.length) {
+      $('rmWork').innerHTML = `
+        <div class="rm-summary">
+          <div style="font-size:2.6rem;margin-bottom:8px">✨</div>
+          <h3>No Mistakes Logged!<small class="vi">Sổ tay lỗi sai đang trống — Quá xuất sắc!</small></h3>
+          <p style="margin:10px 0 18px;color:var(--text-muted)">Any question you miss in the 6 stages will be collected here for targeted review.<small class="vi">Khi bạn làm sai câu nào trong lộ trình 6 chặng, câu đó sẽ tự động lưu vào đây để ôn lại.</small></p>
+          <button type="button" class="btn btn-primary" id="rmBackPath">Back to Roadmap<small class="vi">Quay lại lộ trình</small></button>
+        </div>
+      `;
+      $('rmBackPath').addEventListener('click', () => { view = 'stage'; renderAll(); });
+      return;
+    }
+    const items = state.mistakes.map(findQuestionById).filter(Boolean).map((x) => ({ q: x.q, stageId: x.stage.id }));
+    drill = {
+      mode: 'mistakes',
+      stageId: null,
+      xpReward: 40,
+      list: items,
+      idx: 0,
+      correct: 0,
+      hintsUsed: 0,
+      hintLevel: 0,
+      answered: false,
+      feedbackHTML: ''
+    };
+    renderDrillUI(`
+      <div class="rm-head">
+        <div>
+          <span class="badge badge-accent">Mistake Notebook<small class="vi">Sổ tay sửa lỗi sai</small></span>
+          <h3 style="margin-top:8px;font-size:1.18rem;font-weight:800">Targeted Review (${items.length} questions)<small class="vi">Làm đúng câu nào sẽ tự động gỡ khỏi danh sách lỗi sai</small></h3>
+        </div>
+      </div>
+    `);
+  }
+
+  function renderDrillUI(headerHTML) {
+    const work = $('rmWork');
+
+    if (drill.idx >= drill.list.length) {
+      const total = drill.list.length;
+      const pct = Math.round((drill.correct / total) * 100);
+      const passed = drill.mode === 'stage' ? (drill.correct >= Math.ceil(total * 0.8)) : true;
+      const earnedStars = drill.correct === total ? 3 : passed ? 2 : drill.correct >= Math.ceil(total * 0.6) ? 1 : 0;
+      let earnedXp = 0;
+
+      if (!drill.saved) {
+        drill.saved = true;
+        if (drill.mode === 'stage') {
+          const prevStars = state.stars[drill.stageId] || 0;
+          if (earnedStars > prevStars) state.stars[drill.stageId] = earnedStars;
+          if (passed && drill.stageId >= state.unlocked && drill.stageId < STAGES.length) {
+            state.unlocked = drill.stageId + 1;
+          }
+          earnedXp = Math.round(drill.xpReward * (drill.correct / total)) + (drill.hintsUsed === 0 && passed ? 20 : 0);
+        } else {
+          earnedXp = drill.correct * 15;
+        }
+        state.xp += earnedXp;
+        saveState();
+        renderDash();
+        renderPath();
+        if (passed) celebrate();
+      }
+
+      const nextStage = drill.mode === 'stage' && drill.stageId < STAGES.length && isStageOpen(drill.stageId + 1) ? STAGES[drill.stageId] : null;
+      work.innerHTML = headerHTML + `
+        <div class="rm-summary">
+          <div class="score-circle">${drill.correct}/${total}</div>
+          <div style="font-size:1.5rem;color:var(--accent);margin-bottom:6px">${drill.mode === 'stage' ? '★'.repeat(earnedStars) + '☆'.repeat(3 - earnedStars) : '🔁 Review Done'}</div>
+          <h3>${passed ? bi('Stage Mastered! (' + pct + '%)', 'Chúc mừng! Bạn đã vượt qua chặng này') : bi('Almost there! (' + pct + '%)', 'Cần đạt tối thiểu 80% để mở khóa chặng tiếp theo')}</h3>
+          <p style="margin:10px 0 18px;color:var(--text-muted)">
+            ${bi(`Earned +${earnedXp} XP` + (drill.hintsUsed === 0 && passed ? ' (includes +20 XP No-Hint Bonus!)' : ''), 'Điểm kinh nghiệm nhận được trong lượt này')}
+          </p>
+          <div class="row" style="justify-content:center">
+            <button type="button" class="btn btn-secondary" id="rmRetryDrill">↺ Retry<small class="vi">Luyện lại</small></button>
+            ${nextStage ? `<button type="button" class="btn btn-primary" id="rmGoNextStage">Next: Stage ${nextStage.id} →<small class="vi">Học chặng ${nextStage.id}</small></button>` : `<button type="button" class="btn btn-primary" id="rmGoAdv">⚡ Try Advanced Endless<small class="vi">Thử chế độ Nâng cao</small></button>`}
+          </div>
+        </div>
+      `;
+
+      if ($('rmTabLearn')) $('rmTabLearn').addEventListener('click', () => { stageTab = 'learn'; renderStageWork(); });
+      if ($('rmTabDrill')) $('rmTabDrill').addEventListener('click', () => startStageDrill(STAGES[drill.stageId - 1]));
+      $('rmRetryDrill').addEventListener('click', () => {
+        if (drill.mode === 'stage') startStageDrill(STAGES[drill.stageId - 1]);
+        else startMistakeReview();
+      });
+      if ($('rmGoNextStage')) $('rmGoNextStage').addEventListener('click', () => {
+        activeStageId = nextStage.id; stageTab = 'learn'; revealStep = 0; drill = null; renderAll();
+      });
+      if ($('rmGoAdv')) $('rmGoAdv').addEventListener('click', openAdvancedMode);
+      return;
+    }
+
+    const { q } = drill.list[drill.idx];
+    const progressPct = (drill.idx / drill.list.length) * 100;
+
+    let answerUI = '';
+    if (q.type === 'mcq') {
+      answerUI = `<div class="rm-opts">${q.opts.map((opt, i) => `
+        <button type="button" class="rm-opt" data-idx="${i}" ${drill.answered ? 'disabled' : ''}>
+          <span class="opt-key">${'ABCD'[i]}</span><span>${opt}</span>
+        </button>`).join('')}</div>`;
+    } else {
+      answerUI = `
+        <div class="rm-num-row">
+          <input class="field" id="rmNumIn" inputmode="decimal" placeholder="Enter your answer / Nhập đáp số (VD: 7 hoặc 5.29)" ${drill.answered ? 'disabled' : ''} />
+          <button type="button" class="btn btn-primary" id="rmNumCheck" ${drill.answered ? 'disabled' : ''}>Check<small class="vi">Kiểm tra</small></button>
+        </div>`;
+    }
+
+    const hintUI = `
+      <div class="rm-hints">
+        ${!drill.answered && drill.hintLevel < 1 ? `<button type="button" class="rm-btn" id="rmH1">💡 Hint 1: Formula<small class="vi">Gợi ý công thức</small></button>` : ''}
+        ${!drill.answered && drill.hintLevel === 1 ? `<button type="button" class="rm-btn" id="rmH2">🧭 Hint 2: Setup<small class="vi">Gợi ý cách thay số</small></button>` : ''}
+      </div>
+      ${drill.hintLevel >= 1 ? `<div class="rm-hint-box"><strong>💡 Hint 1:</strong> ${q.hint1}</div>` : ''}
+      ${drill.hintLevel >= 2 ? `<div class="rm-hint-box"><strong>🧭 Hint 2:</strong> ${q.hint2}</div>` : ''}
+    `;
+
+    work.innerHTML = headerHTML + `
+      <div class="rm-qmeta">
+        <span>Question ${drill.idx + 1} / ${drill.list.length}</span>
+        <span>${q.type === 'mcq' ? 'Multiple Choice' : 'Numeric Calculation'} • ✅ ${drill.correct}</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:16px"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+      <div class="rm-qtxt">${q.qEn}<small class="vi">${q.qVn}</small></div>
+      ${answerUI}
+      ${hintUI}
+      ${drill.feedbackHTML}
+      ${drill.answered ? `<div class="row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="btn btn-primary" id="rmNextQ">${drill.idx === drill.list.length - 1 ? bi('Finish & See Score', 'Xem kết quả') : bi('Next Question →', 'Câu tiếp theo')}</button></div>` : ''}
+    `;
+
+    if ($('rmTabLearn')) $('rmTabLearn').addEventListener('click', () => { stageTab = 'learn'; renderStageWork(); });
+    if ($('rmTabDrill')) $('rmTabDrill').addEventListener('click', () => {});
+    if ($('rmH1')) $('rmH1').addEventListener('click', () => { drill.hintLevel = 1; drill.hintsUsed++; renderDrillUI(headerHTML); });
+    if ($('rmH2')) $('rmH2').addEventListener('click', () => { drill.hintLevel = 2; drill.hintsUsed++; renderDrillUI(headerHTML); });
+
+    const finishAnswer = (ok, diagMsg = '') => {
+      drill.answered = true;
+      if (ok) {
+        drill.correct++;
+        // Remove from mistakes if present
+        state.mistakes = state.mistakes.filter((id) => id !== q.id);
+      } else {
+        if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+      }
+      saveState();
+      renderDash();
+
+      drill.feedbackHTML = `
+        <div class="rm-fb ${ok ? 'ok' : 'bad'}">
+          <strong>${ok ? '✅ Correct! (Chính xác!)' : '❌ Not quite yet. (Chưa chính xác)'}</strong>
+          <div style="margin-top:4px">${q.expEn}<small class="vi">${q.expVn}</small></div>
+          ${diagMsg ? `<div class="rm-diag"><strong>🔍 Chẩn đoán lỗi sai:</strong> ${diagMsg}</div>` : ''}
+        </div>
+      `;
+      renderDrillUI(headerHTML);
+    };
+
+    if (!drill.answered) {
+      if (q.type === 'mcq') {
+        work.querySelectorAll('.rm-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.dataset.idx);
+            const ok = chosen === q.ans;
+            finishAnswer(ok);
+            const all = work.querySelectorAll('.rm-opt');
+            if (all[q.ans]) all[q.ans].classList.add('ok');
+            if (!ok && all[chosen]) all[chosen].classList.add('bad');
+          });
+        });
+      } else {
+        const submitNum = () => {
+          const raw = $('rmNumIn').value.trim().replace(',', '.').replace('−', '-');
+          const val = parseFloat(raw);
+          if (!Number.isFinite(val)) return;
+          const ok = Math.abs(val - q.ans) <= (q.tol || 0.05);
+          let diag = '';
+          if (!ok && q.traps) {
+            const hit = q.traps.find((t) => Math.abs(val - t.val) <= Math.max(0.12, Math.abs(t.val) * 0.03));
+            if (hit) diag = hit.msg;
+          }
+          finishAnswer(ok, diag);
+        };
+        $('rmNumCheck').addEventListener('click', submitNum);
+        $('rmNumIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitNum(); });
+      }
+    } else if (q.type === 'mcq') {
+      const all = work.querySelectorAll('.rm-opt');
+      if (all[q.ans]) all[q.ans].classList.add('ok');
+    }
+
+    if ($('rmNextQ')) {
+      $('rmNextQ').addEventListener('click', () => {
+        drill.idx++;
+        drill.answered = false;
+        drill.hintLevel = 0;
+        drill.feedbackHTML = '';
+        renderDrillUI(headerHTML);
+      });
+    }
+  }
+
+  /* ==================== ADVANCED ENDLESS PROCEDURAL MODE ==================== */
+  function generateAdvancedProblem(cat) {
+    const pick = cat === 'all' ? ['radii', 'median', 'survey', 'reverse'][rnd(0, 3)] : cat;
+
+    if (pick === 'radii') {
+      // Pick clean valid triangle with integer sides
+      const triples = [[5, 6, 7], [7, 8, 9], [10, 11, 13], [13, 14, 15], [6, 9, 11], [8, 10, 12], [9, 10, 11]];
+      const [a, b, c] = triples[rnd(0, triples.length - 1)];
+      const p = (a + b + c) / 2;
+      const S = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+      const askR = rnd(0, 1) === 0;
+      const ans = askR ? (a * b * c) / (4 * S) : S / p;
+      return {
+        tag: 'Multi-Step Radii • Vận dụng cao',
+        qEn: `Triangle ABC has sides a = ${a}, b = ${b}, c = ${c}. Find its ${askR ? 'circumradius R' : 'inradius r'} (round to 2 decimals).`,
+        qVn: `Tam giác ABC có ba cạnh a = ${a}, b = ${b}, c = ${c}. Tính ${askR ? 'bán kính đường tròn ngoại tiếp R' : 'bán kính đường tròn nội tiếp r'} (2 chữ số thập phân).`,
+        ans, tol: 0.05,
+        hint1: `Step 1: Find area S using Heron’s formula (p = ${fmt(p)}). Step 2: Use ${askR ? 'R = abc / (4S)' : 'r = S / p'}.`,
+        hint2: `S = √[${fmt(p)}·${fmt(p - a)}·${fmt(p - b)}·${fmt(p - c)}] ≈ ${fmt(S)}. Now compute ${askR ? `${a * b * c} / (4 · ${fmt(S)})` : `${fmt(S)} / ${fmt(p)}`}.`,
+        steps: [
+          `p = (${a} + ${b} + ${c}) / 2 = ${fmt(p)}`,
+          `S = √[${fmt(p)}(${fmt(p - a)})(${fmt(p - b)})(${fmt(p - c)})] ≈ ${fmt(S)}`,
+          askR ? `R = (${a}·${b}·${c}) / (4·${fmt(S)}) ≈ ${fmt(ans)}` : `r = ${fmt(S)} / ${fmt(p)} ≈ ${fmt(ans)}`
+        ]
+      };
+    }
+
+    if (pick === 'median') {
+      const b = rnd(5, 11), c = rnd(5, 11), A = [60, 120][rnd(0, 1)];
+      const aSq = b * b + c * c - 2 * b * c * Math.cos(A * D);
+      const a = Math.sqrt(aSq);
+      const askR = rnd(0, 1) === 0;
+      if (askR) {
+        const R = a / (2 * Math.sin(A * D));
+        return {
+          tag: 'Cosines → Sines Chain • Vận dụng cao',
+          qEn: `In ΔABC, b = ${b}, c = ${c}, and ∠A = ${A}°. Find the circumradius R (round to 2 decimals).`,
+          qVn: `Trong ΔABC có b = ${b}, c = ${c}, góc A = ${A}°. Tính bán kính đường tròn ngoại tiếp R (2 chữ số).`,
+          ans: R, tol: 0.05,
+          hint1: 'Step 1: Find side a via Law of Cosines. Step 2: Use R = a / (2·sin A).',
+          hint2: `a² = ${b}² + ${c}² − 2·${b}·${c}·cos(${A}°) = ${fmt(aSq)} ⇒ a ≈ ${fmt(a)}. Then R = a / √3.`,
+          steps: [
+            `a² = ${b}² + ${c}² − 2·${b}·${c}·(${A === 60 ? '0.5' : '−0.5'}) = ${fmt(aSq)} ⇒ a ≈ ${fmt(a)}`,
+            `R = a / (2·sin ${A}°) = ${fmt(a)} / √3 ≈ ${fmt(R)}`
+          ]
+        };
+      } else {
+        const maSq = (b * b + c * c) / 2 - aSq / 4;
+        const ma = Math.sqrt(maSq);
+        return {
+          tag: 'Cosines → Median Chain • Vận dụng cao',
+          qEn: `In ΔABC, b = ${b}, c = ${c}, and ∠A = ${A}°. Find the length of median mₐ from A to BC (2 decimals).`,
+          qVn: `Trong ΔABC có b = ${b}, c = ${c}, góc A = ${A}°. Tính độ dài đường trung tuyến mₐ kẻ từ A (2 chữ số).`,
+          ans: ma, tol: 0.05,
+          hint1: 'Step 1: Find a² via Law of Cosines. Step 2: Plug into mₐ² = (b² + c²)/2 − a²/4.',
+          hint2: `a² = ${fmt(aSq)}, so mₐ² = (${b * b + c * c})/2 − ${fmt(aSq)}/4 = ${fmt(maSq)}.`,
+          steps: [
+            `a² = ${b}² + ${c}² − 2·${b}·${c}·cos(${A}°) = ${fmt(aSq)}`,
+            `mₐ² = (${b}² + ${c}²)/2 − ${fmt(aSq)}/4 = ${fmt(maSq)} ⇒ mₐ ≈ ${fmt(ma)}`
+          ]
+        };
+      }
+    }
+
+    if (pick === 'survey') {
+      const d = rnd(20, 60);
+      const pairs = [[25, 45], [30, 50], [30, 60], [35, 55], [20, 40]];
+      const [a1, a2] = pairs[rnd(0, pairs.length - 1)];
+      const eye = 1.6;
+      const m2t = d * Math.sin(a1 * D) / Math.sin((a2 - a1) * D);
+      const H = m2t * Math.sin(a2 * D) + eye;
+      return {
+        tag: '2-Point Surveying • Vận dụng cao',
+        qEn: `An observer (eye height 1.6 m) measures angles of elevation ${a1}° and ${a2}° to a building top from two points ${d} m apart on level ground. Find total height H (m, 2 decimals).`,
+        qVn: `Người quan sát (tầm mắt cao 1,6 m) đo góc nâng ${a1}° và ${a2}° lên đỉnh tòa nhà tại 2 điểm cách nhau ${d} m. Tính tổng chiều cao H của tòa nhà (m).`,
+        ans: H, tol: 0.1,
+        hint1: `Apex angle = ${a2}° − ${a1}° = ${a2 - a1}°. Use Law of Sines to find M₂T.`,
+        hint2: `M₂T = ${d}·sin ${a1}° / sin ${a2 - a1}° ≈ ${fmt(m2t)} m ⇒ H = M₂T·sin ${a2}° + 1.6.`,
+        steps: [
+          `∠M₁TM₂ = ${a2}° − ${a1}° = ${a2 - a1}°`,
+          `M₂T = ${d}·sin ${a1}° / sin ${a2 - a1}° ≈ ${fmt(m2t)} m`,
+          `H = ${fmt(m2t)}·sin ${a2}° + 1.6 ≈ ${fmt(H)} m`
+        ]
+      };
+    }
+
+    // Reverse Area + Obtuse Angle
+    const b = rnd(4, 10), c = rnd(5, 11);
+    const obtuse = rnd(0, 1) === 1;
+    const A = obtuse ? 120 : 60;
+    const S = 0.5 * b * c * Math.sin(A * D); // = (bc/4)*sqrt(3)
+    const aSq = b * b + c * c - 2 * b * c * Math.cos(A * D);
+    const a = Math.sqrt(aSq);
+    return {
+      tag: 'Reverse Area & Angle Trap • Vận dụng cao',
+      qEn: `In ΔABC, b = ${b}, c = ${c}, area S ≈ ${fmt(S)}, and ∠A is ${obtuse ? 'OBTUSE (> 90°)' : 'ACUTE (< 90°)'}. Find side a (2 decimals).`,
+      qVn: `Trong ΔABC có b = ${b}, c = ${c}, diện tích S ≈ ${fmt(S)} và góc A là ${obtuse ? 'GÓC TÙ (> 90°)' : 'GÓC NHỌN (< 90°)'}. Tính cạnh a (2 chữ số).`,
+      ans: a, tol: 0.08,
+      hint1: `Step 1: Find sin A = 2S / (bc) ≈ ${fmt((2 * S) / (b * c))}. Choose the ${obtuse ? 'obtuse' : 'acute'} angle A.`,
+      hint2: `A = ${A}° (cos ${A}° = ${obtuse ? '−0.5' : '0.5'}). Now apply a² = b² + c² − 2bc·cos A.`,
+      steps: [
+        `sin A = 2S / (bc) ≈ ${(2 * S / (b * c)).toFixed(4)} ⇒ A = ${A}° (${obtuse ? 'obtuse' : 'acute'})`,
+        `a² = ${b}² + ${c}² − 2·${b}·${c}·(${obtuse ? '−0.5' : '0.5'}) = ${fmt(aSq)}`,
+        `a = √${fmt(aSq)} ≈ ${fmt(a)}`
+      ]
+    };
+  }
+
+  function openAdvancedMode() {
+    view = 'advanced';
+    advItem = { ...generateAdvancedProblem(advCat), hintLevel: 0, done: false, fb: '' };
+    renderAll();
+  }
+
+  function renderAdvancedWork() {
+    if (!advItem) advItem = { ...generateAdvancedProblem(advCat), hintLevel: 0, done: false, fb: '' };
+    const work = $('rmWork');
+    const cats = [
+      ['all', 'All Mixed', 'Tổng hợp'],
+      ['radii', 'SSS → R / r', 'Bán kính R, r'],
+      ['median', 'SAS → R / mₐ', 'Cosin → Sin/TT'],
+      ['survey', '2-Point Height', 'Đo chiều cao'],
+      ['reverse', 'Reverse Area', 'Bài toán ngược']
+    ];
+
+    work.innerHTML = `
+      <div class="rm-head">
+        <div>
+          <span class="badge badge-accent">⚡ Advanced Endless Mode<small class="vi">Chế độ Nâng cao — Vận dụng cao vô hạn</small></span>
+          <h3 style="margin-top:8px;font-size:1.18rem;font-weight:800">Multi-Step Challenge Generator<small class="vi">Đề nâng cao sinh số ngẫu nhiên • +25 XP mỗi câu đúng</small></h3>
+        </div>
+        <span class="rm-pill stars">🔥 Streak: ${advStreak}</span>
+      </div>
+
+      <div class="rm-adv-tabs">
+        ${cats.map(([k, en, vn]) => `<button type="button" class="rm-btn ${advCat === k ? 'active' : ''}" data-cat="${k}">${en}<small class="vi">${vn}</small></button>`).join('')}
+      </div>
+
+      <span class="quiz-q-tag">${advItem.tag}</span>
+      <div class="rm-qtxt">${advItem.qEn}<small class="vi">${advItem.qVn}</small></div>
+
+      <div class="rm-num-row">
+        <input class="field" id="rmAdvIn" inputmode="decimal" placeholder="Enter your answer / Nhập đáp số (2 decimals)" ${advItem.done ? 'disabled' : ''} />
+        <button type="button" class="btn btn-primary" id="rmAdvCheck" ${advItem.done ? 'disabled' : ''}>Check<small class="vi">Kiểm tra</small></button>
+      </div>
+
+      <div class="rm-hints">
+        ${!advItem.done && advItem.hintLevel < 1 ? `<button type="button" class="rm-btn" id="rmAdvH1">💡 Hint 1<small class="vi">Gợi ý bước 1</small></button>` : ''}
+        ${!advItem.done && advItem.hintLevel === 1 ? `<button type="button" class="rm-btn" id="rmAdvH2">🧭 Hint 2<small class="vi">Gợi ý thay số</small></button>` : ''}
+        ${!advItem.done ? `<button type="button" class="rm-btn" id="rmAdvReveal">📖 Show Solution<small class="vi">Xem lời giải</small></button>` : ''}
+      </div>
+
+      ${advItem.hintLevel >= 1 ? `<div class="rm-hint-box"><strong>💡 Hint 1:</strong> ${advItem.hint1}</div>` : ''}
+      ${advItem.hintLevel >= 2 ? `<div class="rm-hint-box"><strong>🧭 Hint 2:</strong> ${advItem.hint2}</div>` : ''}
+      ${advItem.fb}
+
+      <div class="row" style="justify-content:flex-end;margin-top:16px">
+        <button type="button" class="btn btn-primary" id="rmAdvNext">Generate New Problem →<small class="vi">Sinh bài nâng cao mới</small></button>
+      </div>
+    `;
+
+    work.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => {
+      advCat = b.dataset.cat;
+      advItem = { ...generateAdvancedProblem(advCat), hintLevel: 0, done: false, fb: '' };
+      renderAdvancedWork();
+    }));
+
+    if ($('rmAdvH1')) $('rmAdvH1').addEventListener('click', () => { advItem.hintLevel = 1; renderAdvancedWork(); });
+    if ($('rmAdvH2')) $('rmAdvH2').addEventListener('click', () => { advItem.hintLevel = 2; renderAdvancedWork(); });
+
+    const showAdvRes = (ok, skipped = false) => {
+      advItem.done = true;
+      if (ok) {
+        advStreak++;
+        const bonus = advItem.hintLevel === 0 ? 35 : 25;
+        state.xp += bonus;
+        saveState();
+        renderDash();
+        celebrate();
+      } else {
+        advStreak = 0;
+      }
+      const stepsStr = advItem.steps.map((s, i) => `<div><b>Step ${i + 1}:</b> ${s}</div>`).join('');
+      advItem.fb = `
+        <div class="rm-fb ${ok ? 'ok' : 'bad'}">
+          <strong>${ok ? '✅ Brilliant! (+' + (advItem.hintLevel === 0 ? 35 : 25) + ' XP)' : skipped ? '📖 Full Solution (Lời giải chi tiết):' : '❌ Not quite. Check the steps below:'}</strong>
+          <div class="math-box" style="margin-top:8px">${stepsStr}</div>
+        </div>
+      `;
+      renderAdvancedWork();
+    };
+
+    if (!advItem.done) {
+      const checkAdv = () => {
+        const val = parseFloat($('rmAdvIn').value.trim().replace(',', '.').replace('−', '-'));
+        if (!Number.isFinite(val)) return;
+        showAdvRes(Math.abs(val - advItem.ans) <= advItem.tol);
+      };
+      $('rmAdvCheck').addEventListener('click', checkAdv);
+      $('rmAdvIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkAdv(); });
+      $('rmAdvReveal').addEventListener('click', () => showAdvRes(false, true));
+    }
+
+    $('rmAdvNext').addEventListener('click', () => {
+      advItem = { ...generateAdvancedProblem(advCat), hintLevel: 0, done: false, fb: '' };
+      renderAdvancedWork();
+    });
+  }
+
+  function renderAll() {
+    renderDash();
+    renderPath();
+    if (view === 'advanced') renderAdvancedWork();
+    else if (view === 'mistakes') startMistakeReview();
+    else renderStageWork();
+  }
+
+  /* ==================== GLOBAL DASHBOARD CONTROLS ==================== */
+  $('rmAdvBtn').addEventListener('click', openAdvancedMode);
+  $('rmMistakeBtn').addEventListener('click', startMistakeReview);
+  $('rmUnlockBtn').addEventListener('click', () => {
+    state.freeAccess = !state.freeAccess;
+    saveState();
+    renderAll();
+  });
+  $('rmResetBtn').addEventListener('click', () => {
+    if (!confirm('Reset all roadmap XP, stars, and mistake logs? / Đặt lại toàn bộ tiến độ lộ trình học?')) return;
+    state = defaultState();
+    saveState();
+    view = 'stage';
+    activeStageId = 1;
+    stageTab = 'learn';
+    revealStep = 0;
+    drill = null;
+    advStreak = 0;
+    renderAll();
+  });
+
+  renderAll();
+})();
+</script>
+
 </body>
 </html>
