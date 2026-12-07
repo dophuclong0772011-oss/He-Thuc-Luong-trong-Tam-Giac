@@ -1867,7 +1867,7 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
             <span class="badge">Quick Quiz CLIL</span>
           </div>
           <h2 class="section-title">Quick challenge<small class="vi">Thử Thách Nhanh: Hệ Thức Lượng &amp; Thuật Ngữ Tiếng Anh</small></h2>
-          <p class="section-desc">5 questions on formulas, English terms and quick calculation.<small class="vi">5 câu hỏi trắc nghiệm song ngữ giúp củng cố công thức Định lý Cosin, nhận diện thuật ngữ hình học tiếng Anh và thực hành tính toán nhanh.</small></p>
+          <p class="section-desc">31 questions and 6 game modes. Pick one and beat your best score.<small class="vi">31 câu hỏi, 6 chế độ chơi. Chọn một chế độ và phá kỷ lục của bạn.</small></p>
         </div>
 
         <div class="card quiz-wrap" id="quizContainer"></div>
@@ -2535,91 +2535,122 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       let answered = false;
       const quizContainer = document.getElementById('quizContainer');
 
+      /* Each row: question, Vietnamese, options (first is correct; ~ adds Vietnamese), explanation, Vietnamese */
+      const bank = {
+        sprint: [
+          ['sin 30° = ?', 'Giá trị sin 30°', '1/2|√3/2|√2/2|1', 'A special angle.', 'Góc đặc biệt.'],
+          ['cos 120° = ?', 'Giá trị cos 120°', '−1/2|1/2|−√3/2|0', 'cos(180° − α) = −cos α', 'Góc bù thì cos đổi dấu.'],
+          ['tan 45° = ?', 'Giá trị tan 45°', '1|0|√3|√3/3', 'sin 45° equals cos 45°.', 'sin 45° bằng cos 45°.'],
+          ['sin 150° = ?', 'Giá trị sin 150°', '1/2|−1/2|√3/2|−√3/2', 'Supplementary angles have the same sine.', 'Hai góc bù có sin bằng nhau.'],
+          ['cot 90° = ?', 'Giá trị cot 90°', '0|1|√3|Undefined~Không xác định', 'cot = cos / sin = 0 / 1', 'cot bằng cos chia sin.'],
+          ['sin²α + cos²α = ?', 'Hệ thức cơ bản', '1|0|2|tan α', 'True for every angle.', 'Đúng với mọi góc.'],
+          ['cos 180° = ?', 'Giá trị cos 180°', '−1|1|0|Undefined~Không xác định', 'M is at (−1, 0).', 'Điểm M có tọa độ (−1; 0).'],
+          ['Which one is undefined?', 'Giá trị nào không xác định?', 'tan 90°|sin 90°|cos 90°|cot 90°', 'cos 90° = 0, so we cannot divide.', 'Không chia được cho 0.']
+        ],
+        detective: [
+          ['Find the WRONG formula.', 'Tìm công thức SAI.', 'a² = b² + c² − 2bc·sin A|S = ½bc·sin A|a / sin A = 2R|cos A = (b² + c² − a²) / 2bc', 'The Law of Cosines uses cos.', 'Định lý Cosin dùng cos.'],
+          ['An says “cos 100° is positive”. Fix it.', 'An nói cos 100° dương. Hãy sửa.', 'It is negative~Nó âm|An is right~An đúng|It is zero~Bằng 0|Undefined~Không xác định', 'Obtuse angles have negative cosine.', 'Góc tù có cos âm.'],
+          ['What about a triangle with sides 2, 3, 6?', 'Tam giác có cạnh 2, 3, 6 thì sao?', 'It cannot exist~Không tồn tại|It is right~Tam giác vuông|It is acute~Tam giác nhọn|It is obtuse~Tam giác tù', '2 + 3 is less than 6.', 'Tổng hai cạnh phải lớn hơn cạnh còn lại.'],
+          ['Binh writes S = ½bc·cos A. What replaces cos A?', 'Bình viết sai, cần thay cos A bằng gì?', 'sin A|tan A|cot A|2cos A', 'Area uses sine.', 'Diện tích dùng sin.'],
+          ['Find the WRONG identity.', 'Tìm hệ thức SAI.', 'sin(180° − α) = −sin α|cos(180° − α) = −cos α|sin(90° − α) = cos α|tan(180° − α) = −tan α', 'Sine keeps its sign.', 'Góc bù thì sin giữ nguyên dấu.']
+        ],
+        mission: [
+          ['🚤 Two boats leave a port at 90° and sail 6 km and 8 km. How far apart are they?', 'Hai tàu đi vuông góc 6 km và 8 km. Chúng cách nhau bao xa?', '10 km|14 km|7 km|100 km', '√(36 + 64) = 10', 'Định lý Pythagore.'],
+          ['🏫 Two straight roads from school, 5 km and 8 km, meet at 60°. Distance between the ends?', 'Hai đường 5 km và 8 km tạo góc 60°. Hai đầu cách nhau?', '7 km|13 km|9.4 km|6 km', '25 + 64 − 40 = 49', 'Định lý Cosin.'],
+          ['🪜 A 4 m ladder makes 60° with the ground. How high does it reach?', 'Thang 4 m tạo góc 60° với đất. Cao bao nhiêu?', '2√3 m|2 m|4 m|4√3 m', '4·sin 60°', 'Cạnh đối bằng cạnh huyền nhân sin.'],
+          ['🪁 A 20 m kite string makes 30° with the ground. Kite height?', 'Dây diều 20 m tạo góc 30°. Diều cao?', '10 m|20 m|10√3 m|5 m', '20·sin 30° = 10', 'Dùng sin.'],
+          ['🌷 A triangular garden has sides 10 m and 12 m with a 30° angle. Area?', 'Vườn có hai cạnh 10 m, 12 m, góc 30°. Diện tích?', '30 m²|60 m²|120 m²|52 m²', '½·10·12·sin 30°', 'Công thức diện tích.'],
+          ['🗼 30 m from a tower, you look up at 45° from ground level. Tower height?', 'Cách tháp 30 m, góc nâng 45°. Tháp cao?', '30 m|15 m|45 m|30√3 m', '30·tan 45° = 30', 'Dùng tan.'],
+          ['🏝️ Paths of 3 km and 5 km form 120°. Distance between the ends?', 'Hai đường 3 km, 5 km tạo góc 120°. Khoảng cách?', '7 km|8 km|√19 km|4 km', '9 + 25 + 15 = 49', 'cos 120° âm nên thành dấu cộng.']
+        ],
+        words: [['Median', 'Đường trung tuyến|Đường cao|Đường phân giác|Đường trung trực'], ['Altitude', 'Đường cao|Đường trung tuyến|Cạnh đáy|Đường phân giác'], ['Obtuse angle', 'Góc tù|Góc nhọn|Góc vuông|Góc bẹt'], ['Circumradius', 'Bán kính ngoại tiếp|Bán kính nội tiếp|Đường kính|Chu vi'], ['Perimeter', 'Chu vi|Diện tích|Thể tích|Nửa chu vi'], ['Hypotenuse', 'Cạnh huyền|Cạnh đối|Cạnh kề|Cạnh đáy']]
+          .map(([w, o]) => [`What does “${w}” mean?`, 'Thuật ngữ này nghĩa là gì?', o, `${w}: ${o.split('|')[0]}`, 'Ghi nhớ từ này nhé.']),
+        classic: quizQuestions.map((x, i) => {
+          const o = x.options.map((t, j) => (oVi[i] ? t + '~' + oVi[i][j] : t));
+          o.unshift(...o.splice(x.ans, 1));
+          return [x.q, qVi[i], o.join('|'), expEn[i], x.exp];
+        })
+      };
+      const topics = {
+        sprint: ['⚡ Trig sprint', 'Đua lượng giác', 20], detective: ['🕵️ Spot the mistake', 'Thám tử bắt lỗi', 30],
+        mission: ['🚤 Real-life missions', 'Nhiệm vụ thực tế', 60], words: ['📖 Word master', 'Cao thủ từ vựng', 20],
+        classic: ['🎓 CLIL classic', 'Bộ câu hỏi dự án', 45], mix: ['🎲 Random mix', 'Trộn ngẫu nhiên', 40]
+      };
+      const best = {};
+      let game, tick;
+      const shuffle = (a) => [...a].sort(() => Math.random() - 0.5);
+      const two = (t) => { const [en, vi] = t.split('~'); return vi ? bi(en, vi) : en; };
+
       function renderQuiz() {
-        if (currentQ >= quizQuestions.length) {
-          const pct = Math.round((score / quizQuestions.length) * 100);
-          const msg = pct === 100
-            ? 'Xuất sắc! Bạn đã nắm vững hoàn toàn Định lý Cosin và thuật ngữ CLIL.'
-            : pct >= 80
-            ? 'Rất tốt! Bạn đã làm chủ gần như toàn bộ kiến thức và từ vựng tiếng Anh.'
-            : 'Cố gắng thêm nhé! Hãy xem lại phần Công thức & Từ điển CLIL rồi thử lại.';
+        clearInterval(tick);
+        quizContainer.innerHTML = `<h3>${bi('Choose your challenge', 'Chọn thử thách')}</h3>
+          <p style="margin:8px 0 16px">${bi('❤️ 3 lives. Answer fast for bonus points. One 50:50 help per game.', 'Có 3 mạng, trả lời nhanh được thêm điểm, mỗi lượt có 1 quyền 50:50.')}</p>
+          <div class="shortcuts">${Object.entries(topics).map(([k, t]) => `<button type="button" class="btn btn-secondary" data-k="${k}"><span>${t[0]}<small class="vi">${t[1]}: ${bank[k] ? bank[k].length : 10} câu</small></span></button>`).join('')}</div>`;
+        quizContainer.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => {
+          const k = b.dataset.k;
+          const list = k === 'mix' ? shuffle(Object.values(bank).flat()).slice(0, 10) : shuffle(bank[k]);
+          game = { k, list, i: 0, hearts: 3, points: 0, right: 0, combo: 0, half: true };
+          ask();
+        }));
+      }
 
-          quizContainer.innerHTML = `
-            <div class="quiz-result">
-              <div class="score-circle">${score}/${quizQuestions.length}</div>
-              <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:8px;">Quiz complete (${pct}%)<small class="vi">Hoàn thành</small></h3>
-              <p style="color:var(--text-muted); max-width:480px; margin:0 auto 22px;">${pct === 100 ? 'Excellent!' : pct >= 80 ? 'Very good!' : 'Keep going! Review and try again.'}<small class="vi">${msg}</small></p>
-              <button type="button" class="btn btn-primary" id="restartQuizBtn">Try again<small class="vi">Làm lại</small></button>
-            </div>
-          `;
-          document.getElementById('restartQuizBtn').addEventListener('click', () => {
-            currentQ = 0; score = 0; answered = false;
-            renderQuiz();
-          });
-          return;
-        }
-
-        const item = quizQuestions[currentQ];
-        const progressPct = ((currentQ) / quizQuestions.length) * 100;
-        const keys = ['A', 'B', 'C', 'D'];
-
+      function ask() {
+        const [q, vq, o, en, vi] = game.list[game.i];
+        const opts = o.split('|'), total = topics[game.k][2];
+        let left = total;
         quizContainer.innerHTML = `
-          <div class="quiz-progress-row">
-            <span>Question ${currentQ + 1} / ${quizQuestions.length}<small class="vi">Câu hỏi</small></span>
-            <span>Score: ${score}<small class="vi">Điểm</small></span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${progressPct}%"></div>
-          </div>
-          <span class="quiz-q-tag">${item.tag}</span>
-          <div class="quiz-question">${item.q}<small class="vi">${qVi[currentQ]}</small></div>
-          <div class="quiz-options">
-            ${item.options.map((opt, idx) => `
-              <button type="button" class="quiz-opt" data-idx="${idx}">
-                <span class="opt-key">${keys[idx]}</span>
-                <span>${opt}${oVi[currentQ] ? '<small class="vi">' + oVi[currentQ][idx] + '</small>' : ''}</span>
-              </button>
-            `).join('')}
-          </div>
+          <div class="quiz-progress-row"><span>${game.i + 1}/${game.list.length}</span><span>${'❤️'.repeat(game.hearts)}</span><span>⭐ ${game.points}</span><span id="qTime">⏱ ${left}s</span></div>
+          <div class="progress-track"><div class="progress-fill" id="qBar" style="width:100%"></div></div>
+          <div class="quiz-question">${q}<small class="vi">${vq}</small></div>
+          <div class="quiz-options">${shuffle(opts).map((t, i) => `<button type="button" class="quiz-opt" data-ok="${t === opts[0] ? 1 : 0}"><span class="opt-key">${'ABCD'[i]}</span><span>${two(t)}</span></button>`).join('')}</div>
           <div class="quiz-feedback" id="quizFeedback"></div>
-          <div class="quiz-footer">
-            <button type="button" class="btn btn-primary" id="nextQuizBtn" style="display:none;">
-              ${currentQ === quizQuestions.length - 1 ? 'See result<small class="vi">Xem kết quả</small>' : 'Next question<small class="vi">Câu tiếp theo</small>'}
-            </button>
-          </div>
-        `;
-
-        answered = false;
-        const opts = quizContainer.querySelectorAll('.quiz-opt');
-        const fb = document.getElementById('quizFeedback');
-        const nextBtn = document.getElementById('nextQuizBtn');
-
-        opts.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (answered) return;
-            answered = true;
-            const chosen = Number(btn.dataset.idx);
-            opts.forEach((o) => (o.disabled = true));
-
-            if (chosen === item.ans) {
-              score++; party();
-              btn.classList.add('correct');
-              fb.className = 'quiz-feedback show ok';
-              fb.innerHTML = `<strong>Correct! / Chính xác!</strong> ${expEn[currentQ]}<small class="vi">${item.exp}</small>`;
-            } else {
-              btn.classList.add('wrong');
-              opts[item.ans].classList.add('correct');
-              fb.className = 'quiz-feedback show err';
-              fb.innerHTML = `<strong>Not quite. / Chưa đúng.</strong> ${expEn[currentQ]}<small class="vi">${item.exp}</small>`;
-            }
-            nextBtn.style.display = 'inline-flex';
-          });
+          <div class="row" style="margin-top:16px">
+            <button type="button" class="btn btn-secondary" id="qMenu">${bi('Menu', 'Chọn lại')}</button>
+            <button type="button" class="btn btn-secondary" id="qHalf">${bi('50:50', 'Bỏ 2 đáp án sai')}</button>
+            <button type="button" class="btn btn-primary" id="qNext" style="display:none">${bi('Next', 'Tiếp theo')}</button>
+          </div>`;
+        const buttons = [...quizContainer.querySelectorAll('.quiz-opt')];
+        const half = $('qHalf');
+        half.style.display = game.half ? '' : 'none';
+        const done = (btn) => {
+          clearInterval(tick);
+          const ok = !!btn && btn.dataset.ok === '1';
+          buttons.forEach((b) => { b.disabled = true; if (b.dataset.ok === '1') b.classList.add('correct'); });
+          if (ok) { game.right++; game.combo++; game.points += 100 + left * 5 + (game.combo - 1) * 20; party(); }
+          else { game.combo = 0; game.hearts--; if (btn) btn.classList.add('wrong'); }
+          const head = ok ? bi('Correct!' + (game.combo > 1 ? ' 🔥 Combo x' + game.combo : ''), 'Chính xác') : btn ? bi('Not quite.', 'Chưa đúng') : bi('Time is up!', 'Hết giờ');
+          const fb = $('quizFeedback');
+          fb.className = 'quiz-feedback show ' + (ok ? 'ok' : 'err');
+          fb.innerHTML = `<strong>${head}</strong>${en}<small class="vi">${vi}</small>`;
+          half.style.display = 'none';
+          $('qNext').style.display = '';
+        };
+        buttons.forEach((b) => b.addEventListener('click', () => done(b)));
+        half.addEventListener('click', () => {
+          game.half = false; half.style.display = 'none';
+          shuffle(buttons.filter((b) => b.dataset.ok === '0')).slice(0, 2).forEach((b) => (b.style.visibility = 'hidden'));
         });
-
-        nextBtn.addEventListener('click', () => {
-          currentQ++;
-          renderQuiz();
+        $('qMenu').addEventListener('click', renderQuiz);
+        $('qNext').addEventListener('click', () => {
+          game.i++;
+          if (game.hearts > 0 && game.i < game.list.length) ask(); else finish();
         });
+        clearInterval(tick);
+        tick = setInterval(() => {
+          left--;
+          $('qTime').textContent = `⏱ ${left}s`;
+          $('qBar').style.width = (left / total) * 100 + '%';
+          if (left <= 0) done(null);
+        }, 1000);
+      }
+
+      function finish() {
+        best[game.k] = Math.max(best[game.k] || 0, game.points);
+        const msg = game.hearts === 0 ? bi('Out of lives. Try again!', 'Hết mạng, thử lại nhé!') : game.right === game.list.length ? bi('🏆 Perfect score!', 'Đúng tất cả!') : bi('🎉 Well done!', 'Làm tốt lắm!');
+        quizContainer.innerHTML = `<div class="quiz-result"><div class="score-circle">${game.right}/${game.list.length}</div><h3>${msg}</h3>
+          <p style="margin:10px 0 20px">${bi(`Points: ${game.points}. Best: ${best[game.k]}`, 'Điểm lượt này và điểm cao nhất')}</p>
+          <button type="button" class="btn btn-primary" id="qAgain">${bi('Play another', 'Chơi tiếp')}</button></div>`;
+        $('qAgain').addEventListener('click', renderQuiz);
       }
 
       /* ---------- DICTIONARY SEARCH, TRIG TABLE ---------- */
