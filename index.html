@@ -2259,7 +2259,6 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
       <div class="rm-tools">
         <button type="button" class="rm-btn" id="rmAdvBtn">⚡ Advanced Endless<small class="vi">Nâng cao vô hạn</small></button>
         <button type="button" class="rm-btn warn" id="rmMistakeBtn">🔁 Review Mistakes (0)<small class="vi">Ôn lại câu sai</small></button>
-        <button type="button" class="rm-btn" id="rmUnlockBtn">🔓 Free Access<small class="vi">Mở khóa tự do</small></button>
         <button type="button" class="rm-btn" id="rmResetBtn" title="Reset progress">↺ Reset<small class="vi">Đặt lại</small></button>
       </div>
       <div class="rm-bar-wrap">
@@ -4029,7 +4028,6 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   const defaultState = () => ({
     xp: 0,
     unlocked: 1,
-    freeAccess: false,
     stars: {},      // { 1: 3, 2: 2, ... }
     mistakes: []    // array of question ids e.g. ['s2q2', 's6q1']
   });
@@ -4133,16 +4131,10 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
     $('rmAdvBtn').classList.toggle('active', view === 'advanced');
     $('rmMistakeBtn').classList.toggle('active', view === 'mistakes');
     $('rmMistakeBtn').innerHTML = `🔁 Review Mistakes (${state.mistakes.length})<small class="vi">Ôn lại câu sai</small>`;
-    if ($('rmUnlockBtn')) {
-      $('rmUnlockBtn').classList.toggle('active', state.freeAccess);
-      $('rmUnlockBtn').innerHTML = state.freeAccess
-        ? `🔓 Demo Mode: ON<small class="vi">Đang mở tự do (GV)</small>`
-        : `🔒 Guided Order<small class="vi">Học tuần tự từng chặng</small>`;
-    }
   }
 
   function isStageOpen(id) {
-    return state.freeAccess || id <= state.unlocked;
+    return id <= state.unlocked;
   }
 
   function renderPath() {
@@ -4746,18 +4738,6 @@ Unit semicircle: cos α is the x-coordinate of M, sin α is the y-coordinate.<sm
   /* ==================== GLOBAL DASHBOARD CONTROLS ==================== */
   $('rmAdvBtn').addEventListener('click', openAdvancedMode);
   $('rmMistakeBtn').addEventListener('click', () => { startMistakeReview(true); scrollToWorkOnMobile(); });
-  if ($('rmUnlockBtn')) {
-    $('rmUnlockBtn').addEventListener('click', () => {
-      state.freeAccess = !state.freeAccess;
-      if (!state.freeAccess && activeStageId > state.unlocked) {
-        activeStageId = Math.max(1, Math.min(state.unlocked, STAGES.length));
-        stageTab = 'learn';
-        drill = null;
-      }
-      saveState();
-      renderAll();
-    });
-  }
   $('rmResetBtn').addEventListener('click', () => {
     if (!confirm('Reset all roadmap XP, stars, and mistake logs? / Đặt lại toàn bộ tiến độ lộ trình học?')) return;
     state = defaultState();
